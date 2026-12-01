@@ -172,6 +172,14 @@ test('приветственное письмо: тариф, срок, почт�
   const p = A.welcomeMail('p@c.ru', { tier: 'premium', until: '2027-05-05T07:00:00Z' });
   assert.match(p.html, /Дресс-код появится скоро/); assert.ok(!/три экспертные/.test(p.html));
 });
+test('приветственное письмо: инструкция (телефон, встреча, Telegram, мужской раздел по версиям)', () => {
+  const w = A.welcomeMail('w@c.ru', { tier: 'base', until: '2027-05-05T07:00:00Z', versions: ['w'] });
+  assert.match(w.html, /Поставьте Систему на экран телефона/); assert.match(w.html, /Первая встреча/);
+  assert.match(w.html, /start=master2611/); assert.match(w.html, /добавить мужскую версию/); assert.ok(!/__[A-Z]+__/.test(w.html));
+  const two = A.welcomeMail('m@c.ru', { tier: 'premium', until: '2027-05-05T07:00:00Z', versions: ['w', 'm'] });
+  assert.match(two.html, /Мужская версия уже открыта/); assert.ok(!/добавить мужскую версию/.test(two.html));
+  assert.ok(!/\s[—–]\s/.test(A.welcomeInstructions({ versions: [] }).replace(/<[^>]+>/g, ' ')), 'без тире в тексте');
+});
 
 // 06.11: вход продлевается сам при открытии
 test('renewSession: свежий токен не трогаем, старый продлеваем с тем же устройством', async () => {
