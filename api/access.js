@@ -90,15 +90,22 @@ export default async function handler(req, res) {
     }
     if (action === 'lava') {
       // Покупатель Lava открыл ссылку из содержимого продукта и ввёл почту
-      const { claimLava, welcomeMail } = await import('../lib/access-core.mjs');
+      const { claimLava, welcomeMail, addonMail } = await import('../lib/access-core.mjs');
       const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim();
       if ((await store.incrExpire('rl:lava:' + ip, 3600)) > 10) return res.status(429).json({ ok: false, error: 'limit' });
       const r = await claimLava(store, body.t, body.email);
       console.log('access: lava ' + (r.ok ? (r.again ? 'again' : 'granted ' + r.tier) : r.error));
-      if (!r.ok) return res.status(r.error === 'link' ? 404 : 400).json({ ok: false, error: r.error });
+      if (!r.ok) {
+        if (r.error === 'addon-without-access' && body.email) {
+          const note = String(body.email).replace(/[<>&"]/g, '');
+          fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: 'Мила Ушакова <mila@milaushakova.com>', to: 'yaolkhina@gmail.com', reply_to: 'yaolkhina@gmail.com', subject: 'Lava: доплата не открыла мужскую версию', html: `<p>Доплата пришла на почту ${note}, но действующего доступа на ней нет.</p>` }) }).catch(() => {});
+        }
+        return res.status(r.error === 'link' ? 404 : 400).json({ ok: false, error: r.error });
+      }
       if (!r.again && r.addon) {
-        // Доплата: письмо «Добро пожаловать» не шлём, покупателю сразу открывается мужской блок
         const mailAddon = (to, subject, html) => fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: 'Мила Ушакова <mila@milaushakova.com>', to, reply_to: 'yaolkhina@gmail.com', subject, html }) }).catch(() => {});
+        const opened = addonMail(r.email);
+        await mailAddon(r.email, opened.subject, opened.html);
         await mailAddon('yaolkhina@gmail.com', 'Lava: доплата за мужскую версию · ' + (r.tier === 'premium' ? 'Премиум' : 'База'), `<p>Покупатель Lava открыл мужскую версию.</p><p>Почта: <b>${String(r.email).replace(/[<>&"]/g, '')}</b></p>`);
       } else if (!r.again) {
         const mail = (to, subject, html) => fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: 'Мила Ушакова <mila@milaushakova.com>', to, reply_to: 'yaolkhina@gmail.com', subject, html }) }).catch(() => {});

@@ -40,14 +40,15 @@ test('повтор того же уведомления не продлевае�
   const r = await A.applyPayment(s, pay(), NOW); assert.equal(r.skipped, 'duplicate');
   assert.equal((await A.getAccess(s, 'anna@mail.ru', NOW)).until.slice(0, 10), '2027-05-16');
 });
-test('доплата меняет тариф и не меняет срок', async () => {
+test('доплата только добавляет мужскую версию и не меняет тариф', async () => {
   const s = memStore(); await A.applyPayment(s, pay(), NOW);
-  await A.applyPayment(s, pay({ order_id: '3', products: [{ name: 'Система имиджа. Доплата до премиума' }] }), NOW);
-  const a = await A.getAccess(s, 'anna@mail.ru', NOW); assert.equal(a.tier, 'premium'); assert.equal(a.until.slice(0, 10), '2027-05-16');
+  await A.applyPayment(s, pay({ order_id: '3', products: [{ name: 'Система Имиджа Премиум доплата для двоих', sum: '6000' }] }), NOW);
+  const a = await A.getAccess(s, 'anna@mail.ru', NOW);
+  assert.equal(a.tier, 'base'); assert.deepEqual(a.versions, ['w', 'm']); assert.equal(a.until.slice(0, 10), '2027-05-16');
 });
 test('доплата без базы не открывает доступ и уходит на разбор', async () => {
-  const s = memStore(); const r = await A.applyPayment(s, pay({ order_id: '4', products: [{ name: 'Система имиджа. Доплата до премиума' }] }), NOW);
-  assert.equal(r.skipped, 'upgrade-without-base'); assert.equal((await A.getAccess(s, 'anna@mail.ru', NOW)).active, false); assert.ok(s.m.has('review:4'));
+  const s = memStore(); const r = await A.applyPayment(s, pay({ order_id: '4', products: [{ name: 'Система Имиджа Премиум доплата для двоих', sum: '6000' }] }), NOW);
+  assert.equal(r.skipped, 'addon-without-access'); assert.equal((await A.getAccess(s, 'anna@mail.ru', NOW)).active, false); assert.ok(s.m.has('review:4'));
 });
 test('продление считается от конца срока, премиум не понижается', async () => {
   const s = memStore(); await A.applyPayment(s, pay({ products: [{ name: 'Система имиджа. Премиум' }] }), NOW);
@@ -106,7 +107,7 @@ test('сессия: подделка и истёкшая не проходят',
 test('общее название Prodamus: тариф по точной сумме', async () => {
   const name = 'Доступ к обучающим материалам';
   assert.equal(A.tierFromItem({ name, sum: '7000.00' }), 'base'); assert.equal(A.tierFromItem({ name, price: '9900' }), 'premium');
-  assert.equal(A.tierFromItem({ name, sum: '11900' }), 'premium'); assert.equal(A.tierFromItem({ name, sum: '2900' }), 'upgrade');
+  assert.equal(A.tierFromItem({ name, sum: '11900' }), 'base'); assert.equal(A.versionsFromSum(11900).join(''), 'wm'); assert.equal(A.tierFromItem({ name, sum: '2900' }), null);
   assert.equal(A.tierFromItem({ name, sum: '777' }), null); assert.equal(A.tierFromItem({ name: 'Лекция', sum: '7000' }), null);
   const s = memStore(); await A.applyPayment(s, pay({ order_id: '50', products: [{ name, sum: '9900' }] }), NOW);
   assert.equal((await A.getAccess(s, 'anna@mail.ru', NOW)).tier, 'premium');
@@ -175,9 +176,9 @@ test('приветственное письмо: тариф, срок, почт�
 test('приветственное письмо: инструкция (телефон, встреча, Telegram, мужской раздел по версиям)', () => {
   const w = A.welcomeMail('w@c.ru', { tier: 'base', until: '2027-05-05T07:00:00Z', versions: ['w'] });
   assert.match(w.html, /Поставьте Систему на экран телефона/); assert.match(w.html, /Первая встреча/);
-  assert.match(w.html, /start=master2611/); assert.match(w.html, /добавить мужскую версию/); assert.ok(!/__[A-Z]+__/.test(w.html));
+  assert.match(w.html, /start=master2611/); assert.match(w.html, /payform\.ru\/8rd7KcX/); assert.ok(!/__[A-Z]+__/.test(w.html));
   const two = A.welcomeMail('m@c.ru', { tier: 'premium', until: '2027-05-05T07:00:00Z', versions: ['w', 'm'] });
-  assert.match(two.html, /Мужская версия уже открыта/); assert.ok(!/добавить мужскую версию/.test(two.html));
+  assert.match(two.html, /Мужская версия уже открыта/); assert.ok(!/payform\.ru\/8rd7KcX/.test(two.html));
   assert.ok(!/\s[—–]\s/.test(A.welcomeInstructions({ versions: [] }).replace(/<[^>]+>/g, ' ')), 'без тире в тексте');
 });
 
