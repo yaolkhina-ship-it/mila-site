@@ -218,7 +218,7 @@
     return '<div class="a-top a-top-pal">' + langUi() + '</div><div class="a-feed-chips">' + chips.map(function (c) { return '<a href="' + H + '#/pal/' + c[0] + '"' + (c[0] === f ? ' class="on"' : '') + '>' + esc(c[1]) + '</a>'; }).join('') + '</div>' +
       '<div class="a-feed">' + palList(f).map(function (id) { var L = looks[id];
         return '<section class="a-slide"><img loading="lazy" src="' + esc(L.pal) + '" alt="' + t('Палитра', 'Palette') + ' ' + esc(L.name) + '">' +
-          '<div class="cap"><div><div class="a-lbl" style="color:var(--gold)">' + (L.isNew ? t('Новинка · октябрь', 'New · October') : (L.color != null ? esc(cn(colors[L.color].name)) : t('Дроп сентября', 'September drop'))) + '</div><div class="t">' + esc(L.name) + '</div><div class="sws dots" data-src="' + esc(L.pal) + '"></div></div>' +
+          '<div class="cap"><div><div class="a-lbl" style="color:var(--gold)">' + (L.color != null ? esc(cn(colors[L.color].name)) : (/drop_oct/.test(id) ? t('Октябрьский дроп', 'October drop') : t('Дроп сентября', 'September drop'))) + '</div><div class="t">' + esc(L.name) + '</div><div class="sws dots" data-src="' + esc(L.pal) + '"></div></div>' +
           '<a class="a-btn gold go" href="' + H + '#/pal/' + f + '/look/' + id + '">' + t('Образ', 'Look') + ' ›</a></div></section>'; }).join('') + '</div>';
   };
   /* все образы сеткой: фильтр «Все», «Новинки» и по цветам */
@@ -267,12 +267,20 @@
   V.search = function () {
     return top('', t('Поиск', 'Search')) + '<h1 class="a-h">' + t('Поиск', 'Search') + '</h1><label class="a-search">' + I.se.replace('<svg', '<svg width="18" height="18"') +
       '<input type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="' + t('Вещь, бренд или цвет', 'A piece, a brand or a colour') + '" value="' + esc(lastQ) + '"></label>' +
-      '<div class="a-hint">' + ['пальто', 'юбка', 'лоферы', 'замша', 'Zara', 'COS'].map(function (w) { return '<button type="button">' + w + '</button>'; }).join('') + '</div><div id="aRes"></div>';
+      '<div class="a-hint">' + (lang === 'en' ? ['Coat', 'Skirt', 'Loafers', 'Suede', 'Zara', 'COS'] : ['пальто', 'юбка', 'лоферы', 'замша', 'Zara', 'COS']).map(function (w) { return '<button type="button">' + w + '</button>'; }).join('') + '</div><div id="aRes"></div>';
   };
   var searchIds = [];
+  var QEN = { coat: 'пальто', skirt: 'юбка', loafers: 'лоферы', loafer: 'лоферы', suede: 'замша', bag: 'сумка', shirt: 'рубашка', jeans: 'джинсы', sweater: 'свитер', boots: 'сапоги', boot: 'сапоги', jacket: 'куртка', trench: 'тренч', scarf: 'шарф', glasses: 'очки', belt: 'ремень', shoes: 'туфли', socks: 'носки' };
+  function qWords(q) {
+    return norm(q).split(' ').filter(function (x) { return x.length > 1; }).map(function (x) {
+      if (QEN[x]) return QEN[x];
+      var stem = x.length > 4 ? x.slice(0, x.length - 1) : x;
+      return QEN[stem] || stem;
+    });
+  }
   function runSearch(q) {
     lastQ = q; var box = $('#aRes'); if (!box) return;
-    var w = norm(q).split(' ').filter(function (x) { return x.length > 1; }).map(function (x) { return x.length > 4 ? x.slice(0, x.length - 1) : x; });
+    var w = qWords(q);
     if (!w.length) { box.innerHTML = ''; searchIds = []; return; }
     var hits = order.map(function (id) {
       var L = looks[id], hay = [L.name].concat(L.items).concat(L.trends.map(function (tr) { return tr.name; })).concat(L.color != null ? [colors[L.color].name, cn(colors[L.color].name)] : []);

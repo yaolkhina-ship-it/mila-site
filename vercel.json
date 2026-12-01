@@ -6,6 +6,11 @@
       "has": [{ "type": "host", "value": "milaushakova.com" }],
       "destination": "https://www.milaushakova.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/guide/index.html",
+      "destination": "/guide",
+      "permanent": true
     }
   ],
   "builds": [
