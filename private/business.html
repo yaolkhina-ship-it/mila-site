@@ -151,6 +151,14 @@ body.en .goal b{font-size:18px}
 .lk .im.fl{aspect-ratio:2/3;background:#F6F5F1}
 .sol dl + .looks{margin-top:24px}
 .lk .im.fl img{object-fit:contain}
+.spin{margin:8px -32px 8px;background:#F6F5F1}
+.spin-frame{touch-action:pan-y;background:#F6F5F1}
+.spin-frame img{display:block;width:100%;height:auto}
+.spin-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px 6px;background:var(--paper)}
+.spin-nav button{width:52px;height:52px;border:1px solid var(--ink);border-radius:50%;text-align:center !important;font-size:18px}
+.spin-nav button:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.spin-nav b{font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){.spin-frame img{transition:none}}
 .lk .im .n{position:absolute;left:12px;top:10px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink2)}
 .lk .im .ph{font-size:9.5px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
 .lk ul{list-style:none;margin-top:10px;border-top:1px solid var(--rule)}
@@ -1577,28 +1585,57 @@ function step3(){
   if (BAV) bavSet(0);
   wallInit();
 }
+function spinHtml(looks){
+  var imgs = looks.filter(function(l){ return l.img; });
+  if (imgs.length < 2) return '';
+  return '<div class="spin" id="spin" data-i="0"><div class="spin-frame"><img src="' + esc(imgs[0].img) + '" alt=""></div>' +
+    '<div class="spin-nav"><button type="button" data-spin="-1" aria-label="' + t('Предыдущий образ','Previous look') + '">‹</button><b>01 / ' + nn(imgs.length) + '</b><button type="button" data-spin="1" aria-label="' + t('Следующий образ','Next look') + '">›</button></div></div>';
+}
+function spinBy(d){
+  var box = document.getElementById('spin'); if (!box || !box._imgs || !box._imgs.length) return;
+  var imgs = box._imgs, i = ((+box.dataset.i || 0) + d) % imgs.length; if (i < 0) i += imgs.length;
+  box.dataset.i = i;
+  box.querySelector('img').src = imgs[i];
+  box.querySelector('b').textContent = nn(i + 1) + ' / ' + nn(imgs.length);
+}
+function spinInit(imgs){
+  var box = document.getElementById('spin'); if (!box) return;
+  box._imgs = imgs;
+  var frame = box.querySelector('.spin-frame'), x0 = null;
+  frame.addEventListener('pointerdown', function(e){ if (e.pointerType === 'mouse' && e.button) return; x0 = e.clientX; });
+  frame.addEventListener('pointerup', function(e){
+    if (x0 == null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 36) spinBy(dx < 0 ? 1 : -1);
+  });
+  frame.addEventListener('pointercancel', function(){ x0 = null; });
+}
 function step4(){
   var L = LOOKS[lookKey()] || LOOKS[st.goal] || {};
   var x = L[st.sex || 'w'] || {};
   var ba = (BA[st.sit + '|' + st.goal] || {})[st.sex || 'w'];
   var real = !!(x.looks && x.looks.length) || !!ba, looks = x.looks && x.looks.length ? x.looks : ba ? [] : [{}, {}, {}];
+  var photos = looks.filter(function(l){ return l.img; });
+  var stage = photos.length > 1 ? spinHtml(photos) : '';
   var TABS = [[t('Силуэт','Silhouette'), 'sil'], [t('Цвет','Colour'), 'col'], [t('Детали','Details'), 'det']], tb = TABS[st.tab || 0];
   show('<div class="pad sol">' + stepHead(4) + crumbs(3) +
     '<h2>' + t('Ваше <span class="br">решение</span>','Your <span class="br">decision</span>') + '</h2>' +
+    stage +
     '<dl><dt>' + t('Сценарий','Occasion') + '</dt><dd>' + esc(L(st.sit)) + '</dd><dt>' + t('Цель','Aim') + '</dt><dd class="gl">' + esc(L(st.goal)) + '</dd><dt>' + t('Для кого','For') + '</dt><dd>' + (st.sex === 'm' ? t('Мужчина','A man') : t('Женщина','A woman')) + '</dd></dl>' +
     (x.note || !real ? '<div class="principle">' + (x.note ? esc(x.note) : '<span class="ph">Принцип образа. Например: вязаный кардиган, приглушённые оттенки, мягкая обувь</span>') + '</div>' : '') +
     (ba ? '<div class="ba"><div class="cap">' + t('Как меняется восприятие от одной детали','How one detail changes the reading') + '</div>' + ba.map(function(src){
       return baImg(src); }).join('') + '</div>' : '') +
-    (looks.length ? '<div class="looks">' : '<div>') + looks.map(function(l, i){
+    (stage ? '' : (looks.length ? '<div class="looks">' : '<div>') + looks.map(function(l, i){
       return '<div class="lk"><div class="im' + (l.img ? ' fl' : '') + '">' + (l.img ? '<img loading="lazy" src="' + esc(l.img) + '" alt="">' : '<span class="ph">' + t('образ','look') + ' ' + (i + 1) + '</span>') + '<span class="n">' + nn(i + 1) + '</span></div>' + (l.cap ? '<div class="lk-cap">' + esc(L(l.cap)) + '</div>' : '') + (l.img && VOICE[l.img] ? vcBd(l.img, t('Слушать','Listen')) : '') +
         (l.items && l.items.length ? '<ul>' + l.items.map(function(it){ return '<li>' + (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.t) + '</a>' : esc(it.t)) + '<span class="br">↗</span></li>'; }).join('') + '</ul>' : '') + '</div>';
-    }).join('') + '</div>' +
+    }).join('') + '</div>') +
     (x.sil || x.col || x.det || !real ? '<div class="tabs3">' + TABS.map(function(t, i){ return '<button data-tabx="' + i + '"' + (i === (st.tab || 0) ? ' class="on"' : '') + '>' + t[0] + '</button>'; }).join('') + '</div>' +
     '<div class="tab-t">' + (x[tb[1]] ? esc(x[tb[1]]) : '<span class="ph">' + tb[0] + ': ' + t('рекомендация Милы','a note from Mila') + '</span>') + '</div>' : '') +
     (TO_SYSTEM[st.sit] ? '<button class="rz-all" data-sys="1" style="margin-bottom:24px">' + t('Продолжить просмотр →','Continue in the Colour System →') + '</button>' : '') +
     '<div class="pair">' + (goalsFor(st.sit).length > 1 ? '<button data-go="2">' + t('Другая цель','Another aim') + '</button>' : '') + '<button class="dk" data-go="1">' + t('Новое событие','Another occasion') + '</button></div>' +
     '<button class="ghost lt" data-go="books"><u>' + t('Книжная полка','The shelf') + '</u></button>' +
     '<button class="ghost lt" data-go="tariffs"><u>' + t('Подключить для компании','For a company') + '</u></button></div>');
+  if (photos.length > 1) spinInit(photos.map(function(l){ return l.img; }));
 }
 function tf(s){ var M = {'до 20 сотрудников':'up to 20 people','до 50 сотрудников':'up to 50 people','до 30 руководителей':'up to 30 executives','до 100 сотрудников':'up to 100 people','от 100 сотрудников':'from 100 people','6 месяцев':'6 months','Доступ к Системе имиджа':'Access to the Image System','Онлайн-лекция Милы':'An online lecture with Mila','Ответы на вопросы, Q&A':'Answers to your questions','Лекция Милы':'A lecture with Mila','Разбор корпоративных ситуаций':'A review of company situations','Система, адаптированная под компанию':'The System, adapted to the company','Корпоративные рекомендации':'Recommendations for the company','Международные компании':'International companies','Индивидуальная интеграция':'A private integration'}; if (lang !== 'en') return s; if (M[s]) return M[s]; return String(s).replace(/^от /, 'from '); }
 function tariffs(){
@@ -1778,6 +1815,7 @@ function onTap(e){
   // 03.11: одна цель у события: шаг выбора пропускаем, блок раскрывается сразу
   if (b.dataset.sit) { var og = goalsFor(b.dataset.sit); return og.length === 1 ? go('s3', {sit: b.dataset.sit, env: +b.dataset.env, goal: og[0]}) : go('s2', {sit: b.dataset.sit, env: +b.dataset.env, goal: b.dataset.sit === st.sit ? st.goal : null}); }
   if (b.dataset.goal) return go('s3', {goal: b.dataset.goal});
+  if (b.dataset.spin) { spinBy(+b.dataset.spin); return; }
   if (b.dataset.tabx) { st.tab = +b.dataset.tabx; var y = window.scrollY; draw(); window.scrollTo(0, y); return; }
   if (b.dataset.go === 'cover') return go('cover', {});
   if (b.dataset.go === 'about') return go('about', {});
