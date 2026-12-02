@@ -363,7 +363,12 @@
       }
     },
     {
-      "src": "/vecher/?",
+      "src": "/vecher",
+      "status": 301,
+      "headers": { "Location": "/vecher/" }
+    },
+    {
+      "src": "/vecher/",
       "dest": "/vecher/index.html"
     },
     {
