@@ -158,6 +158,10 @@ body.en .goal b{font-size:18px}
 .spin-nav button{width:52px;height:52px;border:1px solid var(--ink);border-radius:50%;text-align:center !important;font-size:18px}
 .spin-nav button:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
 .spin-nav b{font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:.08em}
+.memo-open{display:flex;align-items:center;gap:14px;width:100%;margin:8px 0 18px;padding:8px;border:1px solid var(--rule);background:transparent;text-align:left}
+.memo-open img{width:58px;height:76px;object-fit:cover;flex:none}
+.memo-open b{display:block;font-family:var(--serif);font-weight:400;font-size:18px;letter-spacing:.14em;text-transform:uppercase}
+.memo-open small{display:block;margin-top:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.spin-frame img{transition:none}}
 .lk .im .n{position:absolute;left:12px;top:10px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink2)}
 .lk .im .ph{font-size:9.5px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
@@ -1139,7 +1143,7 @@ var LOOKS = {
   // 03.11: образы Милы
   'Корпоратив, Black Tie|Показать стиль': {w:{looks:[1,2,3,4,5,6,7,8,9].map(function(n){ return {img:'business-img/look-corp-w-' + n + '.jpg'}; })}, m:{looks:[1,2,3].map(function(n){ return {img:'business-img/look-corp-m-' + n + '.jpg'}; })}},  // 02.12 м: камербанд, коричневый бархат, песочный бархат
   'Cocktail|*': {w:{looks:[1,2,3,4,5,6].map(function(n){ return {img:'business-img/look-cocktail-w-' + n + '.jpg'}; })}},
-  'Cocktail|Показать уверенность': {m:{looks:[1,2,3].map(function(n){ return {img:'business-img/look-cocktail-m-' + n + '.jpg'}; })}},  // 02.12: брошь, кремовый с розой, смокинг с джинсами
+  'Cocktail|Показать уверенность': {m:{looks:[1,2,3,4,5,6,7].map(function(n){ return {img:'business-img/look-cocktail-m-' + n + '.jpg'}; })}},  // 02.12: брошь, роза, смокинг с джинсами, бордо, коричневый вельвет, красный вельвет, кремовый китель
   'Офис|Убедить': {w:{looks:[1,2,3,4,5].map(function(n){ return {img:'business-img/look-office-persuade-w-' + n + '.jpg'}; })}},
   'Встреча с командой|Показать готовность работать в команде': {w:{looks:[1,2,3,4,5,6].map(function(n){ return {img:'business-img/look-team-ready-w-' + n + '.jpg'}; })}, m:{looks:[1,2,3,4,5].map(function(n){ return {img:'business-img/look-team-ready-m-' + n + '.jpg'}; })}},
   'Собеседование|Показать компетентность': {w:{looks:[1,2,3,4,5].map(function(n){ return {img:'business-img/look-interview-comp-w-' + n + '.jpg'}; })}},
@@ -1492,6 +1496,7 @@ function letter(){
     '<div class="xp-t">' + P.map(function(x){ return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' +
     '<p class="ltr-end"><b>' + t('Добро пожаловать!','Welcome!') + '</b><br>' + t('Вы сделали правильный выбор.','You have made the right choice.') + '</p>' +
     '<div class="sig"><i></i><span>' + t('С благодарностью, Мила Ушакова','With gratitude, Mila Ushakova') + '</span></div>' +
+    memoBtn() +
     '<button class="cta dk" data-go="1">' + t('Начать','Begin') + '</button></div>');
 }
 function step0(){
@@ -1507,6 +1512,7 @@ function step0(){
 function step1(){
   var ei = st.env || 0;
   show('<div class="pad">' + stepHead(1) + '<div class="h2">' + t('Что <i class="br">предстоит</i>','The <i class="br">occasion</i>') + '</div><div class="lede">' + t('Сначала определяется среда. От неё зависят рекомендации.','The setting comes first. The recommendations depend on it.') + '</div>' +
+    (st.sex === 'm' ? memoBtn() : '') +
     '<div class="envs">' + ENV.map(function(e, i){ return '<button class="' + (i === ei ? 'on' : '') + '" data-tab="' + i + '"><b>' + e.r + '</b><span>' + L(e.n) + '</span></button>'; }).join('') + '</div>' +
     '<div class="events">' + ENV[ei].s.map(function(s, k){ var im = evImg(s);
       var sn = st.sex === 'm' && !menReady(s);
@@ -1771,7 +1777,14 @@ function install(){
     '<p class="xp-t" style="margin-top:22px;font-size:14px;color:var(--mute)">Не получается? <a href="https://t.me/YanaOlkhina" target="_blank" rel="noopener" style="color:inherit">Напишите нам</a>, поможем.</p><div class="sig"><i></i><span>Мила Ушакова</span></div></div>');
   if (window.ImgInstall && M !== 'app') ImgInstall.bindBadges(document.getElementById('iiBox'), true, true);
 }
-var VIEWS = {letter: letter, install: install, videos: videos, master: master, books: books, portrait: portrait, cover: cover, about: about, intro: intro, s0: step0, s1: step1, s2: step2, s3: step3, s4: step4, tariffs: tariffs};
+function memoPages(){ var a = [], i; for (i = 1; i <= 16; i++) a.push({img:'business-img/memo-m-' + (i < 10 ? '0' : '') + i + '.jpg'}); return a; }
+function memoBtn(){ return '<button class="memo-open" data-go="memo"><img src="business-img/memo-m-01.jpg" alt=""><span><b>' + t('Памятка','The guide') + '</b><small>' + t('Гайд для мужчин','A guide for men') + '</small></span></button>'; }
+function memo(){
+  var pages = memoPages();
+  show('<div class="pad"><div class="cap">' + t('Для мужчин','For men') + '</div><div class="h2">' + t('Памятка','The guide') + '</div>' + spinHtml(pages) + '</div>');
+  spinInit(pages.map(function(l){ return l.img; }));
+}
+var VIEWS = {letter: letter, install: install, videos: videos, master: master, books: books, portrait: portrait, cover: cover, about: about, intro: intro, s0: step0, s1: step1, s2: step2, s3: step3, s4: step4, tariffs: tariffs, memo: memo};
 // 03.11: раздел всегда виден в закреплённой верхней строке, в том числе при прокрутке
 function edLabel(){ var e = document.getElementById('ed'), n = st.view === 's1' ? ENV[st.env || 0].n : /^(s2|s3|s4|portrait)$/.test(st.view) ? envOf(st.sit) : ''; e.textContent = n ? L(n) : t('Система имиджа','Image system'); e.classList.toggle('in', !!n); }
 function draw(){ (VIEWS[st.view] || cover)(); edLabel(); document.body.classList.toggle('on-cover', st.view === 'cover'); document.getElementById('dBack').classList.toggle('off', st.view === 'cover'); }
@@ -1789,13 +1802,14 @@ window.addEventListener('popstate', function(e){
 });
 document.getElementById('dBack').addEventListener('click', function(){
   if (history.state && history.length > 1 && history.state.view !== 'cover') history.back();
-  else go(st.view === 's3' && st.sit && goalsFor(st.sit).length === 1 ? 's1' : {s4:'s3', s3:'s2', s2:'s1', s1:'intro', s0:'cover', intro:'about', letter:'s0'}[st.view] || 'cover', {}, true);
+  else go(st.view === 's3' && st.sit && goalsFor(st.sit).length === 1 ? 's1' : {s4:'s3', s3:'s2', s2:'s1', s1:'intro', s0:'cover', intro:'about', letter:'s0', memo:'letter'}[st.view] || 'cover', {}, true);
 });
 
 var sheet = document.getElementById('sheet');
 function openMenu(){
   var n = 0; sheet.dataset.k = 'menu';
   sheet.innerHTML = '<div class="grab"></div><div class="quick"><button data-go="cover">' + t('Обложка','Cover') + '</button><button data-go="about">' + t('О проекте','About') + '</button><button data-go="intro">' + t('О Системе','The system') + '</button><button data-go="tariffs">' + t('Тарифы','For companies') + '</button><button data-go="videos">' + t('Видео','Video') + '</button><button data-go="books">' + t('Книжная полка','The shelf') + '</button>' +
+    (st.sex === 'm' ? '<button data-go="memo">' + t('Памятка','The guide') + '</button>' : '') +
     (window.ImgInstall && ImgInstall.mode === 'app' ? '' : '<button data-go="install" style="grid-column:1/-1">' + t('На экран телефона','On your phone') + '</button>') +
     (canSex('w') ? '<button data-sex="w"' + (st.sex !== 'm' ? ' class="on"' : '') + '>' + t('Для женщин','For women') + '</button>' : '') +
     (canSex('m') ? '<button data-sex="m"' + (st.sex === 'm' ? ' class="on"' : '') + '>' + t('Для мужчин','For men') + '</button>' : '') +
@@ -1860,6 +1874,7 @@ function onTap(e){
   if (b.dataset.go === 'videos') return go('videos', {});
   if (b.dataset.go === 'master') return go('master', {});
   if (b.dataset.go === 'install') return go('install', {});
+  if (b.dataset.go === 'memo') return go('memo', {});
 }
 v.addEventListener('click', onTap);
 // Пункты свёрнуты до названия: на компьютере раскрываются при наведении, на телефоне по тапу
