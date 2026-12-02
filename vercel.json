@@ -359,6 +359,14 @@
       }
     },
     {
+      "src": "/vecher/?",
+      "dest": "/vecher/index.html"
+    },
+    {
+      "src": "/vecher/(.*)",
+      "dest": "/vecher/$1"
+    },
+    {
       "src": "/",
       "dest": "/index.html"
     },
