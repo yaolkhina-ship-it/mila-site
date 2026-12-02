@@ -101,6 +101,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "vecher/**",
+      "use": "@vercel/static"
+    },
+    {
       "src": "kniga/**",
       "use": "@vercel/static"
     },
