@@ -1313,6 +1313,10 @@ var TARIFFS = [
 
 var st = {sex: null, sit: null, env: 0, goal: null, view: 'cover', tab: 0};
 try { st.sex = localStorage.getItem('img_sex'); if (st.sex !== 'm' && st.sex !== 'w') st.sex = null; } catch(e){}  // 02.12: мужская версия открыта: Офис, Zoom, руководство, команда, собеседование, повышение, Casual Friday, Переговоры, встреча с клиентом, публичное выступление, деловой ресторан, командировка
+// 03.12: прогресс шагов (s0–s4) сохраняется в браузере; на обложке появляется «Продолжить»
+var PROG_KEY = 'img_progress';
+function progSave(){ try { if (/^s[0-4]$/.test(st.view)) localStorage.setItem(PROG_KEY, JSON.stringify({view: st.view, env: st.env, sit: st.sit, goal: st.goal, sex: st.sex})); } catch(e){} }
+function progLoad(){ try { var p = JSON.parse(localStorage.getItem(PROG_KEY) || 'null'); return p && p.sex === st.sex && /^s[0-4]$/.test(p.view) ? p : null; } catch(e){ return null; } }
 // Версии по покупке: w / m / обе. Пока /api/access?do=me не ответил — обе (не мигаем замком). Старые покупки без поля = w.
 var ACC_VER = ['w', 'm'];
 var ACC_BUY_M = false, ACC_TIER = '', ACC_EMAIL = '', ACC_UNTIL = '';
@@ -1451,7 +1455,8 @@ function cover(){
   show('<div class="cov sl"><img class="col" src="/guide/business-img/cover-gallery.jpg" alt="" fetchpriority="high"><div class="in">' +
     '<div class="eb cap">' + t('Для бизнеса','For business') + ' · <button data-go="about">Мила Ушакова</button></div>' +
     '<h1>' + t('Система','Image') + '<br><i style="color:#C9A96A">' + t('имиджа','system') + '</i></h1>' +
-    '<div class="row3"><button data-go="1">' + (lang === 'en' ? 'Occasion' : 'Что предстоит') + '</button><button data-go="1">' + (lang === 'en' ? 'Aim' : 'Ваша цель') + '</button><button data-go="1">' + (lang === 'en' ? 'Decision' : 'Решение') + '</button><button data-go="master">' + (lang === 'en' ? 'First meeting' : 'Первая встреча') + '</button></div></div></div>', true);
+    '<div class="row3"><button data-go="1">' + (lang === 'en' ? 'Occasion' : 'Что предстоит') + '</button><button data-go="1">' + (lang === 'en' ? 'Aim' : 'Ваша цель') + '</button><button data-go="1">' + (lang === 'en' ? 'Decision' : 'Решение') + '</button><button data-go="master">' + (lang === 'en' ? 'First meeting' : 'Первая встреча') + '</button></div>' +
+    (progLoad() ? '<button class="ghost lt" data-cont="1" style="margin-top:16px">' + t('Продолжить с места', 'Continue where you left off') + '</button>' : '') + '</div></div>', true);
 }
 // О проекте: что это, как устроено, для кого и об авторе. Тексты из уже утверждённых фраз Милы.
 function about(){
@@ -1792,6 +1797,7 @@ function draw(){ (VIEWS[st.view] || cover)(); edLabel(); document.body.classList
 function go(view, patch, replace){
   for (var k in patch) st[k] = patch[k];
   st.view = view;
+  progSave();
   var h = {view: st.view, env: st.env, sit: st.sit, goal: st.goal};
   try { replace ? history.replaceState(h, '', view === 'tariffs' ? '#tariffs' : location.pathname + location.search) : history.pushState(h, '', view === 'tariffs' ? '#tariffs' : location.pathname + location.search); } catch(e){}
   closeMenu(); draw();
@@ -1847,6 +1853,7 @@ function onTap(e){
   if (b.dataset.bapt) { var li = document.getElementById('rl' + b.dataset.bapt); li.scrollIntoView({behavior: 'smooth', block: 'center'}); li.classList.add('open'); li.classList.remove('flash'); void li.offsetWidth; li.classList.add('flash'); return; }
   if (b.dataset.sys) { location.href = '/guide'; return; }
   if (b.dataset.addm) { openAddon(); return; }
+  if (b.dataset.cont) { var pr = progLoad(); if (pr) { st.env = pr.env || 0; st.sit = pr.sit || null; st.goal = pr.goal || null; return go(pr.view, {}, true); } return; }
   if (b.dataset.sex) {
     if (!canSex(b.dataset.sex)) return;
     st.sex = b.dataset.sex; try { localStorage.setItem('img_sex', st.sex); } catch(e){}

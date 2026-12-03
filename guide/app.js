@@ -119,7 +119,8 @@
   var cell = function (id, ctx) {
     var L = looks[id]; if (!L) return '';
     return '<a class="a-cell" href="' + H + '#' + ctx + '/look/' + id + '"><div class="im"><img loading="lazy" src="' + esc(L.img) + '" alt="">' +
-      (L.pal ? '<img class="pal" loading="lazy" src="' + esc(L.pal) + '" alt="">' : '') + (favs().indexOf(id) >= 0 ? '<span class="fav">♥</span>' : '') +
+      (L.pal ? '<img class="pal" loading="lazy" src="' + esc(L.pal) + '" alt="">' : '') +
+      (ctx === '/mine' ? '<span class="rm" role="button" data-rm="' + id + '" aria-label="' + t('Убрать из моих образов', 'Remove from my looks') + '">✕</span>' : (favs().indexOf(id) >= 0 ? '<span class="fav">♥</span>' : '')) +
       '</div><span>' + esc(L.name) + (L.isNew ? ' <em>· ' + t('новинка', 'new') + '</em>' : '') + '</span></a>';
   };
   var grid = function (ids, ctx) { return '<div class="a-grid">' + ids.map(function (id) { return cell(id, ctx); }).join('') + '</div>'; };
@@ -270,7 +271,9 @@
       '<div class="a-hint">' + (lang === 'en' ? ['Coat', 'Skirt', 'Loafers', 'Suede', 'Zara', 'COS'] : ['пальто', 'юбка', 'лоферы', 'замша', 'Zara', 'COS']).map(function (w) { return '<button type="button">' + w + '</button>'; }).join('') + '</div><div id="aRes"></div>';
   };
   var searchIds = [];
-  var QEN = { coat: 'пальто', skirt: 'юбка', loafers: 'лоферы', loafer: 'лоферы', suede: 'замша', bag: 'сумка', shirt: 'рубашка', jeans: 'джинсы', sweater: 'свитер', boots: 'сапоги', boot: 'сапоги', jacket: 'куртка', trench: 'тренч', scarf: 'шарф', glasses: 'очки', belt: 'ремень', shoes: 'туфли', socks: 'носки' };
+  var QEN = { coat: 'пальто', skirt: 'юбка', loafers: 'лоферы', loafer: 'лоферы', suede: 'замш', bag: 'сумка', shirt: 'рубашка', jeans: 'джинсы', sweater: 'свитер', boots: 'сапоги', boot: 'сапоги', jacket: 'куртка', trench: 'тренч', scarf: 'шарф', glasses: 'очки', belt: 'ремень', shoes: 'туфли', socks: 'носки',
+    pants: 'брюки', trousers: 'брюки', blazer: 'жакет', sneakers: 'кроссовки', trainers: 'кроссовки', hat: 'кепка', cap: 'кепка', mules: 'мюли', ring: 'кольцо', earrings: 'серьги', earring: 'серьги', necklace: 'подвеска', turtleneck: 'водолазка', wool: 'шерст', cashmere: 'кашемир', silk: 'шелк', leather: 'кожа', dress: 'платье', heels: 'туфли', pumps: 'туфли', denim: 'джинсы', gloves: 'перчатки', bomber: 'бомбер', blouse: 'рубашка', sunglasses: 'очки', clutch: 'сумка', tote: 'сумка',
+    'пиджак': 'жакет', 'плащ': 'тренч', 'шапка': 'кепка', 'кеды': 'кроссовки', 'кед': 'кроссовки', 'сникерсы': 'кроссовки', 'штаны': 'брюки', 'пояс': 'ремень', 'клатч': 'сумка', 'шоппер': 'сумка', 'гольфы': 'носки', 'мокасин': 'лоферы', 'кофта': 'свитер', 'шаль': 'платок', 'палантин': 'шарф', 'сабо': 'мюли', 'босоножки': 'сандалии', 'колье': 'подвеска', 'сережки': 'серьги', 'солнцезащитные': 'очки' };
   function qWords(q) {
     return norm(q).split(' ').filter(function (x) { return x.length > 1; }).map(function (x) {
       if (QEN[x]) return QEN[x];
@@ -353,7 +356,6 @@
     im.onerror = function () { cb([]); };
     im.src = src;
   }
-  var MODES = [['1', 'Полоса', 'Strip'], ['2', 'Две стороны', 'Two sides'], ['3', 'Образ главный', 'Look first']];
   var mode = '2', side = 'pal';
   function fitLook() {
     var st = $('.stage', sheet), w = st && $('.look-collage-wrap', st); if (!w) return;
@@ -372,7 +374,6 @@
       L.trends.map(function (tr) { return '<a href="' + H + '#/trend/' + tr.slug + '">' + esc(tr.name) + '</a>'; }).join('');
     var bar = '<div class="bar"><button type="button" class="x" aria-label="' + t('Закрыть', 'Close') + '">✕</button><div class="ttl"><span>' +
       (ix >= 0 ? (ix + 1) + ' ' + t('из', 'of') + ' ' + n : t('образ', 'look')) + '</span><b>' + esc(L.name) + '</b></div><button type="button" class="hrt' + (fav ? ' on' : '') + '" aria-label="' + t('В мои образы', 'Save to my looks') + '">' + (fav ? '♥' : '♡') + '</button></div>';
-    var modes = '<div class="modes">' + MODES.map(function (m) { return '<button type="button" data-mode="' + m[0] + '"' + (m[0] === mode ? ' class="on"' : '') + '>' + m[0] + ' · ' + t(m[1], m[2]) + '</button>'; }).join('') + '</div>';
     var nav = '<div class="nav3"><button type="button" class="p" aria-label="' + t('Предыдущий образ', 'Previous look') + '"' + (ix > 0 ? '' : ' disabled') + '>‹</button><div class="tags">' + tags + '</div><button type="button" class="n" aria-label="' + t('Следующий образ', 'Next look') + '"' + (ix >= 0 && ix < n - 1 ? '' : ' disabled') + '>›</button></div>';
     var body = '';
     if (mode === '1') body = '<div class="m1-pal">' + (L.pal ? '<img src="' + esc(L.pal) + '" alt="">' : '') + '<div class="sws"></div></div><div class="stage"></div><div class="items row"></div>';
@@ -402,7 +403,6 @@
     if (e.target.closest('.pal-side') && !e.target.closest('button')) { side = 'look'; openSheet(sheetId, ctxBase); return; }
     var fp = e.target.closest('.m3-full.on'); if (fp) { fp.classList.remove('on'); return; }
     var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.mode) { mode = b.dataset.mode; LS.set('app_card', mode); openSheet(sheetId, ctxBase); return; }
     if (b.dataset.side) { side = b.dataset.side; openSheet(sheetId, ctxBase); return; }
     if (b.classList.contains('m3-pal')) { $('.m3-full', sheet).classList.toggle('on'); return; }
     if (b.classList.contains('m3-items')) { $('.drawer', sheet).classList.add('on'); return; }
@@ -419,7 +419,7 @@
   var tx = 0, ty = 0;
   sheet.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
   sheet.addEventListener('touchend', function (e) {
-    if (e.target.closest('.look-links') || e.target.closest('.tags') || e.target.closest('.modes')) return;
+    if (e.target.closest('.look-links') || e.target.closest('.tags')) return;
     var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
     if (Math.abs(dx) > 60 && Math.abs(dy) < 50) step(dx < 0 ? 1 : -1);
   }, { passive: true });
@@ -427,6 +427,16 @@
   /* ── Маршруты ── */
   var scrolls = {}, curBase = null, opened = false, backOK = false, prevBase = null;
   function badge() { var n = favs().length, b = $('.badge', tab); b.hidden = !n; b.textContent = n; }
+  document.addEventListener('click', function (e) {
+    var rm = e.target.closest && e.target.closest('[data-rm]'); if (!rm) return;
+    e.preventDefault();
+    var f = LS.get('favs', []), i = f.indexOf(rm.getAttribute('data-rm'));
+    if (i >= 0) { f.splice(i, 1); LS.set('favs', f); }
+    badge();
+    var c = rm.closest('.a-cell'); if (c) c.remove();
+    var left = favs().length, sub = $('.a-sub', av);
+    if (!left) { curBase = null; route(); } else if (sub) sub.textContent = obr(left);
+  });
   function route() {
     var h = decodeURIComponent(location.hash.replace(/^#/, '')) || '/';
     var m = h.match(/^(.*?)\/look\/([\w-]+)$/), base = m ? (m[1] || '/') : h, lookId = m ? m[2] : null;
