@@ -158,10 +158,13 @@ body.en .goal b{font-size:18px}
 .spin-nav button{width:52px;height:52px;border:1px solid var(--ink);border-radius:50%;text-align:center !important;font-size:18px}
 .spin-nav button:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
 .spin-nav b{font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:.08em}
-.memo-open{display:flex;align-items:center;gap:14px;width:100%;margin:8px 0 18px;padding:8px;border:1px solid var(--rule);background:transparent;text-align:left}
-.memo-open img{width:58px;height:76px;object-fit:cover;flex:none}
+.memo-open{display:flex;align-items:center;gap:14px;width:100%;margin:8px 0 18px;padding:10px 12px;border:1px solid var(--rule);background:transparent;text-align:left}
+.memo-open:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
 .memo-open b{display:block;font-family:var(--serif);font-weight:400;font-size:18px;letter-spacing:.14em;text-transform:uppercase}
-.memo-open small{display:block;margin-top:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.memo-open small{display:block;margin-top:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#3f3d3a}
+.memo-open img{width:58px;height:76px;object-fit:cover;object-position:center top;flex:none}
+.memo-file{margin:-32px -32px 72px}
+.memo-file img{display:block;width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){.spin-frame img{transition:none}}
 .lk .im .n{position:absolute;left:12px;top:10px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink2)}
 .lk .im .ph{font-size:9.5px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
@@ -1777,12 +1780,9 @@ function install(){
     '<p class="xp-t" style="margin-top:22px;font-size:14px;color:var(--mute)">Не получается? <a href="https://t.me/YanaOlkhina" target="_blank" rel="noopener" style="color:inherit">Напишите нам</a>, поможем.</p><div class="sig"><i></i><span>Мила Ушакова</span></div></div>');
   if (window.ImgInstall && M !== 'app') ImgInstall.bindBadges(document.getElementById('iiBox'), true, true);
 }
-function memoPages(){ var a = [], i; for (i = 1; i <= 16; i++) a.push({img:'business-img/memo-m-' + (i < 10 ? '0' : '') + i + '.jpg'}); return a; }
-function memoBtn(){ return '<button class="memo-open" data-go="memo"><img src="business-img/memo-m-01.jpg" alt=""><span><b>' + t('Памятка','The guide') + '</b><small>' + t('Гайд для мужчин','A guide for men') + '</small></span></button>'; }
+function memoBtn(){ return '<button class="memo-open" data-go="memo"><img src="business-img/memo-m.jpg" alt=""><span><b>' + t('Памятка','The guide') + '</b><small>' + t('Гайд для мужчин','A guide for men') + '</small></span></button>'; }
 function memo(){
-  var pages = memoPages();
-  show('<div class="pad"><div class="cap">' + t('Для мужчин','For men') + '</div><div class="h2">' + t('Памятка','The guide') + '</div>' + spinHtml(pages) + '</div>');
-  spinInit(pages.map(function(l){ return l.img; }));
+  show('<div class="memo-file"><img src="business-img/memo-m.jpg" alt="' + t('Памятка','The guide') + '"></div>');
 }
 var VIEWS = {letter: letter, install: install, videos: videos, master: master, books: books, portrait: portrait, cover: cover, about: about, intro: intro, s0: step0, s1: step1, s2: step2, s3: step3, s4: step4, tariffs: tariffs, memo: memo};
 // 03.11: раздел всегда виден в закреплённой верхней строке, в том числе при прокрутке
