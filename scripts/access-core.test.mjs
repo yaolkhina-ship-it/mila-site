@@ -265,6 +265,21 @@ test('версии: FORCE_VERSIONS перекрывает Redis', async () => {
   await s.setJson('acc:aen-ekosfera@mail.ru', { tier: 'premium', until: '2099-01-01T00:00:00Z', versions: ['w'] });
   assert.deepEqual((await A.getAccess(s, 'aen-ekosfera@mail.ru', NOW)).versions, ['m']);
 });
+test('pmelectrical: обе почты видят оба раздела, срок берётся с покупки Марии', async () => {
+  const s = memStore();
+  await s.setJson('acc:maria@pmelectrical.bg', { tier: 'premium', until: '2027-05-14T00:00:00Z', versions: ['w'] });
+  const maria = await A.getAccess(s, 'maria@pmelectrical.bg', NOW);
+  const peter = await A.getAccess(s, 'peter@pmelectrical.bg', NOW);
+  assert.deepEqual(maria.versions, ['w', 'm']);
+  assert.equal(maria.tier, 'premium');
+  assert.equal(peter.active, true);
+  assert.deepEqual(peter.versions, ['w', 'm']);
+  assert.equal(peter.tier, 'premium');
+  assert.equal(peter.until, '2027-05-14T00:00:00Z');
+  const sent = [];
+  await A.requestCode(s, 'peter@pmelectrical.bg', 'sec', async (e) => sent.push(e), NOW);
+  assert.deepEqual(sent, ['peter@pmelectrical.bg']);
+});
 
 test('мужская доплата добавляет версию m, тариф и срок остаются', async () => {
   const s = memStore(); await A.applyPayment(s, pay(), NOW);
