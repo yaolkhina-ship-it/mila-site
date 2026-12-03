@@ -3,7 +3,12 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "milaushakova.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "milaushakova.com"
+        }
+      ],
       "destination": "https://www.milaushakova.com/:path*",
       "permanent": true
     }
@@ -26,6 +31,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "api/cert.js",
+      "use": "@vercel/node"
+    },
+    {
       "src": "img/**",
       "use": "@vercel/static"
     },
@@ -35,6 +44,10 @@
     },
     {
       "src": "api/create-payment.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "api/certificate.js",
       "use": "@vercel/node"
     },
     {
@@ -105,6 +118,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "sertifikat/**",
+      "use": "@vercel/static"
+    },
+    {
       "src": "kniga/**",
       "use": "@vercel/static"
     },
@@ -160,6 +177,10 @@
     {
       "src": "/api/create-payment",
       "dest": "/api/create-payment.js"
+    },
+    {
+      "src": "/api/certificate",
+      "dest": "/api/certificate.js"
     },
     {
       "src": "/api/lava-webhook",
@@ -239,7 +260,9 @@
     {
       "src": "/guide/index\\.html",
       "status": 301,
-      "headers": { "Location": "/guide" }
+      "headers": {
+        "Location": "/guide"
+      }
     },
     {
       "src": "/guide/(.*)",
@@ -327,12 +350,22 @@
     },
     {
       "src": "/team(?:/(.*))?",
-      "has": [{ "type": "host", "value": "www.milaushakova.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.milaushakova.com"
+        }
+      ],
       "status": 404
     },
     {
       "src": "/team(?:/(.*))?",
-      "has": [{ "type": "host", "value": "milaushakova.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "milaushakova.com"
+        }
+      ],
       "status": 404
     },
     {
@@ -365,7 +398,9 @@
     {
       "src": "/vecher",
       "status": 301,
-      "headers": { "Location": "/vecher/" }
+      "headers": {
+        "Location": "/vecher/"
+      }
     },
     {
       "src": "/vecher/",
@@ -374,6 +409,25 @@
     {
       "src": "/vecher/(.*)",
       "dest": "/vecher/$1"
+    },
+    {
+      "src": "/sertifikat",
+      "status": 301,
+      "headers": {
+        "Location": "/sertifikat/"
+      }
+    },
+    {
+      "src": "/sertifikat/",
+      "dest": "/sertifikat/index.html"
+    },
+    {
+      "src": "/sertifikat/c/([A-Za-z0-9_-]+)",
+      "dest": "/api/cert.js?id=$1"
+    },
+    {
+      "src": "/sertifikat/(.*)",
+      "dest": "/sertifikat/$1"
     },
     {
       "src": "/",

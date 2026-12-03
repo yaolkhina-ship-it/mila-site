@@ -13,6 +13,24 @@ export default async function handler(req, res) {
     const event = req.body;
 
     if (event.event === 'payment.succeeded') {
+      const certId = event.object?.metadata?.cert;
+      if (certId) {
+        const { fulfillCertificate, fetchVerifiedPayment } = await import('../lib/certificates.mjs');
+        const { upstashStore } = await import('../lib/access-core.mjs');
+        const storeUrl = process.env.KV_REST_API_URL;
+        const storeToken = process.env.KV_REST_API_TOKEN;
+        if (!storeUrl || !storeToken) return res.status(503).json({ error: 'config' });
+        // Телу вебхука верить нельзя: платёк и сумма подтверждаются запросом к ЮKassa
+        const v = await fetchVerifiedPayment(event.object?.id, { shopId: process.env.YOOKASSA_SHOP_ID, secretKey: process.env.YOOKASSA_SECRET_KEY });
+        if (v.state === 'retry') return res.status(500).json({ error: 'verify' });
+        if (v.state !== 'ok' || String(v.payment.metadata?.cert || '') !== String(certId)) return res.status(200).json({ success: true });
+        const done = await fulfillCertificate(upstashStore(storeUrl, storeToken), certId, v.payment.amount?.value, { guideUrl: process.env.GUIDE_DOWNLOAD_URL || '' });
+        if (!done.ok && done.error !== 'amount') return res.status(500).json({ error: 'cert' });
+        for (const mail of done.emails || []) {
+          await resend.emails.send({ from: 'Мила Ушакова <mila@milaushakova.com>', to: mail.to, reply_to: 'yaolkhina@gmail.com', subject: mail.subject, html: mail.html });
+        }
+        return res.status(200).json({ success: true });
+      }
       const customerEmail =
         event.object?.metadata?.email ||
         event.object?.receipt?.customer?.email ||
