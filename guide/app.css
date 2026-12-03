@@ -2,20 +2,22 @@
 html.appmode{scroll-snap-type:none !important;scroll-behavior:auto;}
 html.appmode body{background:#f5f0ea;}
 html.appmode .app > .pg,html.appmode #legal-strip,html.appmode #dock,html.appmode .upd-badge,
-html.appmode .prog,html.appmode .sec-toast,html.appmode .resume,html.appmode .jump-veil,html.appmode .swipe-hint{display:none !important;}
+html.appmode .prog,html.appmode .sec-toast,html.appmode .resume,html.appmode .jump-veil,html.appmode .swipe-hint,
+html.appmode .social-br{display:none !important;}
 html.appmode #av .pg{display:flex !important;min-height:0;scroll-snap-align:none;}
 html.appmode #av .pg > .in{padding-bottom:110px;}
 
 #ap{max-width:480px;margin:0 auto;min-height:100svh;background:#f5f0ea;color:var(--deep);font-family:var(--f);padding-bottom:calc(84px + env(safe-area-inset-bottom));}
 #ap *{box-sizing:border-box;}
-.a-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 20px 0;min-height:52px;}
+.a-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(16px + env(safe-area-inset-top)) 20px 0;min-height:52px;}
 .a-top-pal{justify-content:flex-end;padding-bottom:8px;}
-.lng{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.16em;}
+.lng{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.16em;flex:none;}
 .lng button{background:none;border:0;padding:10px 2px;color:inherit;opacity:.4;cursor:pointer;font:inherit;letter-spacing:inherit;}
 .lng button.on{opacity:1;}
 .lng i{font-style:normal;opacity:.35;}
-.a-back{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gold2);min-height:44px;}
-.a-lbl{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);}
+.a-back{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gold2);min-height:44px;flex:none;}
+/* 03.12: длинная подпись («Система цветовых сочетаний») сжимается с многоточием, а не обрезается */
+.a-lbl{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .a-h{font-size:28px;line-height:1.12;font-weight:normal;padding:6px 20px 4px;}
 .a-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);opacity:.55;padding:0 20px 14px;}
 .a-sec{display:flex;justify-content:space-between;align-items:baseline;padding:24px 20px 10px;}
@@ -87,8 +89,9 @@ html.appmode #av .pg > .in{padding-bottom:110px;}
 .a-sheet .sw-in{transition:transform .2s ease,opacity .2s ease;}
 
 /* нижняя панель */
-.a-tab{position:fixed;left:0;right:0;bottom:0;z-index:10000;display:grid;grid-template-columns:repeat(6,1fr);max-width:480px;margin:0 auto;padding:6px 2px calc(6px + env(safe-area-inset-bottom));background:rgba(13,26,30,.97);border-top:.5px solid rgba(201,169,110,.35);}
-.a-tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;text-decoration:none;font-size:9.5px;letter-spacing:.02em;color:rgba(242,237,240,.6);-webkit-tap-highlight-color:transparent;}
+/* 03.12: minmax(0,1fr) — иначе 6-я вкладка («Мои») уходит за экран на 360–390px */
+.a-tab{position:fixed;left:0;right:0;bottom:0;z-index:10000;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:480px;margin:0 auto;padding:6px 2px calc(6px + env(safe-area-inset-bottom));background:rgba(13,26,30,.97);border-top:.5px solid rgba(201,169,110,.35);}
+.a-tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:52px;text-decoration:none;font-size:9.5px;letter-spacing:.02em;color:rgba(242,237,240,.6);-webkit-tap-highlight-color:transparent;}
 .a-tab a.on{color:var(--gold);}
 .a-tab svg{width:22px;height:22px;}
 .a-tab .badge{position:absolute;margin:-18px 0 0 22px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--gold);color:#0D1A1E;font-size:9px;line-height:16px;text-align:center;}
@@ -167,7 +170,11 @@ html.appmode #av .pg > .in{padding-bottom:110px;}
 .a-btn.line{border:.5px solid rgba(201,169,110,.7);color:#f2edf0;}
 /* лента палитр */
 html.feed #ap{padding-bottom:0;}
-.a-feed{height:calc(100svh - 64px - env(safe-area-inset-bottom));overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;}
+/* 03.12: лента — flex-колонка между верхней плашкой и таб-баром, иначе подпись с кнопкой «Образ ›»
+   и точками цветов уходила под таб-бар (высота считалась от 100svh без учёта плашки языка) */
+html.feed #av{display:flex;flex-direction:column;height:calc(100svh - 65px - env(safe-area-inset-bottom));}
+html.feed .a-top-pal{flex:0 0 auto;}
+.a-feed{flex:1 1 auto;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;}
 .a-feed::-webkit-scrollbar{display:none;}
 .a-slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#0D1A1E;overflow:hidden;}
 .a-slide img{width:100%;height:100%;object-fit:cover;display:block;}

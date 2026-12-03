@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Система">
 <link rel="stylesheet" href="ux.css?v=1">
 <link rel="icon" href="/guide/icon.svg">
-<link rel="stylesheet" href="app.css?v=16">
+<link rel="stylesheet" href="app.css?v=17">
 <style>
   @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:200 300;font-display:swap;src:url(../fonts/cormorant-italic-light.woff) format('woff')}
   @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:200 300;font-display:swap;src:url(../fonts/cormorant-normal-light.woff) format('woff')}
@@ -439,7 +439,7 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg" id="p1">
     <div class="in" style="background:#f5f0ea;">
       <div class="h1">Мила Ушакова</div>
-      <img src="about-photo.jpg" alt="Mila Ushakova" style="float:left;width:190px;height:235px;border-radius:2px;object-fit:cover;object-position:center top;border:0.5px solid var(--brd);margin:0 16px 10px 0;shape-outside:margin-box;">
+      <img loading="lazy" src="about-photo.jpg" alt="Mila Ushakova" style="float:left;width:190px;height:235px;border-radius:2px;object-fit:cover;object-position:center top;border:0.5px solid var(--brd);margin:0 16px 10px 0;shape-outside:margin-box;">
       <div class="per-role" style="margin-bottom:10px;">Персональный стилист</div>
       <p class="bio-text">Персональный стилист и аналитик моды.<br>Более 7 лет работаю с клиентами по всему миру, помогая выстраивать стиль, который отражает личность, образ жизни и внутреннее состояние.</p>
       <p class="bio-text">Приглашённый редактор Vogue, L'Officiel и No Chaser.</p>
@@ -584,12 +584,12 @@ body{background:#0D1A1E;height:100%;}
         </label>
         <div class="ct-consent">Фото не покидает ваш телефон: разбор происходит прямо на этой странице, никуда не отправляется и не сохраняется.</div>
         <div class="ct-work" id="ctWork" hidden>
-          <div class="ct-pair"><img id="ctPrevC" alt=""><canvas id="ctPrevBW"></canvas></div>
+          <div class="ct-pair"><img loading="lazy" id="ctPrevC" alt=""><canvas id="ctPrevBW"></canvas></div>
           <div class="ct-status" id="ctStatus">Смотрю на светлоту кожи, волос и бровей…</div>
         </div>
         <div class="ct-result" id="ctResult" hidden></div>
       </div>
-      <img class="ct-scale" src="contrast/scale.jpg" alt="Шкала от белого к чёрному">
+      <img loading="lazy" class="ct-scale" src="contrast/scale.jpg" alt="Шкала от белого к чёрному">
     </div>
     <div class="ft" style="background:var(--sand);">Mila Ushakova</div>
   </div>
@@ -598,7 +598,7 @@ body{background:#0D1A1E;height:100%;}
     <div class="in" style="background:var(--sand);">
       <div class="lbl">Ваш контраст внешности</div>
       <div class="ins-h">Низкий контраст</div>
-      <figure class="ct-photo" onclick="this.classList.toggle('bw')"><img src="contrast/portrait-low.jpg" alt="Низкий контраст"><figcaption>цвет / ч/б</figcaption></figure>
+      <figure class="ct-photo" onclick="this.classList.toggle('bw')"><img loading="lazy" src="contrast/portrait-low.jpg" alt="Низкий контраст"><figcaption>цвет / ч/б</figcaption></figure>
       <p class="ct-lead">Ваша внешность словно написана акварелью.</p>
       <p class="ct-p">Светлая, иногда визуально полупрозрачная кожа. Светлые или достаточно мягкие волосы. Голубые, серые, серо-зелёные, светло-карие глаза могут казаться почти стеклянными. Брови не создают жёсткой графики.</p>
       <p class="ct-p"><b>Главный признак:</b> между цветом кожи, линией роста волос, глазами и бровями нет большой разницы по светлоте. На чёрно-белой фотографии лицо выглядит мягким, без резких тёмных и светлых пятен. Очень светлая кожа может быстро краснеть на солнце.</p>
@@ -632,7 +632,7 @@ body{background:#0D1A1E;height:100%;}
     <div class="in" style="background:var(--sand);">
       <div class="lbl">Ваш контраст внешности</div>
       <div class="ins-h">Средний контраст</div>
-      <figure class="ct-photo" onclick="this.classList.toggle('bw')"><img src="contrast/portrait-mid.jpg" alt="Средний контраст"><figcaption>цвет / ч/б</figcaption></figure>
+      <figure class="ct-photo" onclick="this.classList.toggle('bw')"><img loading="lazy" src="contrast/portrait-mid.jpg" alt="Средний контраст"><figcaption>цвет / ч/б</figcaption></figure>
       <p class="ct-lead">Ваша внешность обладает собственной графикой.</p>
       <p class="ct-p">Разница между кожей, волосами, глазами и бровями хорошо читается, но ни одна из этих характеристик не создаёт резкого контраста.</p>
       <p class="ct-p">Волосы могут быть заметно темнее кожи, глаза достаточно выразительными, брови обозначенными. Если перевести фотографию в чёрно-белый режим, вы не увидите резкого перехода от белого к почти чёрному. Между ними множество полутонов. Ваша внешность очень пластичная с точки зрения цвета.</p>
@@ -672,7 +672,7 @@ body{background:#0D1A1E;height:100%;}
     <div class="in" style="background:var(--sand);">
       <div class="lbl">Ваш контраст внешности</div>
       <div class="ins-h">Высокий контраст</div>
-      <figure class="ct-photo" onclick="this.classList.toggle('bw')"><img src="contrast/portrait-high.jpg" alt="Высокий контраст"><figcaption>цвет / ч/б</figcaption></figure>
+      <figure class="ct-photo" onclick="this.classList.toggle('bw')"><img loading="lazy" src="contrast/portrait-high.jpg" alt="Высокий контраст"><figcaption>цвет / ч/б</figcaption></figure>
       <p class="ct-lead">Самый понятный визуальный признак: резкая разница между цветом кожи и линией роста волос.</p>
       <p class="ct-p">Тёмные волосы при значительно более светлой коже, выразительные брови, глубокий цвет глаз, чёткая графика лица. Переведите фотографию в чёрно-белый режим, и разница между светлыми и тёмными участками останется очень заметной.</p>
       <p class="ct-p">Условный визуальный образ: та самая выразительная «итальянская» внешность. Тёмные волосы, сильные брови, выразительные глаза, кожа, на фоне которой эта графика хорошо читается. Но это только образ для понимания: высокий контраст встречается при самых разных оттенках кожи, волос и глаз. Люди с более пигментированной кожей нередко легче загорают.</p>
@@ -4824,7 +4824,7 @@ html{scroll-snap-type:y proximity;}
 .cs-inst .ii-done{margin-top:14px;padding:14px;border:0.5px solid var(--gold);font-size:14px}
 .cs-inst .ii-install[hidden],.cs-inst .ii-done[hidden]{display:none !important}
 </style>
-<script src="image-install.js?v=3" data-app="color"></script>
+<script src="image-install.js?v=4" data-app="color"></script>
 <script>
 (function(){
   var b = document.getElementById('csInst');
