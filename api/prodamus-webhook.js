@@ -45,7 +45,7 @@ async function sendWelcome(email, access, welcomeMail) {
 }
 
 export default async function handler(req, res) {
-  const { applyPayment, verifySign, unflatten, upstashStore, welcomeMail } = await import('../lib/access-core.mjs');
+  const { applyPayment, verifySign, unflatten, upstashStore, welcomeMail, addonMail } = await import('../lib/access-core.mjs');
   if (req.method !== 'POST') return res.status(200).send('ok');
   const secret = process.env.PRODAMUS_SECRET, url = process.env.KV_REST_API_URL, token = process.env.KV_REST_API_TOKEN;
   if (!secret || !url || !token) { console.error('prodamus: not configured'); return res.status(503).send('not configured'); }
@@ -63,7 +63,12 @@ export default async function handler(req, res) {
   try {
     const r = await applyPayment(upstashStore(url, token), data);
     console.log('prodamus: result=' + (r.skipped || r.error || 'granted'));
-    if (r.access && r.email && !r.addon) await sendWelcome(r.email, r.access, welcomeMail).catch((e) => console.error('prodamus: mail failed'));
+    if (r.access && r.email && r.addon) await sendWelcome(r.email, r.access, addonMail).catch((e) => console.error('prodamus: addon mail failed'));
+    else if (r.access && r.email) await sendWelcome(r.email, r.access, welcomeMail).catch((e) => console.error('prodamus: mail failed'));
+    else if (r.skipped === 'addon-without-access' && r.email) {
+      const note = String(r.email).replace(/[<>&"]/g, '');
+      await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: 'Мила Ушакова <mila@milaushakova.com>', to: 'yaolkhina@gmail.com', reply_to: 'yaolkhina@gmail.com', subject: 'Продамус: доплата не открыла мужскую версию', html: `<p>Доплата пришла на почту ${note}, но действующего доступа на ней нет. Мужская версия не открылась.</p>` }) }).catch(() => {});
+    }
     return res.status(200).send('success');
   } catch (e) {
     console.error('prodamus: store failed'); // 500: Prodamus повторит уведомление

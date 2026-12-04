@@ -101,6 +101,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "vecher/**",
+      "use": "@vercel/static"
+    },
+    {
       "src": "kniga/**",
       "use": "@vercel/static"
     },
@@ -233,6 +237,11 @@
       "dest": "/tariffs.html"
     },
     {
+      "src": "/guide/index\\.html",
+      "status": 301,
+      "headers": { "Location": "/guide" }
+    },
+    {
       "src": "/guide/(.*)",
       "dest": "/guide/$1"
     },
@@ -352,6 +361,19 @@
       "headers": {
         "Location": "/ai"
       }
+    },
+    {
+      "src": "/vecher",
+      "status": 301,
+      "headers": { "Location": "/vecher/" }
+    },
+    {
+      "src": "/vecher/",
+      "dest": "/vecher/index.html"
+    },
+    {
+      "src": "/vecher/(.*)",
+      "dest": "/vecher/$1"
     },
     {
       "src": "/",

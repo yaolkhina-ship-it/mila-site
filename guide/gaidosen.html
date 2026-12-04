@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Система">
 <link rel="stylesheet" href="ux.css?v=1">
 <link rel="icon" href="/guide/icon.svg">
-<link rel="stylesheet" href="app.css?v=16">
+<link rel="stylesheet" href="app.css?v=18">
 <style>
   @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:200 300;font-display:swap;src:url(../fonts/cormorant-italic-light.woff) format('woff')}
   @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:200 300;font-display:swap;src:url(../fonts/cormorant-normal-light.woff) format('woff')}
@@ -439,7 +439,7 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg" id="p1">
     <div class="in" style="background:#f5f0ea;">
       <div class="h1">Мила Ушакова</div>
-      <img src="about-photo.jpg" alt="Mila Ushakova" style="float:left;width:190px;height:235px;border-radius:2px;object-fit:cover;object-position:center top;border:0.5px solid var(--brd);margin:0 16px 10px 0;shape-outside:margin-box;">
+      <img loading="lazy" src="about-photo.jpg" alt="Mila Ushakova" style="float:left;width:190px;height:235px;border-radius:2px;object-fit:cover;object-position:center top;border:0.5px solid var(--brd);margin:0 16px 10px 0;shape-outside:margin-box;">
       <div class="per-role" style="margin-bottom:10px;">Персональный стилист</div>
       <p class="bio-text">Персональный стилист и аналитик моды.<br>Более 7 лет работаю с клиентами по всему миру, помогая выстраивать стиль, который отражает личность, образ жизни и внутреннее состояние.</p>
       <p class="bio-text">Приглашённый редактор Vogue, L'Officiel и No Chaser.</p>
@@ -584,12 +584,12 @@ body{background:#0D1A1E;height:100%;}
         </label>
         <div class="ct-consent">Фото не покидает ваш телефон: разбор происходит прямо на этой странице, никуда не отправляется и не сохраняется.</div>
         <div class="ct-work" id="ctWork" hidden>
-          <div class="ct-pair"><img id="ctPrevC" alt=""><canvas id="ctPrevBW"></canvas></div>
+          <div class="ct-pair"><img loading="lazy" id="ctPrevC" alt=""><canvas id="ctPrevBW"></canvas></div>
           <div class="ct-status" id="ctStatus">Смотрю на светлоту кожи, волос и бровей…</div>
         </div>
         <div class="ct-result" id="ctResult" hidden></div>
       </div>
-      <img class="ct-scale" src="contrast/scale.jpg" alt="Шкала от белого к чёрному">
+      <img loading="lazy" class="ct-scale" src="contrast/scale.jpg" alt="Шкала от белого к чёрному">
     </div>
     <div class="ft" style="background:var(--sand);">Mila Ushakova</div>
   </div>
@@ -598,7 +598,7 @@ body{background:#0D1A1E;height:100%;}
     <div class="in" style="background:var(--sand);">
       <div class="lbl">Ваш контраст внешности</div>
       <div class="ins-h">Низкий контраст</div>
-      <figure class="ct-photo" onclick="this.classList.toggle('bw')"><img src="contrast/portrait-low.jpg" alt="Низкий контраст"><figcaption>цвет / ч/б</figcaption></figure>
+      <figure class="ct-photo" onclick="this.classList.toggle('bw')"><img loading="lazy" src="contrast/portrait-low.jpg" alt="Низкий контраст"><figcaption>цвет / ч/б</figcaption></figure>
       <p class="ct-lead">Ваша внешность словно написана акварелью.</p>
       <p class="ct-p">Светлая, иногда визуально полупрозрачная кожа. Светлые или достаточно мягкие волосы. Голубые, серые, серо-зелёные, светло-карие глаза могут казаться почти стеклянными. Брови не создают жёсткой графики.</p>
       <p class="ct-p"><b>Главный признак:</b> между цветом кожи, линией роста волос, глазами и бровями нет большой разницы по светлоте. На чёрно-белой фотографии лицо выглядит мягким, без резких тёмных и светлых пятен. Очень светлая кожа может быстро краснеть на солнце.</p>
@@ -632,7 +632,7 @@ body{background:#0D1A1E;height:100%;}
     <div class="in" style="background:var(--sand);">
       <div class="lbl">Ваш контраст внешности</div>
       <div class="ins-h">Средний контраст</div>
-      <figure class="ct-photo" onclick="this.classList.toggle('bw')"><img src="contrast/portrait-mid.jpg" alt="Средний контраст"><figcaption>цвет / ч/б</figcaption></figure>
+      <figure class="ct-photo" onclick="this.classList.toggle('bw')"><img loading="lazy" src="contrast/portrait-mid.jpg" alt="Средний контраст"><figcaption>цвет / ч/б</figcaption></figure>
       <p class="ct-lead">Ваша внешность обладает собственной графикой.</p>
       <p class="ct-p">Разница между кожей, волосами, глазами и бровями хорошо читается, но ни одна из этих характеристик не создаёт резкого контраста.</p>
       <p class="ct-p">Волосы могут быть заметно темнее кожи, глаза достаточно выразительными, брови обозначенными. Если перевести фотографию в чёрно-белый режим, вы не увидите резкого перехода от белого к почти чёрному. Между ними множество полутонов. Ваша внешность очень пластичная с точки зрения цвета.</p>
@@ -672,7 +672,7 @@ body{background:#0D1A1E;height:100%;}
     <div class="in" style="background:var(--sand);">
       <div class="lbl">Ваш контраст внешности</div>
       <div class="ins-h">Высокий контраст</div>
-      <figure class="ct-photo" onclick="this.classList.toggle('bw')"><img src="contrast/portrait-high.jpg" alt="Высокий контраст"><figcaption>цвет / ч/б</figcaption></figure>
+      <figure class="ct-photo" onclick="this.classList.toggle('bw')"><img loading="lazy" src="contrast/portrait-high.jpg" alt="Высокий контраст"><figcaption>цвет / ч/б</figcaption></figure>
       <p class="ct-lead">Самый понятный визуальный признак: резкая разница между цветом кожи и линией роста волос.</p>
       <p class="ct-p">Тёмные волосы при значительно более светлой коже, выразительные брови, глубокий цвет глаз, чёткая графика лица. Переведите фотографию в чёрно-белый режим, и разница между светлыми и тёмными участками останется очень заметной.</p>
       <p class="ct-p">Условный визуальный образ: та самая выразительная «итальянская» внешность. Тёмные волосы, сильные брови, выразительные глаза, кожа, на фоне которой эта графика хорошо читается. Но это только образ для понимания: высокий контраст встречается при самых разных оттенках кожи, волос и глаз. Люди с более пигментированной кожей нередко легче загорают.</p>
@@ -784,14 +784,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_oct10">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/72.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">танец · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Танец · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_oct10">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ танец</div>
+      <div class="look-num">Новинка &middot; образ Танец</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/72_dance.jpg" alt="">
@@ -819,14 +819,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_oct9">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/71.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">вестерн · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Вестерн · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_oct9">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ вестерн</div>
+      <div class="look-num">Новинка &middot; образ Вестерн</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/71_western.jpg" alt="">
@@ -857,14 +857,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_oct8">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/70.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">капли · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Капли · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_oct8">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ капли</div>
+      <div class="look-num">Новинка &middot; образ Капли</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/70_drops.jpg" alt="">
@@ -889,14 +889,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_oct6">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/68.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">камни · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Камни · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_oct6">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ камни</div>
+      <div class="look-num">Новинка &middot; образ Камни</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/68_stones.jpg" alt="">
@@ -927,14 +927,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_oct7">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/69.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">горошек · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Горошек · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_oct7">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ горошек</div>
+      <div class="look-num">Новинка &middot; образ Горошек</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/69_dots.jpg" alt="">
@@ -963,14 +963,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_oct1">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/63.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">карандаши · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Карандаши · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_oct1">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ карандаши</div>
+      <div class="look-num">Новинка &middot; образ Карандаши</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/63_pencils.jpg" alt="">
@@ -999,14 +999,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_oct2">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/64.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">занавес · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Занавес · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_oct2">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ занавес</div>
+      <div class="look-num">Новинка &middot; образ Занавес</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/64_curtain.jpg" alt="">
@@ -1031,14 +1031,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_oct3">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/65.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">хурма · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Хурма · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_oct3">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ хурма</div>
+      <div class="look-num">Новинка &middot; образ Хурма</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/65_persimmon.jpg" alt="">
@@ -1067,14 +1067,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_oct4">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/66.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">платье · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Платье · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_oct4">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ платье</div>
+      <div class="look-num">Новинка &middot; образ Платье</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/66_dress.jpg" alt="">
@@ -1101,14 +1101,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_oct5">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/67.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">бусы · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Бусы · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_oct5">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ бусы</div>
+      <div class="look-num">Новинка &middot; образ Бусы</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/67_beads.jpg" alt="">
@@ -1137,14 +1137,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_new">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/58.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">лодка · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Лодка · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_new">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ лодка</div>
+      <div class="look-num">Новинка &middot; образ Лодка</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/58_boat.jpg" alt="">
@@ -1173,14 +1173,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_new2">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/59.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">книга · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Книга · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_new2">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ книга</div>
+      <div class="look-num">Новинка &middot; образ Книга</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/59_book.jpg" alt="">
@@ -1213,14 +1213,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_new3">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/60.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">жёлтый · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Жёлтый · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_new3">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ жёлтый</div>
+      <div class="look-num">Новинка &middot; образ Жёлтый</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/60_yellow.jpg" alt="">
@@ -1250,14 +1250,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_new4">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/61.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">веер · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Веер · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_new4">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ веер</div>
+      <div class="look-num">Новинка &middot; образ Веер</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/61_fan.jpg" alt="">
@@ -1285,14 +1285,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_new5">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/62.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">книги · новинка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Книги · новинка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_new5">
     <div class="in">
-      <div class="look-num">Новинка &middot; образ книги</div>
+      <div class="look-num">Новинка &middot; образ Книги</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/62_books.jpg" alt="">
@@ -1327,14 +1327,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_1">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/48.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">здание</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Здание</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_1">
     <div class="in">
-      <div class="look-num">Новый дроп &middot; образ здание</div>
+      <div class="look-num">Новый дроп &middot; образ Здание</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/48_building.jpg" alt="">
@@ -1361,14 +1361,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_2">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/49.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">кресло</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Кресло</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_2">
     <div class="in">
-      <div class="look-num">Новый дроп &middot; образ кресло</div>
+      <div class="look-num">Новый дроп &middot; образ Кресло</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/49_armchair.jpg" alt="">
@@ -1399,14 +1399,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_3">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/50.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">перчатки</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Перчатки</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_3">
     <div class="in">
-      <div class="look-num">Новый дроп &middot; образ перчатки</div>
+      <div class="look-num">Новый дроп &middot; образ Перчатки</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/50_gloves.jpg" alt="">
@@ -1437,14 +1437,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_4">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/51.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">кофе</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Кофе</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_4">
     <div class="in">
-      <div class="look-num">Новый дроп &middot; образ кофе</div>
+      <div class="look-num">Новый дроп &middot; образ Кофе</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/51_coffee.jpg" alt="">
@@ -1471,14 +1471,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_5">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/52.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">инжир</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Инжир</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_5">
     <div class="in">
-      <div class="look-num">Новый дроп &middot; образ инжир</div>
+      <div class="look-num">Новый дроп &middot; образ Инжир</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/52_figs.jpg" alt="">
@@ -1505,14 +1505,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_6" style="display:none;">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/53.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">машина</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Машина</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_6" style="display:none;">
     <div class="in">
-      <div class="look-num">Новый дроп &middot; образ машина</div>
+      <div class="look-num">Новый дроп &middot; образ Машина</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <!-- TODO: заменить на реальный коллаж образа -->
@@ -1534,14 +1534,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_7" style="display:none;">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/54.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">парча</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Парча</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_7" style="display:none;">
     <div class="in">
-      <div class="look-num">Новый дроп &middot; образ парча</div>
+      <div class="look-num">Новый дроп &middot; образ Парча</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <!-- TODO: заменить на реальный коллаж образа -->
@@ -1563,14 +1563,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_8" style="display:none;">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/55.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">шампанское</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Шампанское</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_8" style="display:none;">
     <div class="in">
-      <div class="look-num">Новый дроп &middot; образ шампанское</div>
+      <div class="look-num">Новый дроп &middot; образ Шампанское</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <!-- TODO: заменить на реальный коллаж образа -->
@@ -1592,14 +1592,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_9" style="display:none;">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/56.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">вязка</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Вязка</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_9" style="display:none;">
     <div class="in">
-      <div class="look-num">Новый дроп &middot; образ вязка</div>
+      <div class="look-num">Новый дроп &middot; образ Вязка</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <!-- TODO: заменить на реальный коллаж образа -->
@@ -1621,14 +1621,14 @@ body{background:#0D1A1E;height:100%;}
   <div class="pg pal-pg" id="p_drop_10">
     <div class="in">
       <div class="pal-full-wrap"><img loading="lazy" class="pal-full-img" src="palitry/57.jpg"></div>
-      <div class="pal-pg-nav"><span class="pal-pg-counter">яблоки</span></div>
+      <div class="pal-pg-nav"><span class="pal-pg-counter">Яблоки</span></div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
 
   <div class="pg look-pg" id="p_look_drop_10">
     <div class="in">
-      <div class="look-num">Новый дроп &middot; образ яблоки</div>
+      <div class="look-num">Новый дроп &middot; образ Яблоки</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/57_apples.jpg" alt="">
@@ -1665,14 +1665,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/01.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">скамейка</span>
+        <span class="pal-pg-counter">Скамейка</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_1">
     <div class="in">
-      <div class="look-num">раздел 04 · образ скамейка</div>
+      <div class="look-num">раздел 04 · образ Скамейка</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/01_coffee.jpg" alt="">
@@ -1704,14 +1704,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/02.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">мячи</span>
+        <span class="pal-pg-counter">Мячи</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_2">
     <div class="in">
-      <div class="look-num">раздел 04 · образ мячи</div>
+      <div class="look-num">раздел 04 · образ Мячи</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/02_tennisballs.jpg" alt="">
@@ -1745,14 +1745,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/47.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">ретро</span>
+        <span class="pal-pg-counter">Ретро</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_5_retro">
     <div class="in">
-      <div class="look-num">раздел 04 · образ ретро</div>
+      <div class="look-num">раздел 04 · образ Ретро</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/retro.jpg" alt="">
@@ -1785,14 +1785,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/19.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">помидоры</span>
+        <span class="pal-pg-counter">Помидоры</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_25">
     <div class="in">
-      <div class="look-num">раздел 04 · образ помидоры</div>
+      <div class="look-num">раздел 04 · образ Помидоры</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/19.jpg" alt="">
@@ -1828,14 +1828,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/26.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">плащ</span>
+        <span class="pal-pg-counter">Плащ</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_34">
     <div class="in">
-      <div class="look-num">раздел 04 · образ плащ</div>
+      <div class="look-num">раздел 04 · образ Плащ</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/26_coat.jpg" alt="">
@@ -1870,14 +1870,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/34.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">перья</span>
+        <span class="pal-pg-counter">Перья</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_42">
     <div class="in">
-      <div class="look-num">раздел 04 · образ перья</div>
+      <div class="look-num">раздел 04 · образ Перья</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/34_feathers.jpg" alt="">
@@ -1911,14 +1911,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/35.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">малина</span>
+        <span class="pal-pg-counter">Малина</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_43">
     <div class="in">
-      <div class="look-num">раздел 04 · образ малина</div>
+      <div class="look-num">раздел 04 · образ Малина</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/35_raspberry.jpg" alt="">
@@ -1950,14 +1950,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/37.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">коса</span>
+        <span class="pal-pg-counter">Коса</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_last" style="display:none;">
     <div class="in">
-      <div class="look-num">раздел 04 · образ коса</div>
+      <div class="look-num">раздел 04 · образ Коса</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
       <div class="look-links"></div>
@@ -1975,14 +1975,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/04.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">веер</span>
+        <span class="pal-pg-counter">Веер</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_4">
     <div class="in">
-      <div class="look-num">раздел 04 · образ веер</div>
+      <div class="look-num">раздел 04 · образ Веер</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/04_fan.jpg" alt="">
@@ -2016,14 +2016,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/14.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">сандалии</span>
+        <span class="pal-pg-counter">Сандалии</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_18">
     <div class="in">
-      <div class="look-num">раздел 04 · образ сандалии</div>
+      <div class="look-num">раздел 04 · образ Сандалии</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/14_bluepants.jpg" alt="">
@@ -2061,14 +2061,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/22.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">бусины</span>
+        <span class="pal-pg-counter">Бусины</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_30">
     <div class="in">
-      <div class="look-num">раздел 04 · образ бусины</div>
+      <div class="look-num">раздел 04 · образ Бусины</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/22_beads.jpg" alt="">
@@ -2107,14 +2107,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/07.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">кресла</span>
+        <span class="pal-pg-counter">Кресла</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_7">
     <div class="in">
-      <div class="look-num">раздел 04 · образ кресла</div>
+      <div class="look-num">раздел 04 · образ Кресла</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/07_camel.jpg" alt="">
@@ -2148,14 +2148,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/38.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">теннис</span>
+        <span class="pal-pg-counter">Теннис</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_6_tennis">
     <div class="in">
-      <div class="look-num">раздел 04 · образ теннис</div>
+      <div class="look-num">раздел 04 · образ Теннис</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/tennis.jpg" alt="">
@@ -2193,14 +2193,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/10.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">лестница</span>
+        <span class="pal-pg-counter">Лестница</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_10" style="display:none;">
     <div class="in">
-      <div class="look-num">раздел 04 · образ лестница</div>
+      <div class="look-num">раздел 04 · образ Лестница</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
       <div class="look-links"></div>
@@ -2221,14 +2221,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/16.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">холмы</span>
+        <span class="pal-pg-counter">Холмы</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_20" style="display:none;">
     <div class="in">
-      <div class="look-num">раздел 04 · образ холмы</div>
+      <div class="look-num">раздел 04 · образ Холмы</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
       <div class="look-links"></div>
@@ -2248,14 +2248,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/17.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">помада</span>
+        <span class="pal-pg-counter">Помада</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_21">
     <div class="in">
-      <div class="look-num">раздел 04 · образ помада</div>
+      <div class="look-num">раздел 04 · образ Помада</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/17_orange.jpg" alt="">
@@ -2289,14 +2289,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/29.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">цитрус</span>
+        <span class="pal-pg-counter">Цитрус</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_37" style="display:none;">
     <div class="in">
-      <div class="look-num">раздел 04 · образ цитрус</div>
+      <div class="look-num">раздел 04 · образ Цитрус</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
       <div class="look-links"></div>
@@ -2317,14 +2317,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/40.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">мел</span>
+        <span class="pal-pg-counter">Мел</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_0_chalk">
     <div class="in">
-      <div class="look-num">раздел 04 · образ мел</div>
+      <div class="look-num">раздел 04 · образ Мел</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/pink_scarf.jpg" alt="">
@@ -2362,14 +2362,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/20.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">туфля</span>
+        <span class="pal-pg-counter">Туфля</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_26" style="display:none;">
     <div class="in">
-      <div class="look-num">раздел 04 · образ туфля</div>
+      <div class="look-num">раздел 04 · образ Туфля</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
       <div class="look-links"></div>
@@ -2389,14 +2389,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/21.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">закат</span>
+        <span class="pal-pg-counter">Закат</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_27">
     <div class="in">
-      <div class="look-num">раздел 04 · образ закат</div>
+      <div class="look-num">раздел 04 · образ Закат</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/21_sails.jpg" alt="">
@@ -2429,14 +2429,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/23.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">флотилия</span>
+        <span class="pal-pg-counter">Флотилия</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_31" style="display:none;">
     <div class="in">
-      <div class="look-num">раздел 04 · образ флотилия</div>
+      <div class="look-num">раздел 04 · образ Флотилия</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
       <div class="look-links"></div>
@@ -2457,14 +2457,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/24.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">лимоны</span>
+        <span class="pal-pg-counter">Лимоны</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_32">
     <div class="in">
-      <div class="look-num">раздел 04 · образ лимоны</div>
+      <div class="look-num">раздел 04 · образ Лимоны</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/24_lemons.jpg" alt="">
@@ -2499,14 +2499,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/41.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">корт</span>
+        <span class="pal-pg-counter">Корт</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_tennis_court">
     <div class="in">
-      <div class="look-num">раздел 04 · образ корт</div>
+      <div class="look-num">раздел 04 · образ Корт</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/tennis_court.jpg" alt="">
@@ -2540,14 +2540,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/25.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">плетёнка</span>
+        <span class="pal-pg-counter">Плетёнка</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_33">
     <div class="in">
-      <div class="look-num">раздел 04 · образ плетёнка</div>
+      <div class="look-num">раздел 04 · образ Плетёнка</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/25_pinstripe.jpg" alt="">
@@ -2582,14 +2582,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/06.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">ягоды</span>
+        <span class="pal-pg-counter">Ягоды</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_6" style="display:none;">
     <div class="in">
-      <div class="look-num">раздел 04 · образ ягоды</div>
+      <div class="look-num">раздел 04 · образ Ягоды</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
       <div class="look-links"></div>
@@ -2609,14 +2609,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/13.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">кисть</span>
+        <span class="pal-pg-counter">Кисть</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_17">
     <div class="in">
-      <div class="look-num">раздел 04 · образ кисть</div>
+      <div class="look-num">раздел 04 · образ Кисть</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/17.jpg" alt="">
@@ -2654,14 +2654,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/27.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">подиум</span>
+        <span class="pal-pg-counter">Подиум</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_35">
     <div class="in">
-      <div class="look-num">раздел 04 · образ подиум</div>
+      <div class="look-num">раздел 04 · образ Подиум</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/35_podium.jpg" alt="">
@@ -2696,14 +2696,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/28.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">вязка</span>
+        <span class="pal-pg-counter">Вязка</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_36" style="display:none;">
     <div class="in">
-      <div class="look-num">раздел 04 · образ вязка</div>
+      <div class="look-num">раздел 04 · образ Вязка</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
       <div class="look-links"></div>
@@ -2724,14 +2724,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/30.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">лодки</span>
+        <span class="pal-pg-counter">Лодки</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_38">
     <div class="in">
-      <div class="look-num">раздел 04 · образ лодки</div>
+      <div class="look-num">раздел 04 · образ Лодки</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/38.jpg" alt="">
@@ -2770,14 +2770,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/39.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">город</span>
+        <span class="pal-pg-counter">Город</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_37_city">
     <div class="in">
-      <div class="look-num">раздел 04 · образ город</div>
+      <div class="look-num">раздел 04 · образ Город</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/city.jpg" alt="">
@@ -2813,14 +2813,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/45.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">деним</span>
+        <span class="pal-pg-counter">Деним</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_city_denim">
     <div class="in">
-      <div class="look-num">раздел 04 · образ деним</div>
+      <div class="look-num">раздел 04 · образ Деним</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/denim.jpg" alt="">
@@ -2855,14 +2855,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/32.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">меланж</span>
+        <span class="pal-pg-counter">Меланж</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_40">
     <div class="in">
-      <div class="look-num">раздел 04 · образ меланж</div>
+      <div class="look-num">раздел 04 · образ Меланж</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/32_bluesweater.jpg" alt="">
@@ -2899,14 +2899,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/44.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">фетр</span>
+        <span class="pal-pg-counter">Фетр</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_35_felt">
     <div class="in">
-      <div class="look-num">раздел 04 · образ фетр</div>
+      <div class="look-num">раздел 04 · образ Фетр</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/felt.jpg" alt="">
@@ -2941,14 +2941,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/08.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">подушки</span>
+        <span class="pal-pg-counter">Подушки</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_8">
     <div class="in">
-      <div class="look-num">раздел 04 · образ подушки</div>
+      <div class="look-num">раздел 04 · образ Подушки</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/08_pillows.jpg" alt="">
@@ -2982,14 +2982,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/09.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">тренч</span>
+        <span class="pal-pg-counter">Тренч</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_9">
     <div class="in">
-      <div class="look-num">раздел 04 · образ тренч</div>
+      <div class="look-num">раздел 04 · образ Тренч</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/09_trench.jpg" alt="">
@@ -3027,14 +3027,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/46.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">сафари</span>
+        <span class="pal-pg-counter">Сафари</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_9_safari">
     <div class="in">
-      <div class="look-num">раздел 04 · образ сафари</div>
+      <div class="look-num">раздел 04 · образ Сафари</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/safari.jpg" alt="">
@@ -3072,14 +3072,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/12.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">песок</span>
+        <span class="pal-pg-counter">Песок</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_12">
     <div class="in">
-      <div class="look-num">раздел 04 · образ песок</div>
+      <div class="look-num">раздел 04 · образ Песок</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/12_sand.jpg" alt="">
@@ -3115,14 +3115,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/15.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">пробки</span>
+        <span class="pal-pg-counter">Пробки</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_19">
     <div class="in">
-      <div class="look-num">раздел 04 · образ пробки</div>
+      <div class="look-num">раздел 04 · образ Пробки</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/15.jpg" alt="">
@@ -3161,14 +3161,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/36.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">кофе</span>
+        <span class="pal-pg-counter">Кофе</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_44">
     <div class="in">
-      <div class="look-num">раздел 04 · образ кофе</div>
+      <div class="look-num">раздел 04 · образ Кофе</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/44_coffee.jpg" alt="">
@@ -3202,14 +3202,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/05.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">авто</span>
+        <span class="pal-pg-counter">Авто</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_5">
     <div class="in">
-      <div class="look-num">раздел 04 · образ авто</div>
+      <div class="look-num">раздел 04 · образ Авто</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/06.jpg" alt="">
@@ -3249,14 +3249,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/18.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">стулья</span>
+        <span class="pal-pg-counter">Стулья</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_22">
     <div class="in">
-      <div class="look-num">раздел 04 · образ стулья</div>
+      <div class="look-num">раздел 04 · образ Стулья</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/18.jpg" alt="">
@@ -3290,14 +3290,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/43.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">паруса</span>
+        <span class="pal-pg-counter">Паруса</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_1_sails">
     <div class="in">
-      <div class="look-num">раздел 04 · образ паруса</div>
+      <div class="look-num">раздел 04 · образ Паруса</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/sails2.jpg" alt="">
@@ -3329,14 +3329,14 @@ body{background:#0D1A1E;height:100%;}
         <img loading="lazy" class="pal-full-img" src="palitry/33.jpg">
       </div>
       <div class="pal-pg-nav">
-        <span class="pal-pg-counter">овчина</span>
+        <span class="pal-pg-counter">Овчина</span>
       </div>
     </div>
     <div class="ft">Mila Ushakova</div>
   </div>
   <div class="pg look-pg" id="p_look_41">
     <div class="in">
-      <div class="look-num">раздел 04 · образ овчина</div>
+      <div class="look-num">раздел 04 · образ Овчина</div>
       <div class="look-title"></div>
       <div class="look-collage-wrap">
         <img loading="lazy" src="looks/33_dustyblue.jpg" alt="">
@@ -4824,7 +4824,7 @@ html{scroll-snap-type:y proximity;}
 .cs-inst .ii-done{margin-top:14px;padding:14px;border:0.5px solid var(--gold);font-size:14px}
 .cs-inst .ii-install[hidden],.cs-inst .ii-done[hidden]{display:none !important}
 </style>
-<script src="image-install.js?v=3" data-app="color"></script>
+<script src="image-install.js?v=4" data-app="color"></script>
 <script>
 (function(){
   var b = document.getElementById('csInst');
@@ -4835,5 +4835,5 @@ html{scroll-snap-type:y proximity;}
 })();
 </script>
 <script src="ux.js?v=5"></script>
-<script src="app.js?v=32"></script>
+<script src="app.js?v=34"></script>
 </body></html>

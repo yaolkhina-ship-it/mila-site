@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<base href="/vecher/">
+<meta name="theme-color" content="#100C09">
+<title>Система цветовых сочетаний. Вечер</title>
+<style>
+@font-face{font-family:'PT Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pt-serif-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'PT Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pt-serif-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --night:#100C09;
+  --fold:#2A1C14;
+  --velvet:#3A2419;
+  --sheen:#C4B5A4;
+  --mist:#D4CBC0;
+  --paper:#F4EFE8;
+  --line:rgba(196,181,164,.42);
+  --serif:'PT Serif',Georgia,serif;
+  --sans:'PT Serif',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--night);
+  color:var(--paper);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--velvet);color:var(--paper)}
+:focus-visible{outline:1px solid var(--sheen);outline-offset:3px}
+button,a{color:inherit;font:inherit}
+button{background:none;border:0;cursor:pointer;text-align:left}
+a{text-decoration:none}
+
+.desk{
+  height:100%;
+  display:flex;
+  justify-content:center;
+}
+.side{display:none}
+.frame{
+  position:relative;
+  width:min(100%,440px);
+  height:100%;
+  min-height:0;
+}
+.phone{
+  width:100%;
+  height:100%;
+  min-height:0;
+  background:var(--night);
+  border:1px solid rgba(196,181,164,.28);
+  overflow:auto;
+  scroll-snap-type:y proximity;
+  scrollbar-color:var(--velvet) transparent;
+}
+.menu-btn{
+  position:absolute;z-index:6;top:12px;right:8px;
+  width:44px;height:44px;display:grid;place-items:center;color:var(--paper);
+}
+.menu-btn svg{display:block}
+.menu-btn .x{display:none}
+.menu-btn[aria-expanded="true"] .bars{display:none}
+.menu-btn[aria-expanded="true"] .x{display:block}
+.care{
+  position:absolute;z-index:6;right:12px;bottom:36px;
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);
+}
+.care:hover{color:var(--paper)}
+.sheet{
+  position:absolute;inset:0;z-index:5;display:none;
+  background:#100C09;padding:72px 46px 28px 28px;
+  flex-direction:column;
+}
+.sheet.on{display:flex}
+.sheet a{display:block;padding:16px 0;border-top:1px solid var(--line);font-size:20px}
+.sheet a:last-child{border-bottom:1px solid var(--line)}
+.sheet a:hover{color:var(--sheen)}
+.phone::-webkit-scrollbar{width:8px}
+.phone::-webkit-scrollbar-thumb{background:var(--velvet)}
+.screen{
+  min-height:100%;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+
+.cover{
+  min-height:100%;
+  background:#0B0603 url(cover-lustra.jpg) center 18%/cover no-repeat;
+  justify-content:flex-end;
+}
+.cover::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(11,6,3,0) 38%,rgba(16,12,9,.45) 64%,rgba(16,12,9,.92) 100%);
+  pointer-events:none;
+}
+.cover-in{position:relative;z-index:1;padding:0 32px 36px;text-align:center}
+.cover h1{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(48px,13vw,64px);
+  line-height:.96;
+  letter-spacing:0;
+}
+.cover .rule{width:48px;height:1px;background:var(--sheen);margin:22px auto 16px}
+.cover .sys{
+  font-size:12px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--mist);
+  line-height:1.7;
+}
+.hint{
+  margin-top:28px;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  color:var(--mist);
+  font-size:11px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.hint i{
+  width:10px;height:10px;
+  border-right:1px solid var(--sheen);
+  border-bottom:1px solid var(--sheen);
+  transform:rotate(45deg);
+  animation:bob 2.2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.hint i{animation:none}}
+
+.pad{padding:32px 42px 28px 26px;flex:1;display:flex;flex-direction:column}
+h2{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:32px;
+  line-height:1.12;
+  letter-spacing:0;
+  margin:0 0 18px;
+}
+.lead{color:var(--mist);font-size:15px;line-height:1.55;max-width:36ch;margin-bottom:22px}
+.ft{
+  margin-top:auto;
+  padding-top:22px;
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--mist);
+}
+
+.steps{list-style:none}
+.steps li{
+  padding:14px 0;
+  border-top:1px solid var(--line);
+  color:var(--mist);
+  font-size:15px;
+  line-height:1.5;
+}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps b{color:var(--paper);font-weight:400}
+
+.rows{list-style:none}
+.rows a,.rows button{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  width:100%;
+  padding:16px 0;
+  border-top:1px solid var(--line);
+  font-size:18px;
+}
+.rows li:last-child a,.rows li:last-child button{border-bottom:1px solid var(--line)}
+.rows a:hover,.rows button:hover{color:var(--sheen)}
+.rows small{color:var(--mist);font-size:12px;letter-spacing:.08em}
+
+.tones{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.tones a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  font-size:16px;
+}
+.tones a:hover{color:var(--sheen)}
+.sw{width:14px;height:14px;flex:none;border:1px solid rgba(232,234,246,.25)}
+
+.hero{
+  margin:0 -26px 22px;
+  height:210px;
+  background:#0B0603 url(cover-lustra.jpg) center 30%/cover no-repeat;
+}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+.chips figure{margin:0}
+.chips .c{height:72px;border:1px solid rgba(232,234,246,.16)}
+.chips figcaption{margin-top:8px;font-size:12px;line-height:1.35}
+.chips figcaption span{display:block;color:var(--mist);font-size:10px;letter-spacing:.04em;margin-top:2px}
+
+.empty{
+  aspect-ratio:3/4;
+  border:1px dashed rgba(168,180,220,.55);
+  display:flex;
+  align-items:flex-end;
+  padding:16px;
+  color:var(--mist);
+  font-size:14px;
+  margin-bottom:8px;
+}
+.piece{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:13px 0;border-top:1px solid var(--line);color:var(--mist);font-size:15px;width:100%
+}
+.piece:last-child{border-bottom:1px solid var(--line)}
+.piece[disabled]{cursor:default;opacity:.8}
+
+.back{
+  display:inline-block;
+  margin-bottom:18px;
+  color:var(--sheen);
+  font-size:13px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.back:hover{color:var(--paper)}
+
+.note{
+  color:var(--paper);
+}
+.note h2{font-size:48px;margin-bottom:8px}
+.note .pair{margin:18px 0 6px;color:var(--sheen);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.note p{color:var(--mist);font-size:15px;line-height:1.55;margin-bottom:10px}
+.sample-sans{font-size:18px;color:var(--paper);line-height:1.45;margin-bottom:8px}
+
+.side{padding-top:12px;max-width:420px}
+.side h2{font-size:36px}
+.side p{color:var(--mist);font-size:15px;line-height:1.55;margin-bottom:14px}
+.side .pair{color:var(--sheen);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:18px 0 6px}
+.side .big{font-family:var(--serif);font-size:56px;line-height:1;margin:6px 0 10px}
+
+#type{display:none}
+@media (max-width:860px){
+  .desk{grid-template-columns:1fr;padding:0;gap:0}
+  .frame{width:100%;height:100%;min-height:0}
+  .phone{border:0}
+  .side{display:none}
+}
+</style>
+</head>
+<body>
+<div class="desk">
+  <div class="frame">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="sheet">
+    <svg class="bars" viewBox="0 0 24 16" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M0 1h24M0 8h24M0 15h24"/></svg>
+    <svg class="x" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+  </button>
+  <a class="care" href="https://t.me/MilaUshakova_ClubBot?start=support" target="_blank" rel="noopener">Служба заботы</a>
+  <nav class="sheet" id="sheet">
+    <a href="#use">Как пользоваться</a>
+    <a href="#nav">Разделы</a>
+    <a href="#tones">Цветовые сочетания</a>
+    <a href="#look">Образы</a>
+    <a href="#cats">Категории</a>
+  </nav>
+  <main class="phone" id="phone">
+
+    <section class="screen cover" id="cover">
+      <div class="cover-in">
+        <h1>Вечер</h1>
+        <div class="rule"></div>
+        <p class="sys">Система цветовых<br>сочетаний</p>
+        <a class="hint" href="#use">Листать<i></i></a>
+      </div>
+    </section>
+
+    <section class="screen" id="use">
+      <div class="pad">
+        <h2>Как пользоваться</h2>
+        <ol class="steps">
+          <li><b>1.</b> Сохраните на экран телефона и открывайте иконкой. В Safari: «Поделиться», затем «На экран Домой». В Chrome: меню, затем «Добавить на главный экран».</li>
+          <li><b>2.</b> Листайте вниз. Каждая секция занимает один экран.</li>
+          <li><b>3.</b> На фото образа нажимайте на точку у изделия. Откроется страница, где его можно купить.</li>
+          <li><b>4.</b> «Цветовые сочетания» разбиты по оттенкам. Выберите нужный в разделе.</li>
+        </ol>
+        <p class="ft">Мила Ушакова</p>
+      </div>
+    </section>
+
+    <section class="screen" id="nav">
+      <div class="pad">
+        <h2>Разделы</h2>
+        <ul class="rows">
+          <li><a href="#tones">Цветовые сочетания <small>по оттенкам</small></a></li>
+          <li><a href="#look">Образы <small>пока пусто</small></a></li>
+          <li><a href="#cats">Категории <small>обувь, сумки, верх</small></a></li>
+        </ul>
+        <p class="lead" style="margin-top:22px">Тексты Милы и фото образов встанут в эти же экраны. Сейчас стоит только устройство.</p>
+        <p class="ft">Мила Ушакова</p>
+      </div>
+    </section>
+
+    <section class="screen" id="tones">
+      <div class="pad">
+        <a class="back" href="#nav">Назад</a>
+        <h2>Оттенки</h2>
+        <nav class="tones" id="toneList">
+          <a href="#blue" data-tone="Хрусталь"><i class="sw" style="background:#C9CBCA"></i>Хрусталь</a>
+          <a href="#empty" data-tone="Красный"><i class="sw" style="background:#6E2430"></i>Красный</a>
+          <a href="#empty" data-tone="Розовый"><i class="sw" style="background:#8C4D62"></i>Розовый</a>
+          <a href="#empty" data-tone="Оранжевый"><i class="sw" style="background:#A85A32"></i>Оранжевый</a>
+          <a href="#empty" data-tone="Жёлтый"><i class="sw" style="background:#C4A15A"></i>Жёлтый</a>
+          <a href="#empty" data-tone="Зелёный"><i class="sw" style="background:#2E4A3A"></i>Зелёный</a>
+          <a href="#empty" data-tone="Фиолетовый"><i class="sw" style="background:#3A2C55"></i>Фиолетовый</a>
+          <a href="#empty" data-tone="Бежевый и коричневый"><i class="sw" style="background:#6B5344"></i>Бежевый и коричневый</a>
+          <a href="#empty" data-tone="Серый и чёрный"><i class="sw" style="background:#2A2C31"></i>Серый и чёрный</a>
+        </nav>
+        <p class="ft">Мила Ушакова</p>
+      </div>
+    </section>
+
+    <section class="screen" id="blue">
+      <div class="pad">
+        <a class="back" href="#tones">Назад</a>
+        <h2>Хрусталь</h2>
+        <p class="lead">Четыре оттенка сняты с люстры. Так будет выглядеть страница цвета, когда появится подборка.</p>
+        <div class="hero" role="img" aria-label="Люстра, заставка вечера"></div>
+        <div class="chips">
+          <figure><div class="c" style="background:#100C09"></div><figcaption>Ночь<span>#100C09</span></figcaption></figure>
+          <figure><div class="c" style="background:#3A2419"></div><figcaption>Бронза<span>#3A2419</span></figcaption></figure>
+          <figure><div class="c" style="background:#C9CBCA"></div><figcaption>Хрусталь<span>#C9CBCA</span></figcaption></figure>
+          <figure><div class="c" style="background:#F4EFE8"></div><figcaption>Блик<span>#F4EFE8</span></figcaption></figure>
+        </div>
+        <p class="ft">Мила Ушакова</p>
+      </div>
+    </section>
+
+    <section class="screen" id="empty">
+      <div class="pad">
+        <a class="back" href="#tones">Назад</a>
+        <h2 id="emptyTitle">Красный</h2>
+        <p class="lead" id="emptyLead">Подборка для этого оттенка ещё не собрана.</p>
+        <div class="empty">Фото образа</div>
+        <p class="ft">Мила Ушакова</p>
+      </div>
+    </section>
+
+    <section class="screen" id="look">
+      <div class="pad">
+        <a class="back" href="#nav">Назад</a>
+        <h2>Образ</h2>
+        <p class="lead">Место под фото и список вещей. Точка на фото откроет магазин, как в дневной системе.</p>
+        <div class="empty">Фото образа</div>
+        <button class="piece" disabled>Изделие <span>ссылка</span></button>
+        <button class="piece" disabled>Изделие <span>ссылка</span></button>
+        <button class="piece" disabled>Изделие <span>ссылка</span></button>
+        <p class="ft">Мила Ушакова</p>
+      </div>
+    </section>
+
+    <section class="screen" id="cats">
+      <div class="pad">
+        <a class="back" href="#nav">Назад</a>
+        <h2>Категории</h2>
+        <ul class="rows">
+          <li><a href="#look">Обувь</a></li>
+          <li><a href="#look">Сумки</a></li>
+          <li><a href="#look">Верх</a></li>
+          <li><a href="#look">Аксессуары</a></li>
+        </ul>
+        <p class="ft">Мила Ушакова</p>
+      </div>
+    </section>
+
+    <section class="screen note" id="type">
+      <div class="pad">
+        <a class="back" href="#nav">Назад</a>
+        <p class="pair">Шрифт</p>
+        <h2>Вечер</h2>
+        <p>PT Serif. Тот же шрифт, что в основной системе цвета: заголовки, текст и кнопки.</p>
+        <p class="sample-sans">Система цветовых сочетаний. Оттенок, образ, категория.</p>
+        <p class="ft">Мила Ушакова</p>
+      </div>
+    </section>
+
+  </main>
+  </div>
+
+  <aside class="side">
+    <p class="pair">Вечер</p>
+    <p class="big">Люстра</p>
+    <p>Заставка и цвет взяты с люстры. Дневная система на сайте не менялась.</p>
+    <p class="pair">Шрифт</p>
+    <p>PT Serif, как в основной системе цвета. Им набраны заголовки, текст и кнопки.</p>
+    <p class="pair">Цвета</p>
+    <p>Ночь #100C09, складка #2A1C14, бархат #3A2419, блик #C4B5A4. Текст #F4EFE8.</p>
+    <p>Один оттенок заполнен как образец. Остальные оттенки, образы и категории пока пустые места.</p>
+  </aside>
+</div>
+<script>
+var menuBtn = document.getElementById('menuBtn');
+var sheet = document.getElementById('sheet');
+function setMenu(open){
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  sheet.classList.toggle('on', open);
+}
+menuBtn.addEventListener('click', function(){ setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+sheet.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
+document.body.setAttribute('data-menu-ready', '1');
+document.querySelectorAll('#toneList a[href="#empty"]').forEach(function(a){
+  a.addEventListener('click', function(){
+    var name = a.getAttribute('data-tone');
+    document.getElementById('emptyTitle').textContent = name;
+    document.getElementById('emptyLead').textContent = 'Подборка «' + name.toLowerCase() + '» ещё не собрана. Здесь встанут фото и комментарий.';
+  });
+});
+</script>
+</body>
+</html>
