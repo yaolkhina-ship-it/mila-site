@@ -8,5 +8,6 @@ Disallow: /private/
 Disallow: /api/
 Disallow: /guide/business
 Disallow: /guide/gaidosen
+Disallow: /vecher/app
 
 Sitemap: https://www.milaushakova.com/sitemap.xml

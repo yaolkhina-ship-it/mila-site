@@ -407,6 +407,17 @@
       "dest": "/vecher/index.html"
     },
     {
+      "src": "/vecher/app",
+      "status": 301,
+      "headers": {
+        "Location": "/vecher/app/"
+      }
+    },
+    {
+      "src": "/vecher/app/",
+      "dest": "/vecher/app/index.html"
+    },
+    {
       "src": "/vecher/(.*)",
       "dest": "/vecher/$1"
     },

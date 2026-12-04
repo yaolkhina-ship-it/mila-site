@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080C18">
-<title>Система цветовых сочетаний. Вечер. Шаблон</title>
+<meta name="robots" content="noindex">
+<base href="/vecher/app/">
+<meta name="theme-color" content="#100C09">
+<title>Система цветовых сочетаний. Вечер</title>
 <style>
-@font-face{font-family:'Prata';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/prata-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'Prata';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/prata-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Tenor Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/tenor-sans-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'Tenor Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/tenor-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'PT Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pt-serif-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'PT Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pt-serif-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
-  --night:#080C18;
-  --fold:#12183A;
-  --velvet:#1C2755;
-  --sheen:#6580C3;
-  --mist:#A8B4DC;
-  --paper:#E8EAF6;
-  --line:rgba(101,128,195,.38);
-  --serif:'Prata',Georgia,serif;
-  --sans:'Tenor Sans',Georgia,sans-serif;
+  --night:#100C09;
+  --fold:#2A1C14;
+  --velvet:#3A2419;
+  --sheen:#C4B5A4;
+  --mist:#D4CBC0;
+  --paper:#F4EFE8;
+  --line:rgba(196,181,164,.42);
+  --serif:'PT Serif',Georgia,serif;
+  --sans:'PT Serif',Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -55,7 +55,7 @@ a{text-decoration:none}
   height:100%;
   min-height:0;
   background:var(--night);
-  border:1px solid rgba(101,128,195,.28);
+  border:1px solid rgba(196,181,164,.28);
   overflow:auto;
   scroll-snap-type:y proximity;
   scrollbar-color:var(--velvet) transparent;
@@ -69,14 +69,20 @@ a{text-decoration:none}
 .menu-btn[aria-expanded="true"] .bars{display:none}
 .menu-btn[aria-expanded="true"] .x{display:block}
 .care{
-  position:absolute;z-index:6;right:12px;bottom:36px;
-  writing-mode:vertical-rl;transform:rotate(180deg);
-  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);
+  position:fixed;
+  right:max(14px,env(safe-area-inset-right,0px));
+  bottom:max(22px,env(safe-area-inset-bottom,0px));
+  z-index:20;
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  font-size:11px;font-weight:300;letter-spacing:.22em;text-transform:uppercase;
+  color:#C9A96A;
+  text-decoration:none;
 }
-.care:hover{color:var(--paper)}
+.care:hover{color:#fff}
 .sheet{
   position:absolute;inset:0;z-index:5;display:none;
-  background:#080C18;padding:72px 46px 28px 28px;
+  background:#100C09;padding:72px 46px 28px 28px;
   flex-direction:column;
 }
 .sheet.on{display:flex}
@@ -95,22 +101,22 @@ a{text-decoration:none}
 
 .cover{
   min-height:100%;
-  background:#020107 url(cover.jpg) center/cover no-repeat;
+  background:#0B0603 url(cover-lustra.jpg) center 18%/cover no-repeat;
   justify-content:flex-end;
 }
 .cover::after{
   content:"";
   position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(2,1,7,0) 42%,rgba(8,12,24,.55) 68%,rgba(8,12,24,.92) 100%);
+  background:linear-gradient(180deg,rgba(11,6,3,0) 38%,rgba(16,12,9,.45) 64%,rgba(16,12,9,.92) 100%);
   pointer-events:none;
 }
 .cover-in{position:relative;z-index:1;padding:0 32px 36px;text-align:center}
 .cover h1{
   font-family:var(--serif);
   font-weight:400;
-  font-size:clamp(64px,18vw,84px);
-  line-height:.92;
-  letter-spacing:-.02em;
+  font-size:clamp(48px,13vw,64px);
+  line-height:.96;
+  letter-spacing:0;
 }
 .cover .rule{width:48px;height:1px;background:var(--sheen);margin:22px auto 16px}
 .cover .sys{
@@ -145,9 +151,9 @@ a{text-decoration:none}
 h2{
   font-family:var(--serif);
   font-weight:400;
-  font-size:40px;
-  line-height:1.05;
-  letter-spacing:-.02em;
+  font-size:32px;
+  line-height:1.12;
+  letter-spacing:0;
   margin:0 0 18px;
 }
 .lead{color:var(--mist);font-size:15px;line-height:1.55;max-width:36ch;margin-bottom:22px}
@@ -200,7 +206,7 @@ h2{
 .hero{
   margin:0 -26px 22px;
   height:210px;
-  background:#020107 url(cover.jpg) center 30%/cover no-repeat;
+  background:#0B0603 url(cover-lustra.jpg) center 30%/cover no-repeat;
 }
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
 .chips figure{margin:0}
@@ -315,7 +321,7 @@ h2{
         <a class="back" href="#nav">Назад</a>
         <h2>Оттенки</h2>
         <nav class="tones" id="toneList">
-          <a href="#blue" data-tone="Синий"><i class="sw" style="background:#1C2755"></i>Синий</a>
+          <a href="#blue" data-tone="Хрусталь"><i class="sw" style="background:#C9CBCA"></i>Хрусталь</a>
           <a href="#empty" data-tone="Красный"><i class="sw" style="background:#6E2430"></i>Красный</a>
           <a href="#empty" data-tone="Розовый"><i class="sw" style="background:#8C4D62"></i>Розовый</a>
           <a href="#empty" data-tone="Оранжевый"><i class="sw" style="background:#A85A32"></i>Оранжевый</a>
@@ -332,14 +338,14 @@ h2{
     <section class="screen" id="blue">
       <div class="pad">
         <a class="back" href="#tones">Назад</a>
-        <h2>Синий</h2>
-        <p class="lead">Четыре оттенка сняты с заставки. Так будет выглядеть страница цвета, когда появится подборка.</p>
-        <div class="hero" role="img" aria-label="Бархат, заставка вечера"></div>
+        <h2>Хрусталь</h2>
+        <p class="lead">Четыре оттенка сняты с люстры. Так будет выглядеть страница цвета, когда появится подборка.</p>
+        <div class="hero" role="img" aria-label="Люстра, заставка вечера"></div>
         <div class="chips">
-          <figure><div class="c" style="background:#080C18"></div><figcaption>Ночь<span>#080C18</span></figcaption></figure>
-          <figure><div class="c" style="background:#12183A"></div><figcaption>Складка<span>#12183A</span></figcaption></figure>
-          <figure><div class="c" style="background:#1C2755"></div><figcaption>Бархат<span>#1C2755</span></figcaption></figure>
-          <figure><div class="c" style="background:#6580C3"></div><figcaption>Блик<span>#6580C3</span></figcaption></figure>
+          <figure><div class="c" style="background:#100C09"></div><figcaption>Ночь<span>#100C09</span></figcaption></figure>
+          <figure><div class="c" style="background:#3A2419"></div><figcaption>Бронза<span>#3A2419</span></figcaption></figure>
+          <figure><div class="c" style="background:#C9CBCA"></div><figcaption>Хрусталь<span>#C9CBCA</span></figcaption></figure>
+          <figure><div class="c" style="background:#F4EFE8"></div><figcaption>Блик<span>#F4EFE8</span></figcaption></figure>
         </div>
         <p class="ft">Мила Ушакова</p>
       </div>
@@ -385,13 +391,11 @@ h2{
     <section class="screen note" id="type">
       <div class="pad">
         <a class="back" href="#nav">Назад</a>
-        <p class="pair">Заголовки</p>
+        <p class="pair">Шрифт</p>
         <h2>Вечер</h2>
-        <p>Prata. Крупный заголовок экрана и слово на заставке.</p>
-        <p class="pair">Текст и кнопки</p>
+        <p>PT Serif. Тот же шрифт, что в основной системе цвета: заголовки, текст и кнопки.</p>
         <p class="sample-sans">Система цветовых сочетаний. Оттенок, образ, категория.</p>
-        <p>Tenor Sans. Всё, что читают и нажимают.</p>
-        <p class="ft">Шаблон, на сайт не выложен</p>
+        <p class="ft">Мила Ушакова</p>
       </div>
     </section>
 
@@ -399,15 +403,14 @@ h2{
   </div>
 
   <aside class="side">
-    <p class="pair">Шаблон, локально</p>
-    <p class="big">Вечер</p>
-    <p>Заставка и экраны собраны из бархата, который вы прислали. Дневная система на сайте не менялась.</p>
-    <p class="pair">Шрифты из базы</p>
-    <p>Prata на заголовках. Tenor Sans на тексте, списках и кнопках. Оба с кириллицей, оба уже лежат в шрифтах клуба.</p>
-    <p>Forum и Poiret One на этом тёмном слишком тонкие для чтения. Cormorant и Jost остаются у дневной системы, чтобы вечер не выглядел её перекраской.</p>
-    <p class="pair">Цвета ткани</p>
-    <p>Ночь #080C18, складка #12183A, бархат #1C2755, блик #6580C3. Текст #E8EAF6.</p>
-    <p>Синий заполнен как образец страницы оттенка. Остальные оттенки, образы и категории пока пустые места.</p>
+    <p class="pair">Вечер</p>
+    <p class="big">Люстра</p>
+    <p>Заставка и цвет взяты с люстры. Дневная система на сайте не менялась.</p>
+    <p class="pair">Шрифт</p>
+    <p>PT Serif, как в основной системе цвета. Им набраны заголовки, текст и кнопки.</p>
+    <p class="pair">Цвета</p>
+    <p>Ночь #100C09, складка #2A1C14, бархат #3A2419, блик #C4B5A4. Текст #F4EFE8.</p>
+    <p>Один оттенок заполнен как образец. Остальные оттенки, образы и категории пока пустые места.</p>
   </aside>
 </div>
 <script>
