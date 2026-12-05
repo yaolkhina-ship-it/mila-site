@@ -3,7 +3,7 @@
   // Верхнее меню без Клуба/Проектов/Лекций. Гамбургер: полный список.
   const TOP_LINKS = [
     {href: '/about', label: 'Обо мне'},
-    {href: '/color-guide', label: 'Система цвета'},
+    {href: '/vecher/', label: 'Система цвета «Вечер»'},
     {href: '/image', label: 'Система имиджа'},
     {href: '/contacts', label: 'Контакты'}
   ];
@@ -11,6 +11,7 @@
     {href: '/about', label: 'Обо мне'},
     {href: '/projects', label: 'Проекты'},
     {href: '/lekcii', label: 'Лекции'},
+    {href: '/vecher/', label: 'Система цвета «Вечер»'},
     {href: '/color-guide', label: 'Система цвета'},
     {href: '/image', label: 'Система имиджа'},
     {href: 'https://t.me/MilaUshakova_ClubBot?start=club', label: 'Клуб', blank: true},
