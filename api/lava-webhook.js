@@ -12,6 +12,23 @@ async function readRaw(req) {
   return Buffer.concat(chunks).toString('utf8');
 }
 
+async function sendMail(to, { subject, html }) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return;
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: 'Мила Ушакова <style@milaushakova.com>',
+      to,
+      reply_to: 'yaolkhina@gmail.com',
+      subject,
+      html,
+    }),
+  });
+  if (!r.ok) console.error('lava: mail status ' + r.status);
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(200).send('ok');
@@ -24,9 +41,33 @@ export default async function handler(req, res) {
   if (!key || (!fromLava && sentKey !== key)) {
     return res.status(403).send('forbidden');
   }
+  let body = await readRaw(req);
+  if (!body && req.body) body = typeof req.body === 'string' ? req.body : JSON.stringify(req.body);
+  // «Вечер» — продукт сайта, бот о нём не знает: выдача предпродажи здесь,
+  // боту такие события не пересылаем (иначе он ответит «пользователь не найден»).
+  let json = null;
+  try { json = JSON.parse(body); } catch (e) { /* не JSON — проксируем боту как раньше */ }
+  const V = await import('../lib/vecher.mjs');
+  if (json && V.isVecherLava(json, process.env.VECHER_LAVA_OFFER_ID || '')) {
+    const url = process.env.KV_REST_API_URL, token = process.env.KV_REST_API_TOKEN;
+    if (!url || !token) { console.error('lava: vecher not configured'); return res.status(503).send('not configured'); }
+    try {
+      const { upstashStore } = await import('../lib/access-core.mjs');
+      const r = await V.applyVecherPayment(upstashStore(url, token), { ...V.lavaVecherFields(json), source: 'lava' });
+      console.log('lava: vecher=' + (r.skipped || 'granted'));
+      if (r.email && !r.skipped) {
+        await sendMail(r.email, V.presaleMail()).catch(() => console.error('lava: vecher mail failed'));
+        await sendMail('yaolkhina@gmail.com', V.noticeMail(r)).catch(() => console.error('lava: vecher notice failed'));
+      }
+      return res.status(200).send('ok');
+    } catch (e) {
+      console.error('lava: vecher store failed'); // 502: Lava повторит уведомление
+      return res.status(502).send('error');
+    }
+  }
+  // В журнал — только id продукта/оффера: по ним видно, что пришло не-«Вечер» (и id оффера «Вечера», если Lava шлёт его вместо product.id)
+  if (json) console.log('lava: forward event=' + String(json.eventType || '?') + ' product=' + String((json.product && json.product.id) || '?') + ' offer=' + String(json.offerId || '?'));
   try {
-    let body = await readRaw(req);
-    if (!body && req.body) body = typeof req.body === 'string' ? req.body : JSON.stringify(req.body);
     const r = await fetch(BOT_WEBHOOK, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Api-Key': key },

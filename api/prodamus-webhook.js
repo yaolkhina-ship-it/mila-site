@@ -26,6 +26,23 @@ function parseBody(raw, contentType, unflatten) {
   return unflatten(flat);
 }
 
+async function sendMail(to, { subject, html }) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return;
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: 'Мила Ушакова <style@milaushakova.com>',
+      to,
+      reply_to: 'yaolkhina@gmail.com',
+      subject,
+      html,
+    }),
+  });
+  if (!r.ok) console.error('prodamus: mail status ' + r.status);
+}
+
 async function sendWelcome(email, access, welcomeMail) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return;
@@ -59,6 +76,24 @@ export default async function handler(req, res) {
   if (!verifySign(signed, sign, secret) && !verifySign(data, sign, secret)) {
     console.warn('prodamus: signature mismatch');
     return res.status(401).send('signature incorrect');
+  }
+  // «Вечер» — отдельный продукт (предпродажа до 12.12.2026): applyPayment его
+  // пропускает как other-product, поэтому выдача здесь, до логики «Системы имиджа».
+  const V = await import('../lib/vecher.mjs');
+  if (V.isVecherProdamus(data)) {
+    if (String(data.payment_status || '').toLowerCase() !== 'success') return res.status(200).send('success');
+    try {
+      const r = await V.applyVecherPayment(upstashStore(url, token), { ...V.prodamusVecherFields(data), source: 'prodamus' });
+      console.log('prodamus: vecher=' + (r.skipped || 'granted'));
+      if (r.email && !r.skipped) {
+        await sendMail(r.email, V.presaleMail()).catch((e) => console.error('prodamus: vecher mail failed'));
+        await sendMail('yaolkhina@gmail.com', V.noticeMail(r)).catch((e) => console.error('prodamus: vecher notice failed'));
+      }
+      return res.status(200).send('success');
+    } catch (e) {
+      console.error('prodamus: vecher store failed'); // 500: Prodamus повторит уведомление
+      return res.status(500).send('error');
+    }
   }
   try {
     const r = await applyPayment(upstashStore(url, token), data);

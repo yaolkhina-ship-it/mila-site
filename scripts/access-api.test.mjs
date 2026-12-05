@@ -25,6 +25,7 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'acc-'));
 const root = path.dirname(path.dirname(url.fileURLToPath(import.meta.url)));
 fs.mkdirSync(path.join(dir, 'api')); fs.mkdirSync(path.join(dir, 'lib'));
 fs.copyFileSync(path.join(root, 'lib/access-core.mjs'), path.join(dir, 'lib/access-core.mjs'));
+fs.copyFileSync(path.join(root, 'lib/vecher.mjs'), path.join(dir, 'lib/vecher.mjs'));
 for (const f of ['prodamus-webhook', 'access']) fs.copyFileSync(path.join(root, `api/${f}.js`), path.join(dir, `api/${f}.mjs`));
 const hook = (await import(path.join(dir, 'api/prodamus-webhook.mjs'))).default;
 const access = (await import(path.join(dir, 'api/access.mjs'))).default;
@@ -76,4 +77,20 @@ test('видео: идентификаторы получает только п�
   r = mkRes(); await access({ method: 'GET', query: { do: 'videos' }, headers: { cookie: 'ms_s=' + makeSession('anna@mail.ru', 'ss', new Date(), 'SA') } }, r);
   assert.equal(r.out.tier, 'premium'); assert.equal(r.out.items.find((v) => v.key === 'watch').id, 'W1');
   assert.equal(r.out.items.find((v) => v.key === 'dresscode').ready, true); assert.equal(r.out.items.find((v) => v.key === 'accessories').ready, false);
+});
+test('«Вечер»: уведомление Prodamus записывает покупателя и шлёт письма', async () => {
+  const d = { order_id: 'v100', customer_email: 'vecher@mail.ru', payment_status: 'success', order_sum: '1500', products: [{ name: 'Система цветовых сочетаний «Вечер» (предпродажа)', sum: '1500' }] };
+  const f = new URLSearchParams({ order_id: 'v100', customer_email: 'vecher@mail.ru', payment_status: 'success', order_sum: '1500', 'products[0][name]': 'Система цветовых сочетаний «Вечер» (предпродажа)', 'products[0][sum]': '1500' }).toString();
+  const r = mkRes(); await hook(hookReq(f, { 'content-type': 'application/x-www-form-urlencoded', sign: signVariants(d, 'ps')[0] }), r);
+  assert.equal(r.code, 200); assert.equal(r.out, 'success');
+  const rec = JSON.parse(redis.get('vecher:buyer:vecher@mail.ru'));
+  assert.equal(rec.amount, '1500'); assert.equal(rec.source, 'prodamus');
+  assert.equal(redis.has('acc:vecher@mail.ru'), false); // доступ «Системы имиджа» не открывается
+  const toBuyer = mails.filter((m) => m.to === 'vecher@mail.ru');
+  assert.equal(toBuyer.length, 1); assert.match(toBuyer[0].subject, /Вечер/);
+  assert.ok(mails.some((m) => m.to === 'yaolkhina@gmail.com' && /Вечер/.test(m.subject)));
+  // повтор того же уведомления — без второго письма
+  const n = mails.length;
+  const r2 = mkRes(); await hook(hookReq(f, { 'content-type': 'application/x-www-form-urlencoded', sign: signVariants(d, 'ps')[0] }), r2);
+  assert.equal(r2.code, 200); assert.equal(mails.length, n);
 });

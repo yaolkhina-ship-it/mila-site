@@ -47,81 +47,29 @@ export default async function handler(req, res) {
         });
 
         if (product === 'vecher') {
+          const V = await import('../lib/vecher.mjs');
           // Покупатель предпродажи «Вечера»: сохранить для доступа после 12.12.2026
           try {
             const storeUrl = process.env.KV_REST_API_URL;
             const storeToken = process.env.KV_REST_API_TOKEN;
             if (storeUrl && storeToken) {
               const { upstashStore } = await import('../lib/access-core.mjs');
-              await upstashStore(storeUrl, storeToken).setJson('vecher:buyer:' + customerEmail.toLowerCase(), {
+              await V.applyVecherPayment(upstashStore(storeUrl, storeToken), {
                 email: customerEmail,
-                paymentId: event.object?.id || '',
+                orderId: event.object?.id || '',
                 amount: event.object?.amount?.value || '',
-                at: new Date().toISOString(),
+                source: 'yookassa',
               });
             }
           } catch (e) {
             console.error('vecher buyer store error:', e);
           }
 
-          // Письмо покупателю предпродажи
+          // Письмо покупателю предпродажи (общий шаблон lib/vecher.mjs)
           await resend.emails.send({
             from: 'Мила Ушакова <style@milaushakova.com>',
             to: customerEmail,
-            subject: 'Система цветовых сочетаний «Вечер» — вы в предпродаже',
-            html: `<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body style="margin:0;padding:0;background:#100C09;font-family:Georgia,'Times New Roman',serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#100C09;min-height:100vh;">
-    <tr>
-      <td align="center" style="padding:40px 20px;">
-        <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-
-          <tr>
-            <td align="center" style="padding-bottom:32px;">
-              <p style="margin:0;color:#C9A96A;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;">Мила Ушакова</p>
-            </td>
-          </tr>
-
-          <tr><td><div style="height:1px;background:linear-gradient(to right,transparent,#3A2419,transparent);margin-bottom:40px;"></div></td></tr>
-
-          <tr>
-            <td style="background:#1A130E;border:1px solid #2A1C14;border-radius:12px;padding:48px 40px;">
-
-              <p style="margin:0 0 16px;color:#C9A96A;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;text-align:center;">Предпродажа</p>
-
-              <h1 style="margin:0 0 32px;color:#F4EFE8;font-size:30px;font-weight:400;line-height:1.3;text-align:center;">Система цветовых сочетаний «Вечер»</h1>
-
-              <p style="margin:0 0 20px;color:rgba(244,239,232,0.85);font-size:15px;line-height:1.8;">Здравствуйте! Оплата прошла — вы в предпродаже системы «Вечер».</p>
-
-              <p style="margin:0 0 20px;color:rgba(244,239,232,0.85);font-size:15px;line-height:1.8;">Доступ откроется <strong style="color:#F4EFE8;">12 декабря 2026</strong>. В этот день на этот адрес придёт письмо со ссылкой на систему — она открывается в браузере телефона и сохраняется на домашний экран как приложение.</p>
-
-              <p style="margin:0;color:rgba(244,239,232,0.6);font-size:14px;line-height:1.8;">Вопросы — в <a href="https://t.me/MilaUshakova_ClubBot?start=support" style="color:#C9A96A;">службу заботы</a>.</p>
-
-            </td>
-          </tr>
-
-          <tr><td><div style="height:1px;background:linear-gradient(to right,transparent,#3A2419,transparent);margin:40px 0;"></div></td></tr>
-
-          <tr>
-            <td align="center">
-              <p style="margin:0 0 4px;color:rgba(244,239,232,0.4);font-size:12px;">С теплом к вам,</p>
-              <p style="margin:0 0 16px;color:#C9A96A;font-size:16px;font-style:italic;">Мила Ушакова</p>
-              <p style="margin:0;color:rgba(244,239,232,0.25);font-size:10px;letter-spacing:0.1em;"><a href="https://www.milaushakova.com/oferta" style="color:rgba(244,239,232,0.35);">Договор оферты</a> · <a href="https://www.milaushakova.com/privacy" style="color:rgba(244,239,232,0.35);">Политика конфиденциальности</a><br>ИП Ольхина Я.Ф., ИНН 222411003828, ОГРНИП 326220200112474</p>
-            </td>
-          </tr>
-
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>
-            `
+            ...V.presaleMail(),
           });
           return res.status(200).json({ success: true });
         }
