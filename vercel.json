@@ -78,6 +78,10 @@
       "use": "@vercel/node"
     },
     {
+      "src": "api/team-tasks.js",
+      "use": "@vercel/node"
+    },
+    {
       "src": "guide/**",
       "use": "@vercel/static"
     },
@@ -197,6 +201,10 @@
     {
       "src": "/api/prodamus-webhook",
       "dest": "/api/prodamus-webhook.js"
+    },
+    {
+      "src": "/api/team-tasks",
+      "dest": "/api/team-tasks.js"
     },
     {
       "src": "/api/access",

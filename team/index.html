@@ -74,6 +74,18 @@ details.dt summary{cursor:pointer;color:var(--mute);font-size:12px;padding:8px 0
 .mx-now{margin-top:8px;font-size:11.5px;line-height:1.35;padding:6px 8px;border-radius:8px;background:rgba(47,122,79,.09);color:#2f6b47}
 .muted{color:var(--mute);font-size:12px}
 .foot{margin-top:28px;color:var(--mute);font-size:12px}
+.tk-bar{height:6px;border-radius:3px;background:rgba(13,26,30,.08);overflow:hidden;margin-top:8px}.tk-bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.tk-sum{margin-bottom:12px}.tk-grid{columns:2;column-gap:12px}@media (max-width:760px){.tk-grid{columns:1}}
+.tk-b{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.tk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.tk-h b{font:400 18px/1.2 Georgia,serif}.tk-h span{font:400 18px Georgia,serif;color:#7a5d1f}
+.tk-r{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
+.tk-b .tk-bar{margin-bottom:6px}.tk-r>input{width:20px;height:20px;accent-color:var(--gold)}
+.tk-t{all:unset;cursor:pointer;font-size:14px;line-height:1.35;padding:9px 0;overflow-wrap:anywhere}.tk-t:focus-visible{outline:2px solid var(--gold)}.tk-r.done .tk-t{color:var(--mute);text-decoration:line-through}
+.tk-r select{border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 4px;font-size:16px}
+.tk-e{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding-bottom:8px}.tk-e input,.tk-a input{min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;font-size:16px}.tk-e input[name=text]{flex:1 1 100%}
+.tk-e button,.tk-a button{border:0;border-radius:8px;background:var(--deep);color:#f5f0ea;padding:8px 14px;cursor:pointer;font-size:13px}.tk-e .x{background:none;color:var(--bad)}
+.tk-a{display:flex;gap:6px;margin-top:10px}.tk-a input{flex:1}.tk-err{color:var(--bad);margin-bottom:10px}
+.tk-home{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:baseline;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}.tk-home b{font:400 24px Georgia,serif}.tk-home .tk-bar{grid-column:1/-1}.tk-home:focus-visible{outline:2px solid var(--gold)}
 @media (max-width:640px){.hide-m{display:none}}
 </style>
 </head><body>
@@ -105,7 +117,7 @@ var MON = ['янв','фев','мар','апр','май','июн','июл','ав�
 var mon = function(m){ var p = m.split('-'); return MON[+p[1] - 1] + ' ' + p[0].slice(2); };
 var ok = function(s){ return !s.refund; };
 
-var TABS = [['home','Главная'],['bot','Бот · заявки'],['fin','Финансы'],['exp','Расходы'],['sales','Продажи'],['clients','Контакты'],['matrix','Матрица'],['products','Продукты'],['mail','Рассылки'],['works','Все работы']];
+var TABS = [['home','Главная'],['tasks','Задачи'],['bot','Бот · заявки'],['fin','Финансы'],['exp','Расходы'],['sales','Продажи'],['clients','Контакты'],['matrix','Матрица'],['products','Продукты'],['mail','Рассылки'],['works','Все работы']];
 function nav(){ document.getElementById('nav').innerHTML = TABS.map(function(t){ return '<button data-t="'+t[0]+'"'+(t[0]===TAB?' class="on"':'')+'>'+t[1]+'</button>'; }).join(''); }
 document.getElementById('nav').onclick = function(e){ var b = e.target.closest('[data-t]'); if (b){ TAB = b.dataset.t; render(); scrollTo(0,0); } };
 
@@ -238,7 +250,7 @@ function home(){
   var bp = byProduct(m), bm = byMonth(S), months = Object.keys(bm).sort(), max = Math.max.apply(null, months.map(function(k){ return bm[k].rub; }));
   var emails = {}; S.forEach(function(s){ emails[s.email] = 1; });
   var Y = yesterday(S), T = yesterday(S, 0, 'Сегодня');
-  return '<h2>Сводка</h2>' +
+  return '<h2>Сводка</h2><div id="tkHome"></div>' +
     '<div class="kpis">' +
       T.kpi + Y.kpi +
       '<div class="kpi"><small>Оплат за '+mon(lastDay.slice(0,7))+'</small><b>'+m.length+'</b><i>'+rub(sum(m))+' + валюта</i></div>' +
@@ -430,10 +442,59 @@ function matrix(){
           '<div class="mx-dots"><span><small>Доход</small>'+dots(x.inc,'#9B8060')+'</span><span><small>PR</small>'+dots(x.pr,'#5D8A8A')+'</span><span><small>Усилие</small>'+dots(x.eff,'#D4B896')+'</span></div>' +
           (x.now ? '<div class="mx-now">'+esc(x.now)+'</div>' : '') + '</div>'; }).join('') + '</div>'; }).join('') + '</div>';
 }
+// —— Задачи: общий список Милы и Яны, хранится на сервере (/api/team-tasks), не в data.json ——
+var TASKS = null, TERR = '', TOPEN = {};
+var BLOCKS = ['Система имиджа','Контент','Эфиры','Клуб','Система цвета «Вечер»','Обучение на новогодние каникулы','Повтор пилотного проекта','Винтаж','Форбс, бренды и КП','Весна: выездной проект','Автоматизация и техника'];
+async function tApi(body){
+  var r = await fetch('/api/team-tasks', {method: body ? 'POST' : 'GET', headers: {'X-Team-Token': D.bot_token, 'Content-Type':'application/json'}, body: body ? JSON.stringify(body) : undefined, cache:'no-store'});
+  if (!r.ok) throw new Error(r.status); return r.json();
+}
+function tAvg(l){ return l.length ? Math.round(l.reduce(function(a, t){ return a + t.pct; }, 0) / l.length) : 0; }
+function tBar(p){ return '<div class="tk-bar"><i style="width:'+p+'%"></i></div>'; }
+async function tLoad(){ try { TASKS = (await tApi()).tasks; TERR = ''; } catch (x) { TERR = 'Не удалось загрузить задачи. Обновите страницу.'; } tDraw(); }
+function tasks(){ return '<h2>Задачи</h2><div id="tk"></div>'; }
+function tDraw(){
+  var h = document.getElementById('tkHome'), el = document.getElementById('tk');
+  if (h) h.innerHTML = !TASKS ? '' : '<button class="tk-home" id="tkGo"><span>Задачи: выполнено '+TASKS.filter(function(t){ return t.pct === 100; }).length+' из '+TASKS.length+'</span><b>'+tAvg(TASKS)+'%</b>'+tBar(tAvg(TASKS))+'</button>';
+  if (h && TASKS) document.getElementById('tkGo').onclick = function(){ TAB = 'tasks'; render(); scrollTo(0,0); };
+  if (!el) return;
+  if (!TASKS){ el.innerHTML = '<p class="muted">'+(TERR || 'Загружаю…')+'</p>'; return; }
+  var today = ymd(new Date()), names = BLOCKS.slice(); TASKS.forEach(function(t){ if (names.indexOf(t.block) < 0) names.push(t.block); });
+  el.innerHTML = (TERR ? '<p class="tk-err">'+TERR+'</p>' : '') +
+    '<div class="kpi tk-sum"><small>Выполнено '+TASKS.filter(function(t){ return t.pct === 100; }).length+' из '+TASKS.length+'</small><b>'+tAvg(TASKS)+'%</b>'+tBar(tAvg(TASKS))+'</div>' +
+    '<div class="tk-grid">' + names.map(function(n, bi){
+      var l = TASKS.filter(function(t){ return t.block === n; }).sort(function(a, b){ return (a.pct === 100) - (b.pct === 100) || a.ord - b.ord; }), p = tAvg(l);
+      return '<section class="tk-b"><div class="tk-h"><b>'+esc(n)+'</b><span>'+p+'%</span></div>'+tBar(p) +
+        l.map(function(t){ var late = t.due && t.due < today && t.pct < 100;
+          return '<div class="tk-r'+(t.pct === 100 ? ' done' : '')+'" data-id="'+esc(t.id)+'"><input type="checkbox" aria-label="Готово"'+(t.pct === 100 ? ' checked' : '')+'>' +
+            '<button class="tk-t" title="Изменить">'+esc(t.text)+(t.ask ? ' <span class="tag">решить</span>' : '')+(t.due ? ' <span class="tag'+(late ? ' r' : '')+'">'+(t.due === today ? 'сегодня' : dm(t.due))+'</span>' : '')+'</button>' +
+            '<select aria-label="Процент">'+[0,25,50,75,100].map(function(v){ return '<option value="'+v+'"'+(v === t.pct ? ' selected' : '')+'>'+v+'%</option>'; }).join('')+'</select>' +
+            (TOPEN[t.id] ? '<form class="tk-e"><input name="text" maxlength="400" value="'+esc(t.text)+'" aria-label="Текст задачи"><input name="due" type="date" value="'+esc(t.due)+'" aria-label="Срок"><button>Сохранить</button><button type="button" class="x">Удалить</button></form>' : '') + '</div>'; }).join('') +
+        '<form class="tk-a" data-b="'+bi+'"><input name="text" maxlength="400" placeholder="Новая задача" aria-label="Новая задача: '+esc(n)+'"><button aria-label="Добавить">+</button></form></section>'; }).join('') + '</div>';
+  var find = function(e){ var r = e.target.closest('[data-id]'); return r && TASKS.filter(function(t){ return t.id === r.dataset.id; })[0]; };
+  var save = async function(t, patch){
+    var old = Object.assign({}, t); Object.assign(t, patch); TERR = ''; tDraw();
+    try { await tApi({op:'save', task:t}); } catch (x) { Object.assign(t, old); TERR = 'Не сохранилось. Проверьте интернет и повторите.'; tDraw(); }
+  };
+  el.onchange = function(e){ var t = find(e); if (!t) return;
+    if (e.target.type === 'checkbox') save(t, {pct: e.target.checked ? 100 : 0});
+    else if (e.target.tagName === 'SELECT') save(t, {pct: +e.target.value}); };
+  el.onclick = async function(e){ var t = find(e); if (!t) return;
+    if (e.target.closest('.tk-t')){ TOPEN[t.id] = !TOPEN[t.id]; tDraw(); return; }
+    var x = e.target.closest('.x'); if (!x) return;
+    if (!x.dataset.sure){ x.dataset.sure = 1; x.textContent = 'Точно удалить?'; return; }
+    try { await tApi({op:'del', id:t.id}); TASKS = TASKS.filter(function(y){ return y !== t; }); TERR = ''; } catch (z) { TERR = 'Не удалилось. Проверьте интернет и повторите.'; } tDraw(); };
+  el.onsubmit = async function(e){ e.preventDefault(); var f = e.target, text = f.elements.text.value.trim(); if (!text) return;
+    if (f.className === 'tk-e'){ var t = find(e); TOPEN[t.id] = false; save(t, {text:text, due:f.elements.due.value}); return; }
+    var n = {id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), text:text, block:names[+f.dataset.b], pct:0, ord:Date.now(), due:'', ask:false};
+    f.querySelector('button').disabled = true;
+    try { await tApi({op:'save', task:n}); TASKS.push(n); TERR = ''; tDraw(); } catch (x) { f.querySelector('button').disabled = false; f.elements.text.setCustomValidity('Не сохранилось, повторите'); f.elements.text.reportValidity(); f.elements.text.oninput = function(){ this.setCustomValidity(''); }; } };
+}
 function render(){
   nav(); var M = document.getElementById('main');
-  M.innerHTML = {matrix:matrix, fin:fin, exp:expenses, bot:bot, home:home, sales:sales, clients:clients, products:products, mail:mail, works:works}[TAB]();
+  M.innerHTML = {tasks:tasks, matrix:matrix, fin:fin, exp:expenses, bot:bot, home:home, sales:sales, clients:clients, products:products, mail:mail, works:works}[TAB]();
   if (TAB === 'bot') botFill();
+  if (TAB === 'tasks' || TAB === 'home'){ tDraw(); tLoad(); }
   if (TAB === 'home') document.getElementById('tree').onclick = function(e){ var b = e.target.closest('.mx'); if (!b) return; var open = b.textContent[0] === '▸'; b.textContent = (open ? '▾ ' : '▸ ') + b.textContent.slice(2); this.querySelectorAll('tr[data-p="' + b.dataset.m + '"]').forEach(function(r){ r.hidden = !open; }); };
   if (TAB === 'home'){ dynDraw(); document.getElementById('dynSeg').onclick = function(e){ var b = e.target.closest('[data-g]'); if (!b) return; DYN = b.dataset.g; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); }); dynDraw(); }; }
   if (TAB === 'sales'){ ['q','fp','fm'].forEach(function(id){ document.getElementById(id).oninput = salesFill; }); salesFill(); }
