@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { prepareOrder, fulfillCertificate, certNumber, certPageUrl, fetchVerifiedPayment } from '../lib/certificates.mjs';
+import { unflatten, verifySign } from '../lib/access-core.mjs';
+import { prepareOrder, fulfillCertificate, certNumber, certPageUrl, prodamusLink, prodamusCertId, prodamusPaid } from '../lib/certificates.mjs';
 
 function memStore() {
   const m = new Map();
@@ -100,18 +101,23 @@ test('письмо несёт номер и ссылку на страницу �
   assert.ok(r.emails[1].html.includes(num));
 });
 
-test('платёк подтверждается только ответом ЮKassa', async () => {
-  const creds = { shopId: 'shop', secretKey: 'key' };
-  const paid = { status: 'succeeded', paid: true, amount: { value: '7000.00' }, metadata: { cert: 'abc' } };
-  const ok = await fetchVerifiedPayment('2f5b8f2c-000f-5000-9000-13e8a2b3c4d5', { ...creds, fetchFn: async () => ({ ok: true, json: async () => paid }) });
-  assert.equal(ok.state, 'ok');
-  assert.equal(ok.payment.metadata.cert, 'abc');
-  const pending = await fetchVerifiedPayment('2f5b8f2c-000f-5000-9000-13e8a2b3c4d5', { ...creds, fetchFn: async () => ({ ok: true, json: async () => ({ status: 'pending', paid: false }) }) });
-  assert.equal(pending.state, 'reject');
-  const bad = await fetchVerifiedPayment('2f5b8f2c-000f-5000-9000-13e8a2b3c4d5', { ...creds, fetchFn: async () => ({ ok: false, json: async () => ({}) }) });
-  assert.equal(bad.state, 'retry');
-  const down = await fetchVerifiedPayment('2f5b8f2c-000f-5000-9000-13e8a2b3c4d5', { ...creds, fetchFn: async () => { throw new Error('net'); } });
-  assert.equal(down.state, 'retry');
-  assert.equal((await fetchVerifiedPayment('2f5b8f2c-000f-5000-9000-13e8a2b3c4d5', {})).state, 'retry');
-  assert.equal((await fetchVerifiedPayment('плохой id!', creds)).state, 'retry');
+test('ссылка Продамуса: цена из каталога, подпись сходится, номер заказа узнаётся', () => {
+  const { order } = prepareOrder({ ...base, product: 'evening' }, new Date('2026-12-08T10:00:00Z'));
+  const u = new URL(prodamusLink('abcDEF_-1234', order, 'key'));
+  const { signature, ...data } = unflatten(Object.fromEntries(u.searchParams));
+  assert.equal(data.products[0].price, '1500');
+  assert.equal(data.customer_email, 'ira@mail.ru');
+  assert.ok(verifySign(data, signature, 'key'));
+  assert.equal(prodamusCertId({ order_num: data.order_id }), 'abcDEF_-1234');
+  assert.equal(prodamusCertId({ order_num: 'Система Имиджа Базовый' }), '');
+});
+
+test('оплата в другой валюте или без суммы сертификат не открывает', async () => {
+  const s = memStore();
+  const { order } = prepareOrder({ ...base, product: 'club', months: '2' });
+  await s.setJson('cert:val', order);
+  for (const body of [{ sum: '7100.00', currency: 'kzt' }, {}]) {
+    assert.equal((await fulfillCertificate(s, 'val', prodamusPaid(body))).error, 'amount');
+  }
+  assert.equal((await fulfillCertificate(s, 'val', prodamusPaid({ sum: '7100.00', currency: 'rub' }))).ok, true);
 });

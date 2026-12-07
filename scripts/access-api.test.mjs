@@ -26,6 +26,7 @@ const root = path.dirname(path.dirname(url.fileURLToPath(import.meta.url)));
 fs.mkdirSync(path.join(dir, 'api')); fs.mkdirSync(path.join(dir, 'lib'));
 fs.copyFileSync(path.join(root, 'lib/access-core.mjs'), path.join(dir, 'lib/access-core.mjs'));
 fs.copyFileSync(path.join(root, 'lib/vecher.mjs'), path.join(dir, 'lib/vecher.mjs'));
+fs.copyFileSync(path.join(root, 'lib/certificates.mjs'), path.join(dir, 'lib/certificates.mjs'));
 for (const f of ['prodamus-webhook', 'access']) fs.copyFileSync(path.join(root, `api/${f}.js`), path.join(dir, `api/${f}.mjs`));
 const hook = (await import(path.join(dir, 'api/prodamus-webhook.mjs'))).default;
 const access = (await import(path.join(dir, 'api/access.mjs'))).default;
@@ -93,4 +94,20 @@ test('«Вечер»: уведомление Prodamus записывает по�
   const n = mails.length;
   const r2 = mkRes(); await hook(hookReq(f, { 'content-type': 'application/x-www-form-urlencoded', sign: signVariants(d, 'ps')[0] }), r2);
   assert.equal(r2.code, 200); assert.equal(mails.length, n);
+});
+test('сертификат на «Вечер» через Prodamus уходит получателю, плательщик доступ не получает', async () => {
+  redis.set('cert:testcert1', JSON.stringify({ product: 'evening', grant: 'evening', title: 'Система «Вечер»', detail: 'd', price: 1500, toName: 'Аня', fromName: 'Ира', toEmail: 'gift@mail.ru', payerEmail: 'payer@mail.ru' }));
+  const send = async (sum, num) => {
+    const flat = { order_id: '900', order_num: num, sum, currency: 'rub', customer_email: 'payer@mail.ru', payment_status: 'success', 'products[0][name]': 'Подарочный сертификат. Система «Вечер»' };
+    const d = { order_id: '900', order_num: num, sum, currency: 'rub', customer_email: 'payer@mail.ru', payment_status: 'success', products: [{ name: 'Подарочный сертификат. Система «Вечер»' }] };
+    const r = mkRes(); const n = mails.length;
+    await hook(hookReq(new URLSearchParams(flat).toString(), { 'content-type': 'application/x-www-form-urlencoded', sign: signVariants(d, 'ps')[1] }), r);
+    assert.equal(r.code, 200); return mails.slice(n);
+  };
+  const low = await send('1.00', 'cert-testcert1');
+  assert.equal(low.length, 1); assert.match(low[0].subject, /не отправлен/); assert.equal(redis.has('vecher:buyer:gift@mail.ru'), false);
+  const ok = await send('1500.00', 'cert-testcert1');
+  assert.deepEqual(ok.map((m) => m.to), ['gift@mail.ru', 'payer@mail.ru', 'yaolkhina@gmail.com']);
+  assert.ok(redis.has('vecher:buyer:gift@mail.ru')); assert.equal(redis.has('vecher:buyer:payer@mail.ru'), false);
+  assert.equal((await send('1500.00', 'cert-testcert1')).length, 0);
 });

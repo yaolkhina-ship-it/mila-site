@@ -77,6 +77,22 @@ export default async function handler(req, res) {
     console.warn('prodamus: signature mismatch');
     return res.status(401).send('signature incorrect');
   }
+  // Подарочный сертификат: до «Вечера» и имиджа, иначе доступ получил бы плательщик, а не получатель.
+  const C = await import('../lib/certificates.mjs');
+  const certId = C.prodamusCertId(signed);
+  if (certId) {
+    if (String(signed.payment_status || '').toLowerCase() !== 'success') return res.status(200).send('success');
+    try {
+      const r = await C.fulfillCertificate(upstashStore(url, token), certId, C.prodamusPaid(signed));
+      console.log('prodamus: cert=' + (r.error || r.skipped || 'granted'));
+      const mails = r.ok ? r.emails || [] : [{ to: 'yaolkhina@gmail.com', ...C.certProblemMail(certId, signed, r.error) }];
+      for (const m of mails) await sendMail(m.to, m).catch(() => console.error('prodamus: cert mail failed'));
+      return res.status(200).send('success');
+    } catch (e) {
+      console.error('prodamus: cert store failed'); // 500: Prodamus повторит уведомление
+      return res.status(500).send('error');
+    }
+  }
   // «Вечер» — отдельный продукт (предпродажа до 12.12.2026): applyPayment его
   // пропускает как other-product, поэтому выдача здесь, до логики «Системы имиджа».
   const V = await import('../lib/vecher.mjs');
