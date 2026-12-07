@@ -709,6 +709,8 @@ a.cinfo-val:hover{color:var(--gold)}
   .reveal{opacity:1;transform:none;transition:none}
   .frame img,.trio-cell img{transition:none}
 }
+/* «Сертификаты» в верхней строке только там, где есть место; на узких экранах пункт в бургере */
+@media (max-width:1100px){.nav-desk a[href$="/sertifikat/"]{display:none}}
 </style>
 </head>
 <body>
@@ -720,6 +722,7 @@ a.cinfo-val:hover{color:var(--gold)}
       <a data-i="about" href="/about">Обо мне</a>
       <a data-i="vecher" href="/vecher/">Система цвета «Вечер»</a>
       <a data-i="image" href="/image">Система имиджа</a>
+      <a data-i="gifts" href="/sertifikat/">Сертификаты</a>
       <a data-i="contact" href="/contacts">Контакты</a>
     </nav>
     <div class="hd-tools">
@@ -739,6 +742,7 @@ a.cinfo-val:hover{color:var(--gold)}
     <a data-i="color" href="/color-guide">Система цвета</a>
     <a data-i="image" href="/image">Система имиджа</a>
     <a data-i="club" href="https://t.me/MilaUshakova_ClubBot?start=club" target="_blank" rel="noopener">Клуб</a>
+    <a data-i="gift" href="/sertifikat/">Подарочный сертификат</a>
     <a data-i="contact" href="/contacts">Контакты</a>
   </div>
   <div class="nav-install" id="nav-install">
@@ -998,6 +1002,8 @@ a.cinfo-val:hover{color:var(--gold)}
     vecher: ['Система цвета «Вечер»', 'Colour system “Vecher”'],
     image: ['Система имиджа', 'Image system'],
     club: ['Клуб', 'Club'],
+    gifts: ['Сертификаты', 'Gift cards'],
+    gift: ['Подарочный сертификат', 'Gift certificate'],
     contact: ['Контакты', 'Contact'],
     offer: ['Договор оферты', 'Offer'],
     privacy: ['Политика конфиденциальности', 'Privacy'],

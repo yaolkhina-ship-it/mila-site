@@ -183,3 +183,6 @@ body.mu-dark.has-mu-chrome{padding-top:0}
 /* не даём старым nav/topbar вылезать из-под chrome */
 body.has-mu-chrome > nav:not(.mu-panel):not(.nav-panel),
 body.has-mu-chrome > header:not(.mu-hd):not(.hd){display:none !important}
+
+/* «Сертификаты» в верхней строке только там, где есть место; на узких экранах пункт в бургере */
+@media (max-width:1100px){.mu-nav a[href$="/sertifikat/"]{display:none}}

@@ -1,0 +1,22 @@
+/* Сам сертификат: общий для формы /sertifikat и страницы /sertifikat/c/… */
+.cert{background:#fff;border:1px solid #E3E3E3;box-shadow:0 18px 40px rgba(0,0,0,.14);color:#111;font:300 15px/1.55 'Montserrat','Helvetica Neue',Arial,sans-serif}
+.cert-photo{position:relative;aspect-ratio:1/1;overflow:hidden;background:#0E0E0E;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,4vw,34px)}
+.cert-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cert-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.1) 38%,rgba(0,0,0,.5) 66%,rgba(0,0,0,.84) 100%)}
+.cert-photo>div{position:relative;z-index:1}
+.cert-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.cert-mu{font:400 32px/1 'Bodoni Moda',Didot,'Times New Roman',serif;letter-spacing:.08em;color:#C9A96A}
+.cert-kind{font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;text-align:right}
+.cert-title{font:400 clamp(27px,3.4vw,42px)/1 'Bodoni Moda',Didot,'Times New Roman',serif;letter-spacing:.04em;text-transform:uppercase;max-width:15ch;text-wrap:balance;overflow-wrap:break-word}
+.cert-detail{margin-top:14px;font-size:13px;line-height:1.5;letter-spacing:.02em;color:rgba(255,255,255,.88)}
+.cert-body{padding:clamp(20px,4vw,34px)}
+.cert-who{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cert-who>div{min-width:0}
+.cert-lbl{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6A6A6A;margin-bottom:6px}
+.cert-name{font:400 22px/1.2 'Bodoni Moda',Didot,'Times New Roman',serif;letter-spacing:.02em;overflow-wrap:anywhere;min-height:1.2em}
+.cert-wish{margin-top:20px;font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+.cert-wish:empty{display:none}
+.cert-foot{margin-top:24px;padding-top:20px;border-top:1px solid #E3E3E3;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.cert-sign{font:400 17px/1.2 'Bodoni Moda',Didot,'Times New Roman',serif;letter-spacing:.06em;text-transform:uppercase}
+.cert-num{margin-top:8px;font-size:11px;letter-spacing:.08em;color:#6A6A6A}
+.cert-qr svg{display:block;width:88px;height:88px}

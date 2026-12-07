@@ -14,8 +14,21 @@ function memStore() {
 
 const base = { toName: 'Анна', fromName: 'Ира', toEmail: 'Anna@Mail.ru', payerEmail: 'ira@mail.ru', wish: 'С теплом' };
 
-test('вечер нельзя оплатить, цена не назначена', () => {
-  assert.equal(prepareOrder({ ...base, product: 'evening' }).error, 'soon');
+test('вечер: 1500 до запуска 12.12, потом 1990; получатель попадает в список предпродажи', async () => {
+  const before = new Date('2026-12-11T20:59:00Z');
+  const after = new Date('2026-12-11T21:00:00Z');
+  const { order } = prepareOrder({ ...base, product: 'evening' }, before);
+  assert.equal(order.price, 1500);
+  assert.equal(prepareOrder({ ...base, product: 'evening' }, after).order.price, 1990);
+  const s = memStore();
+  await s.setJson('cert:v', order);
+  const r = await fulfillCertificate(s, 'v', '1500.00', { now: before });
+  assert.equal((await s.getJson('vecher:buyer:anna@mail.ru')).source, 'certificate');
+  assert.match(r.emails[0].html, /12 декабря 2026/);
+  assert.match(r.emails[2].subject, /предпродажа/);
+  await s.setJson('cert:w', order);
+  const late = await fulfillCertificate(s, 'w', '1500.00', { now: after });
+  assert.match(late.emails[2].subject, /отправить ссылку/);
 });
 
 test('имидж: сумма и версия не берутся из браузера', () => {

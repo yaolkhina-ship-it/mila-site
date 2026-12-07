@@ -5,6 +5,7 @@
     {href: '/about', label: 'Обо мне'},
     {href: '/vecher/', label: 'Система цвета «Вечер»'},
     {href: '/image', label: 'Система имиджа'},
+    {href: '/sertifikat/', label: 'Сертификаты'},
     {href: '/contacts', label: 'Контакты'}
   ];
   const PANEL_LINKS = [
@@ -15,6 +16,7 @@
     {href: '/color-guide', label: 'Система цвета'},
     {href: '/image', label: 'Система имиджа'},
     {href: 'https://t.me/MilaUshakova_ClubBot?start=club', label: 'Клуб', blank: true},
+    {href: '/sertifikat/', label: 'Подарочный сертификат'},
     {href: '/contacts', label: 'Контакты'}
   ];
 
