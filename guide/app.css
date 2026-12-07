@@ -202,7 +202,7 @@ html.feed .a-top-pal{flex:0 0 auto;}
 .a-trc .t{font-size:21px;line-height:1.15;}
 .a-trc .n{flex:0 0 auto;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
 .a-trcov{display:block;width:calc(100% - 40px);margin:8px 20px 0;max-height:52svh;object-fit:cover;object-position:center 30%;border-radius:6px;}
-.a-trc img[src$="pendant.jpg"],.a-tc img[src$="pendant.jpg"]{object-position:center 96%;}
+.a-trc img[src$="pendant.jpg"],.a-tc img[src$="pendant.jpg"],.a-tc img[src$="pendant.webp"]{object-position:center 96%;}
 .a-trc img[src$="satin.jpg"]{object-position:center 45%;}
 /* Скоро: Система имиджа (21.10): превью экранов, пометка «скоро», маленькая кнопка списка ожидания */
 .a-soon{font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin-left:10px;vertical-align:middle;}
@@ -267,18 +267,49 @@ html.feed .a-top-pal{flex:0 0 auto;}
 .a-inst .ii-install[hidden],.a-inst .ii-done[hidden]{display:none !important}
 .a-inst .ab-note{color:var(--deep)}
 
-/* 07.12: «Вечер» на главной */
-.a-eve{margin:14px 20px 8px;padding-bottom:12px;border-radius:6px;overflow:hidden;background:#0D1A1E;color:#f2edf0;}
-.a-eve .im{position:relative;display:block;height:170px;color:#fff;text-decoration:none;}
-.a-eve .im img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;}
-.a-eve .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,26,30,.1),rgba(13,26,30,.35) 45%,#0D1A1E);}
-.a-eve .im .a-lbl,.a-eve .im b{position:absolute;left:18px;right:18px;z-index:1;}
-.a-eve .im .a-lbl{bottom:40px;color:var(--gold);}
-.a-eve .im b{bottom:6px;font-size:22px;font-weight:400;line-height:1.2;}
-.a-eve p{margin:8px 18px 12px;font-size:13.5px;line-height:1.45;opacity:.85;}
-.a-eve .pr{display:flex;align-items:center;gap:10px;margin:0 18px 14px;}
-.a-eve .pr b{font-size:24px;font-weight:400;color:var(--gold);white-space:nowrap;}
-.a-eve .pr s{font-size:14px;opacity:.6;white-space:nowrap;}
-.a-eve .pr span{font-size:11.5px;line-height:1.4;opacity:.8;margin-left:auto;text-align:right;}
-.a-eve .a-btn{margin:0 18px 10px;}
-.a-eve .more{display:block;padding:8px;text-align:center;font-size:13px;color:#f2edf0;opacity:.85;}
+/* 07.12: компактная главная (h-*) */
+.h-me{margin:10px 20px 0;}
+.h-me .m{display:flex;align-items:center;gap:14px;padding-bottom:14px;color:var(--deep);text-decoration:none;}
+.h-me .m img{width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:50% 12%;}
+.h-me .m span{flex:1;}
+.h-me .m b{display:block;font-size:22px;font-weight:normal;line-height:1.15;}
+.h-me .m small{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:#5f6a6c;}
+.h-me i,.h-inst summary i{font-style:normal;color:var(--gold2);}
+.h-top .a-lbl{letter-spacing:.2em;}
+.h-me nav{display:grid;grid-template-columns:1.22fr 1fr;column-gap:18px;border-top:.5px solid rgba(201,169,110,.6);}
+.h-me nav a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:46px;font-size:14px;line-height:1.2;color:var(--deep);text-decoration:none;border-bottom:.5px solid rgba(201,169,110,.35);}
+.h-me nav a:last-child{grid-column:1/-1;}
+.h-eve{margin:20px 20px 0;border-radius:6px;overflow:hidden;background:#0D1A1E;color:#f2edf0;}
+.h-eve .im{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:212px;padding:0 18px 4px;color:inherit;text-decoration:none;}
+.h-eve .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;}
+.h-eve .im::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,26,30,0) 20%,rgba(13,26,30,.7) 65%,#0D1A1E);}
+.h-eve .im > span,.h-eve .im > b{position:relative;z-index:2;}
+.h-eve .a-lbl,.h-img .a-lbl{color:var(--gold);}
+.h-eve .im b{font-size:23px;font-weight:normal;line-height:1.2;margin:6px 0 5px;}
+.h-eve .im .s{font-size:12.5px;line-height:1.4;opacity:.85;}
+.h-eve summary{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 16px;cursor:pointer;list-style:none;}
+.h-eve summary::-webkit-details-marker,.h-inst summary::-webkit-details-marker{display:none;}
+.h-eve .p{font-size:21px;color:var(--gold);}
+.h-eve .p s{font-size:13px;color:#f2edf0;opacity:.6;margin-left:6px;}
+.h-eve .a-buy{padding:13px 26px;border-radius:24px;font-size:11px;}
+.h-eve details[open] .a-buy{visibility:hidden;}
+.h-eve .pay{padding:0 18px 18px;display:grid;gap:10px;}
+.h-img{position:relative;display:block;margin:26px 20px 0;height:270px;border-radius:6px;overflow:hidden;background:#111;color:#f4f2ee;text-decoration:none;}
+.h-img img{width:100%;height:100%;object-fit:cover;object-position:60% 88%;display:block;}
+.h-img div{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 16px;background:linear-gradient(transparent,rgba(17,17,17,.8) 45%,#111);}
+.h-img p{font-size:18px;line-height:1.35;font-style:italic;margin:7px 0 10px;}
+.h-img .go{font-size:13px;color:var(--gold);}
+.h-lib{margin:0 20px;border-top:.5px solid rgba(201,169,110,.6);}
+.h-lib > div{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:.5px solid rgba(201,169,110,.35);}
+.h-lib .l{flex:1;min-width:0;display:flex;align-items:center;gap:14px;color:var(--deep);text-decoration:none;}
+.h-lib img{flex:none;width:64px;height:64px;object-fit:cover;border-radius:4px;}
+.h-lib b{display:block;font-weight:normal;font-size:16px;line-height:1.2;}
+.h-lib small{display:block;margin-top:5px;font-size:12px;color:#5f6a6c;}
+.h-lib .a-buy{padding:13px 16px;background:none;box-shadow:inset 0 0 0 1px var(--gold);}
+.h-club{display:grid;grid-template-columns:1fr 1fr;}
+.h-club .a-lbl,.h-club .t{grid-column:1/-1;}
+.h-club .a-btn{height:46px;font-size:13px;letter-spacing:0;white-space:nowrap;}
+.h-inst{margin:14px 0 0;}
+.h-inst summary{display:flex;justify-content:space-between;align-items:center;min-height:50px;margin:0 20px;border-bottom:.5px solid rgba(201,169,110,.35);font-size:15px;cursor:pointer;list-style:none;}
+.h-inst[open] summary i{transform:rotate(90deg);}
+.h-inst .a-inst{padding-top:12px;}

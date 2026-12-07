@@ -1456,10 +1456,10 @@ function sexLabel(){ return st.sex === 'm' ? 'для мужчин' : 'для ж�
 
 function cover(){
   show('<div class="cov sl"><img class="col" src="/guide/business-img/cover-gallery.jpg" alt="" fetchpriority="high"><div class="in">' +
-    '<div class="eb cap">' + t('Для бизнеса','For business') + ' · <button data-go="about">Мила Ушакова</button></div>' +
+    '<div class="eb cap">' + t('Для бизнеса','For business') + ' · <button data-go="about">' + t('Мила Ушакова','Mila Ushakova') + '</button></div>' +
     '<h1>' + t('Система','Image') + '<br><i style="color:#C9A96A">' + t('имиджа','system') + '</i></h1>' +
     '<div class="row3"><button data-go="1">' + (lang === 'en' ? 'Occasion' : 'Что предстоит') + '</button><button data-go="1">' + (lang === 'en' ? 'Aim' : 'Ваша цель') + '</button><button data-go="1">' + (lang === 'en' ? 'Decision' : 'Решение') + '</button><button data-go="master">' + (lang === 'en' ? 'First meeting' : 'Первая встреча') + '</button></div>' +
-    (progLoad() ? '<button class="ghost lt" data-cont="1" style="margin-top:16px">' + t('Продолжить с места', 'Continue where you left off') + '</button>' : '') + '</div></div>', true);
+    (progLoad() ? '<button class="ghost lt" data-cont="1" style="margin-top:16px;color:#f4f2ee">' + t('Продолжить с места', 'Continue where you left off') + '</button>' : '') + '</div></div>', true);
 }
 // О проекте: что это, как устроено, для кого и об авторе. Тексты из уже утверждённых фраз Милы.
 function about(){
@@ -1482,8 +1482,8 @@ function about(){
     '<div class="pj-sec cap">' + t('Для кого','Who it is for') + '</div>' +
     '<p>' + t('Для тех, чья работа строится на встречах, переговорах и выступлениях. И для компаний: единый уровень впечатления для всей команды.','For people whose work is meetings, negotiations and speaking. And for companies: one level of impression for the whole team.') + '</p>' +
     '<div class="pj-sec cap">' + t('Автор','Author') + '</div>' +
-    '<img class="au-ph" src="/guide/business-img/cover.jpg" alt="Мила Ушакова">' +
-    '<div class="h2" style="font-size:38px">Мила <i>Ушакова</i></div>' +
+    '<img class="au-ph" src="/guide/business-img/cover.jpg" alt="' + t('Мила Ушакова','Mila Ushakova') + '">' +
+    '<div class="h2" style="font-size:38px">' + t('Мила <i>Ушакова</i>','Mila <i>Ushakova</i>') + '</div>' +
     '<div class="cap mute au-role">Image Expert · Fashion Analyst</div>' +
     '<p>' + t('Персональный стилист и аналитик моды. Более 7 лет работаю с клиентами по всему миру, помогая выстраивать стиль, который отражает личность, образ жизни и внутреннее состояние.','Personal stylist and fashion analyst. For more than 7 years I have worked with clients around the world, building a style that reflects the person, the life and the inner state.') + '</p>' +
     '<p>' + t('Приглашённый редактор Vogue, L\'Officiel и No Chaser.','Contributing editor at Vogue, L\'Officiel and No Chaser.') + '</p>' +
@@ -1628,7 +1628,7 @@ function step3(){
     TO_SYSTEM[st.sit] && LK && LK.length ? '<div class="cap" style="margin:0 0 14px;color:#A88B5C">' + t('Образы из Системы по цвету','Looks from the Colour System') + '</div><div class="lk-strip" style="grid-template-columns:repeat(' + Math.min(LK.length, 4) + ',1fr)">' + LK.slice(0, 4).map(function(l){ return '<button data-go="4"><img loading="lazy" src="' + esc(l.img) + '" alt=""></button>'; }).join('') + '</div><button class="rz-all" data-sys="1">' + t('Продолжить просмотр →','Continue in the Colour System →') + '</button>' :
     (LK && LK.length ? '' : '<div class="qt">“</div><div class="xp-t">' + (c ? c.split('\n').map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('') :
       '<p><span class="ph">' + t('Комментарий Милы','A note from Mila') + ': «' + esc(L(st.sit)) + '» / «' + esc(L(st.goal)) + '». ' + t('Почему такой образ работает.','Why this look works.') + '</span></p>') + '</div>')) +
-    '<div class="sig"><i></i><span>Мила Ушакова</span></div>' + (R && !(LK && LK.length) && (BA[st.sit + '|' + st.goal] || {})[st.sex || 'w'] ? '<button class="rz-all" data-go="4">' + t('Смотреть до и после →','See before and after →') + '</button>' : '') + (LK && LK.length ? '<button class="rz-all" data-go="4">' + t('Смотреть все образы →','See every look →') + '</button>' : '') + (R && TO_SYSTEM[st.sit] ? '<button class="rz-all" data-sys="1">' + t('Продолжить просмотр →','Continue in the Colour System →') + '</button>' : '') +
+    '<div class="sig"><i></i><span>' + t('Мила Ушакова','Mila Ushakova') + '</span></div>' + (R && !(LK && LK.length) && (BA[st.sit + '|' + st.goal] || {})[st.sex || 'w'] ? '<button class="rz-all" data-go="4">' + t('Смотреть до и после →','See before and after →') + '</button>' : '') + (LK && LK.length ? '<button class="rz-all" data-go="4">' + t('Смотреть все образы →','See every look →') + '</button>' : '') + (R && TO_SYSTEM[st.sit] ? '<button class="rz-all" data-sys="1">' + t('Продолжить просмотр →','Continue in the Colour System →') + '</button>' : '') +
     (R && LK && LK.length ? '' : pager(3, true)) + '</div>');
   if (BAV) bavSet(0);
   wallInit();
@@ -1724,7 +1724,7 @@ function portrait(){
     '<label class="pz-up"><input type="file" accept="image/*" id="pzIn">Применить: загрузить фото</label>' +
     '<p class="pz-note">Фото анфас, без улыбки, при дневном свете. Оно остаётся на вашем телефоне и никуда не отправляется.</p>' +
     '<div id="pzOut"></div>' +
-    '<div class="sig"><i></i><span>Мила Ушакова</span></div></div>');
+    '<div class="sig"><i></i><span>' + t('Мила Ушакова','Mila Ushakova') + '</span></div></div>');
   document.getElementById('pzIn').addEventListener('change', function(e){
     var f = e.target.files && e.target.files[0], out = document.getElementById('pzOut'); if (!f) return;
     out.innerHTML = '<p class="pz-note" style="margin-top:24px">Смотрим на масштаб и геометрию черт…</p>';
@@ -1760,7 +1760,7 @@ var BOOKS = [
 ];
 // 04.11: четыре видео тарифа «Премиум». Идентификаторы плеера приходят с сервера только при действующем премиуме
 function videos(){
-  show('<div class="pad"><div class="h2" style="font-size:40px;margin-top:0">' + t('Видео <i class="br">Милы</i>','Video <i class="br">from Mila</i>') + '</div><div id="vidL" class="xp-t"><p>' + t('Загружаем…','Loading…') + '</p></div><div class="sig"><i></i><span>Мила Ушакова</span></div></div>');
+  show('<div class="pad"><div class="h2" style="font-size:40px;margin-top:0">' + t('Видео <i class="br">Милы</i>','Video <i class="br">from Mila</i>') + '</div><div id="vidL" class="xp-t"><p>' + t('Загружаем…','Loading…') + '</p></div><div class="sig"><i></i><span>' + t('Мила Ушакова','Mila Ushakova') + '</span></div></div>');
   fetch('/api/access?do=videos').then(function(r){ return r.json(); }).then(function(d){
     var el = document.getElementById('vidL'); if (!el) return;
     var premium = d.active && d.tier === 'premium';
@@ -1775,7 +1775,7 @@ function videos(){
 }
 // 27.11: запись первой закрытой встречи (мастер-класс). Для всех с активным доступом, любого тарифа и пола.
 function master(){
-  show('<div class="pad"><div class="h2" style="font-size:40px;margin-top:0">' + t('Первая <i class="br">встреча</i>','The first <i class="br">meeting</i>') + '</div><div id="mstL" class="xp-t"><p>' + t('Загружаем…','Loading…') + '</p></div><div class="sig"><i></i><span>Мила Ушакова</span></div></div>');
+  show('<div class="pad"><div class="h2" style="font-size:40px;margin-top:0">' + t('Первая <i class="br">встреча</i>','The first <i class="br">meeting</i>') + '</div><div id="mstL" class="xp-t"><p>' + t('Загружаем…','Loading…') + '</p></div><div class="sig"><i></i><span>' + t('Мила Ушакова','Mila Ushakova') + '</span></div></div>');
   fetch('/api/access?do=master').then(function(r){ return r.json(); }).then(function(d){
     var el = document.getElementById('mstL'); if (!el) return;
     if (d.active && d.id) el.innerHTML = '<p>' + t('Запись закрытой встречи мастер-класса для участников Системы имиджа.','Recording of the closed master class for Image System members.') + '</p><div style="position:relative;aspect-ratio:16/9;background:#111;margin-top:18px"><iframe src="https://drive.google.com/file/d/' + encodeURIComponent(d.id) + '/preview" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>';
@@ -1787,7 +1787,7 @@ function books(){
   show('<div class="pad"><div class="h2" style="font-size:40px;margin-top:0">' + t('Книжная <i class="br">полка</i>','The <i class="br">shelf</i>') + '</div><ol class="bk">' +
     BOOKS.map(function(b, i){ return '<li><span class="rn">' + nn(i + 1) + '</span><div><small>' + esc(b.a) + '</small><h3>' + esc(b.t) + '</h3><div class="cap">' + t('Для чего читать','Why read it') + '</div><p>' + (lang === 'en' && EN_BOOK_W[i] ? EN_BOOK_W[i] : b.w) + '</p>' +
       (b.q ? '<blockquote>' + b.q.map(function(x){ return '<p>' + esc(x) + '</p>'; }).join('') + '</blockquote>' : '') + '</div></li>'; }).join('') +
-    '</ol><div class="sig"><i></i><span>Мила Ушакова</span></div></div>');
+    '</ol><div class="sig"><i></i><span>' + t('Мила Ушакова','Mila Ushakova') + '</span></div></div>');
 }
 // 06.11: как поставить Систему на экран телефона (шаги общие со страницей входа)
 function install(){
@@ -1796,7 +1796,7 @@ function install(){
   else if (M === 'desktop') body = '<p>Систему можно поставить на экран телефона, и она будет открываться как приложение: одним касанием, на весь экран.</p>' + ImgInstall.badges();
   else body = '<p>Она будет открываться как приложение: одним касанием, на весь экран, без поиска ссылки в почте.</p>' + ImgInstall.badges();
   show('<div class="pad"><div class="h2" style="font-size:40px;margin-top:0">' + t('На экран <i class="br">телефона</i>','On your <i class="br">phone</i>') + '</div><div class="xp-t" id="iiBox">' + body + '</div>' +
-    '<p class="xp-t" style="margin-top:22px;font-size:14px;color:var(--mute)">Не получается? <a href="https://t.me/YanaOlkhina" target="_blank" rel="noopener" style="color:inherit">Напишите нам</a>, поможем.</p><div class="sig"><i></i><span>Мила Ушакова</span></div></div>');
+    '<p class="xp-t" style="margin-top:22px;font-size:14px;color:var(--mute)">Не получается? <a href="https://t.me/YanaOlkhina" target="_blank" rel="noopener" style="color:inherit">Напишите нам</a>, поможем.</p><div class="sig"><i></i><span>' + t('Мила Ушакова','Mila Ushakova') + '</span></div></div>');
   if (window.ImgInstall && M !== 'app') ImgInstall.bindBadges(document.getElementById('iiBox'), true, true);
 }
 function memoBtn(){ return '<button class="memo-open" data-go="memo"><img src="business-img/memo-m.jpg" alt=""><span><b>' + t('Памятка','The guide') + '</b><small>' + t('Гайд для мужчин','A guide for men') + '</small></span></button>'; }

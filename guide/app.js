@@ -139,29 +139,25 @@
   var IMG_WAIT = '/image';
   var IMG_IDEA = 'Цвет меняет образ.<br>Имидж меняет возможности.';
   function imgTeaser() {
-    return '<div class="a-imgblk"><div class="a-sec"><b>' + t('Система имиджа', 'Image system') + '</b></div>' +
-      '<a href="' + IMG_WAIT + '" target="_blank" rel="noopener" style="display:block;margin:0 20px"><img loading="lazy" src="business-img/cover-gallery.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:60% 88%;border-radius:6px"></a>' +
-      '<div class="a-pv-t"><p>' + (lang === 'en' ? 'Colour changes a look.<br>Image changes what is possible.' : IMG_IDEA) + '</p><p class="s">' + t('Что надеть на переговоры, собеседование или деловой ужин, чтобы впечатление работало на вашу цель. Можно оплатить в рассрочку.', 'What to wear to a negotiation, an interview or a business dinner, so the impression works for your aim. Instalments are available.') + '</p>' +
-      '<a class="a-wait" href="' + IMG_WAIT + '" target="_blank" rel="noopener">' + t('Открыть Систему имиджа', 'Open the Image System') + '</a></div></div>';
+    return '<a class="h-img" href="' + IMG_WAIT + '" target="_blank" rel="noopener"><img loading="lazy" src="home/image.webp" alt=""><div><span class="a-lbl">' + t('Система имиджа', 'Image system') + '</span>' +
+      '<p>' + (lang === 'en' ? 'Colour changes a look.<br>Image changes what is possible.' : IMG_IDEA) + '</p><span class="go">' + t('Открыть Систему имиджа', 'Open the Image System') + ' ›</span></div></a>';
   }
-  /* 07.12: «Вечер» на главной, сразу под карточкой Милы. Фото ведёт на страницу продукта, кнопки сразу на оплату.
+  /* 07.12: «Вечер» на главной: одна фотокарточка, «Купить» раскрывает выбор карты.
      Предпродажа 1 500 ₽ до 12.12.2026 00:00 мск, дальше 1 990 ₽: подпись меняется сама (цену в Продамусе и Lava менять отдельно). */
   function eveBlock() {
     var pre = Date.now() < Date.parse('2026-12-12T00:00:00+03:00');
-    return '<section class="a-eve"><a class="im" href="/vecher/" target="_blank" rel="noopener"><img src="/vecher/cover-lustra.jpg" alt=""><span class="a-lbl">' + t('Новая система', 'New system') + '</span>' +
-      '<b>' + t('Система цвета «Вечер»', 'Colour system “Vecher”') + '</b></a>' +
-      '<p>' + t('Готовые вечерние образы для женщин и мужчин. Цветовые сочетания за пределами привычного чёрного и белого.', 'Evening looks for women and men. Colour combinations beyond the usual black and white.') + '</p>' +
-      '<div class="pr">' + (pre ? '<b>1 500 ₽</b><s>1 990 ₽</s><span>' + t('Предпродажа до 12 декабря.<br>Доступ откроется 12 декабря', 'Presale until 12 December.<br>Access opens on 12 December') + '</span>' : '<b>1 990 ₽</b><span>' + t('Доступ на 6 месяцев', 'Access for 6 months') + '</span>') + '</div>' +
-      '<a class="a-btn gold" href="https://payform.ru/46dbifE/" target="_blank" rel="noopener">' + t('Купить: карты России и СНГ', 'Buy: cards of Russia and CIS') + '</a>' +
-      '<a class="a-btn line" href="https://app.lava.top/products/ab157579-523f-4f1e-b33c-91f8b9a86658" target="_blank" rel="noopener">' + t('Купить: карты всех стран', 'Buy: cards of all countries') + '</a>' +
-      '<a class="more" href="/vecher/" target="_blank" rel="noopener">' + t('Подробнее о «Вечере»', 'More about “Vecher”') + '</a></section>';
+    return '<section class="h-eve"><a class="im" href="/vecher/" target="_blank" rel="noopener"><img src="home/vecher.webp" alt=""><span class="a-lbl">' + t('Новая система', 'New system') + '</span>' +
+      '<b>' + t('Система цвета «Вечер»', 'Colour system “Vecher”') + '</b><span class="s">' + (pre ? t('Вечерние образы для женщин и мужчин.<br>Доступ с 12 декабря', 'Evening looks for women and men.<br>Access from 12 December') : t('Вечерние образы для женщин и мужчин.<br>Доступ на 6 месяцев', 'Evening looks for women and men.<br>Access for 6 months')) + '</span></a>' +
+      '<details><summary><span class="p">' + (pre ? '1 500 ₽ <s>1 990 ₽</s>' : '1 990 ₽') + '</span><span class="a-buy">' + t('Купить', 'Buy') + '</span></summary><div class="pay">' +
+      '<a class="a-btn gold" href="https://payform.ru/46dbifE/" target="_blank" rel="noopener">' + t('Карты России и СНГ', 'Cards of Russia and CIS') + '</a>' +
+      '<a class="a-btn line" href="https://app.lava.top/products/ab157579-523f-4f1e-b33c-91f8b9a86658" target="_blank" rel="noopener">' + t('Карты всех стран', 'Cards of all countries') + '</a></div></details></section>';
   }
   /* Библиотека: лекции Милы на продажу. Новая лекция = новая строка В НАЧАЛЕ списка (первой стоит на полке). */
   var LECTURES = [
     // 29.10: «Дресс-код», 777 ₽ / 48 ч, без подзаголовка (её решение); 04.11: обложка, название и кнопка ведут на оплату Prodamus
-    { t: 'Дресс-код', s: '', img: '/dresscode-og.jpg',
+    { t: 'Дресс-код', s: '', img: '/dresscode-og.jpg', th: 'home/dresscode.webp',
       price: '777 ₽', buy: 'https://payform.ru/ptcUyYC/', page: 'https://payform.ru/ptcUyYC/' },
-    { t: 'Многослойность осени', s: 'Как собрать слои, чтобы образ выглядел дорого, а не громоздко', img: '/mnogosloynost-og.jpg',
+    { t: 'Многослойность осени', s: 'Как собрать слои, чтобы образ выглядел дорого, а не громоздко', img: '/mnogosloynost-og.jpg', th: 'home/mnogosloynost.webp',
       price: '777 ₽', buy: 'https://app.lava.top/products/1ed1a65b-d032-4d33-b2ff-49eea0060747', page: '/mnogosloynost' },
     // 27.10: в Системе пока только «Многослойность» (платно, её решение); «Масштаб» убран
   ];
@@ -172,7 +168,9 @@
   }
   function libShelf() {
     return '<div class="a-sec"><b>' + t('Библиотека', 'Library') + '<em class="a-soon">' + t('пополняется', 'growing') + '</em></b><a href="' + H + '#/lectures">' + t('все', 'all') + '</a></div>' +
-      '<div class="a-row a-lrow">' + LECTURES.map(function (L) { return lecCard(L, 'a-lec'); }).join('') + '</div>';
+      '<div class="h-lib">' + LECTURES.map(function (L) {
+        return '<div><a class="l" href="' + L.page + '" target="_blank" rel="noopener"><img loading="lazy" src="' + esc(L.th || L.img) + '" alt=""><span><b>' + esc(L.t) + '</b><small>' + t('Запись 48 ч', '48-hour recording') + ' · ' + L.price + '</small></span></a>' +
+          '<a class="a-buy" href="' + L.buy + '" target="_blank" rel="noopener">' + t('Купить', 'Buy') + '</a></div>'; }).join('') + '</div>';
   }
   V.lectures = function () {
     return top('#/', t('Библиотека', 'Library')) + '<h1 class="a-h">' + t('Лекции Милы', 'Lectures by Mila') + '</h1>' +
@@ -201,20 +199,21 @@
     window.ImgInstallLang = lang;
     return '<div class="a-sec"><b>' + t('Приложение на телефоне', 'The app on your phone') + '</b></div><div class="a-inst" data-ab-root>' + ImgInstall.badges() + '</div>';
   }
+  /* 07.12: главная собрана компактно (просьба Яны «там так много всего»). Карточка Милы и список разделов всегда первые (её решение 04.11).
+     Лёгкие копии фото для главной лежат в guide/home/<имя>.webp; нет копии у нового тренда = берётся его обычная обложка. */
   V.home = function () {
-    var h = top('', t('Система цветовых сочетаний', 'Colour system'));
-    h += '<a class="a-mila" style="margin-top:14px" href="' + H + '#/page/p1"><img src="about-photo.jpg" alt=""><div><div class="t" style="margin-top:0">Мила Ушакова</div><div class="s">' + t('Персональный стилист и аналитик моды', 'Personal stylist and fashion analyst') + '</div></div><span>›</span></a>' + eveBlock() +
-      '<div class="a-list a-chap">' + [['p2', t('О Системе', 'About the system')], ['p3', t('Как пользоваться', 'How to use it')], ['p_bonus', t('Бонус: промокоды партнёров', 'Bonus: partner codes')], ['p6', t('Рекомендации на сезон', 'Notes for the season')]].map(function (r) {
-        return '<a href="' + H + '#/page/' + r[0] + '"><span class="t">' + r[1] + '</span><span class="n">›</span></a>'; }).join('') +
-      '<a href="' + H + '#/tools"><span class="t">' + t('Инструменты', 'Tools') + '</span><span class="n">›</span></a></div>';
-    h += instBlock();
-    h += newsBar();
-    h += imgTeaser(); // «Система имиджа» первым блоком
-    h += '<div class="a-sec"><b>' + t('Тренды', 'Trends') + (trends.some(function (tr) { return tr.isNew; }) ? '<em class="a-new">' + t('новинка', 'new') + '</em>' : '') + '</b><a href="' + H + '#/trends">' + t('все', 'all') + ' ' + trends.length + '</a></div><div class="a-row">' + trends.map(function (tr) {
-      return '<a class="a-tc" href="' + H + '#/trend/' + tr.slug + '"><div class="im"><img loading="lazy" src="' + esc(tr.cover) + '" alt="">' + '</div><span>' + esc(tr.name) + '</span></a>';
+    var h = '<div class="a-top h-top"><span class="a-lbl">' + t('Система цветовых сочетаний', 'Colour system') + '</span>' + langUi() + '</div>';
+    h += '<div class="h-me"><a class="m" href="' + H + '#/page/p1"><img src="home/mila.webp" alt=""><span><b>' + t('Мила Ушакова', 'Mila Ushakova') + '</b><small>' + t('Персональный стилист и аналитик моды', 'Personal stylist and fashion analyst') + '</small></span><i>›</i></a><nav>' +
+      [['page/p2', t('О Системе', 'About the system')], ['page/p3', t('Как пользоваться', 'How to use it')], ['page/p6', t('Рекомендации на сезон', 'Notes for the season')], ['tools', t('Инструменты', 'Tools')], ['page/p_bonus', t('Бонус: промокоды партнёров', 'Bonus: partner codes')]].map(function (r) {
+        return '<a href="' + H + '#/' + r[0] + '">' + r[1] + '<i>›</i></a>'; }).join('') + '</nav></div>';
+    h += newsBar() + eveBlock();
+    h += '<div class="a-sec"><b>' + t('Тренды', 'Trends') + (trends.some(function (tr) { return tr.isNew; }) ? '<em class="a-soon">' + t('новинка', 'new') + '</em>' : '') + '</b><a href="' + H + '#/trends">' + t('все', 'all') + ' ' + trends.length + '</a></div><div class="a-row">' + trends.map(function (tr) {
+      return '<a class="a-tc" href="' + H + '#/trend/' + tr.slug + '"><img loading="lazy" src="home/' + esc(tr.slug) + '.webp" data-c="' + esc(tr.cover) + '" onerror="this.onerror=null;this.src=this.dataset.c" alt=""><span>' + esc(tr.name) + '</span></a>';
     }).join('') + '</div>';
-    h += libShelf(); // Библиотека лекций сразу после трендов
-    h += ctaBlock();
+    h += imgTeaser() + libShelf();
+    h += ctaBlock().replace('class="a-cta"', 'class="a-cta h-club"');
+    var inst = instBlock();
+    if (inst) h += '<details class="h-inst"><summary>' + t('Установить на телефон', 'Put it on your phone') + '<i>›</i></summary>' + inst.slice(inst.indexOf('<div class="a-inst"')) + '</details>';
     h += '<div class="a-empty" style="font-size:11px;line-height:1.8"><a href="' + H + '#/more" style="color:inherit">' + t('Все разделы', 'All sections') + '</a> · <a href="/oferta" style="color:inherit">' + t('Договор оферты', 'Offer') + '</a> · <a href="/privacy" style="color:inherit">' + t('Политика конфиденциальности', 'Privacy') + '</a> · <a href="https://t.me/MilaUshakova_ClubBot?start=support" target="_blank" rel="noopener" style="color:inherit">' + t('Поддержка', 'Support') + '</a><br>© 2026 · ИП Ольхина Я.Ф., ИНН 222411003828, ОГРНИП 326220200112474</div>';
     return h;
   };
