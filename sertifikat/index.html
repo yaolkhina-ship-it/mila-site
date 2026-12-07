@@ -102,7 +102,7 @@ label.f{display:block;font-size:11px;font-weight:400;letter-spacing:.14em;text-t
     </div></div>
   </section>
   <section class="sec"><div class="g"><div class="in">
-    <p class="done" id="done" role="status" hidden>Оплата принята. Сертификат уже летит на почту получателя.</p>
+    <p class="done" id="done" role="status" hidden>Оплата принята. Сертификат придёт на почту получателя.</p>
     <div class="gift">
     <form id="f">
       <fieldset>
@@ -129,6 +129,11 @@ label.f{display:block;font-size:11px;font-weight:400;letter-spacing:.14em;text-t
         <div class="field"><label class="f" for="toEmail">Почта получателя</label><input type="email" name="toEmail" id="toEmail" required autocomplete="off" placeholder="Куда отправить сертификат"></div>
         <div class="field"><label class="f" for="payerEmail">Почта для чека</label><input type="email" name="payerEmail" id="payerEmail" required autocomplete="email" placeholder="Ваша почта"></div>
       </div>
+      <div class="pair">
+        <div class="field"><label class="f" for="when">Когда отправить получателю</label><select id="when"><option value="">Сразу после оплаты</option><option value="day">В выбранный день</option></select></div>
+        <div class="field" id="dayBox" hidden><label class="f" for="sendDay">Дата отправки</label><input type="date" name="sendDay" id="sendDay"></div>
+      </div>
+      <p class="note" id="dayNote" hidden>Письмо придёт в этот день в 10:00 по Москве. Дату можно выбрать на месяц вперёд.</p>
       <div class="field"><label class="f" for="wish">Пожелание, если хотите</label><textarea name="wish" id="wish" maxlength="240" placeholder="Несколько тёплых слов от вас"></textarea></div>
       <p class="note">Оплата картой банка России и СНГ. Нажимая кнопку, вы соглашаетесь с договором оферты.</p>
       <button class="btn" id="go" type="submit">Оплатить</button>
@@ -207,6 +212,17 @@ function paint(){
   document.getElementById('cFrom').textContent = val('fromName') || '…';
   document.getElementById('cWish').textContent = val('wish');
 }
+var when = document.getElementById('when'), sendDay = document.getElementById('sendDay');
+function mskDay(n){ return new Date(Date.now() + 3 * 36e5 + n * 864e5).toISOString().slice(0, 10); }
+sendDay.min = mskDay(1); sendDay.max = mskDay(29);
+function paintDay(){
+  var on = when.value === 'day';
+  document.getElementById('dayBox').hidden = !on;
+  document.getElementById('dayNote').hidden = !on;
+  sendDay.required = on; sendDay.disabled = !on;
+}
+when.addEventListener('change', paintDay);
+paintDay();
 f.addEventListener('input', paint);
 f.addEventListener('change', paint);
 paint();
@@ -217,7 +233,7 @@ f.addEventListener('submit', function(e){
   var err = document.getElementById('err');
   err.textContent = '';
   btn.disabled = true;
-  var body = { product: f.product.value, toName: val('toName'), toEmail: val('toEmail'), fromName: val('fromName'), payerEmail: val('payerEmail'), wish: val('wish'), tier: f.tier.value, sex: f.sex.value, months: f.months.value };
+  var body = { product: f.product.value, toName: val('toName'), toEmail: val('toEmail'), fromName: val('fromName'), payerEmail: val('payerEmail'), wish: val('wish'), tier: f.tier.value, sex: f.sex.value, months: f.months.value, sendDay: when.value === 'day' ? sendDay.value : '' };
   fetch('/api/certificate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) })
     .then(function(r){ return r.json().then(function(d){ return { ok:r.ok, d:d }; }); })
     .then(function(x){

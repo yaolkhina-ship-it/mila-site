@@ -107,7 +107,7 @@ test('сертификат на «Вечер» через Prodamus уходит 
   const low = await send('1.00', 'cert-testcert1');
   assert.equal(low.length, 1); assert.match(low[0].subject, /не отправлен/); assert.equal(redis.has('vecher:buyer:gift@mail.ru'), false);
   const ok = await send('1500.00', 'cert-testcert1');
-  assert.deepEqual(ok.map((m) => m.to), ['gift@mail.ru', 'payer@mail.ru', 'yaolkhina@gmail.com']);
+  assert.deepEqual(ok.map((m) => m.to), ['gift@mail.ru', 'yaolkhina@gmail.com']);
   assert.ok(redis.has('vecher:buyer:gift@mail.ru')); assert.equal(redis.has('vecher:buyer:payer@mail.ru'), false);
   assert.equal((await send('1500.00', 'cert-testcert1')).length, 0);
 });

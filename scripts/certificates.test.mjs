@@ -26,10 +26,10 @@ test('вечер: 1500 до запуска 12.12, потом 1990; получа�
   const r = await fulfillCertificate(s, 'v', '1500.00', { now: before });
   assert.equal((await s.getJson('vecher:buyer:anna@mail.ru')).source, 'certificate');
   assert.match(r.emails[0].html, /12 декабря 2026/);
-  assert.match(r.emails[2].subject, /предпродажа/);
+  assert.match(r.emails[1].subject, /предпродажа/);
   await s.setJson('cert:w', order);
   const late = await fulfillCertificate(s, 'w', '1500.00', { now: after });
-  assert.match(late.emails[2].subject, /отправить ссылку/);
+  assert.match(late.emails[1].subject, /отправить ссылку/);
 });
 
 test('дневную систему цвета в подарок не купить', () => {
@@ -54,7 +54,7 @@ test('после оплаты доступ открывается получат
   assert.deepEqual(r.access.versions, ['w']);
   assert.equal(r.emails[0].to, 'anna@mail.ru');
   assert.match(r.emails[0].html, /Анна/);
-  assert.equal(r.emails[1].to, 'ira@mail.ru');
+  assert.equal(r.emails.length, 1);
   const again = await fulfillCertificate(s, 'abc', '7000.00', { now });
   assert.equal(again.skipped, 'duplicate');
 });
@@ -75,8 +75,8 @@ test('клуб не пишет доступ на сайт, а зовёт отк�
   await s.setJson('cert:k', order);
   const r = await fulfillCertificate(s, 'k', '9100');
   assert.equal(r.access, null);
-  assert.equal(r.emails[2].to, 'yaolkhina@gmail.com');
-  assert.match(r.emails[2].subject, /клуб/);
+  assert.equal(r.emails[1].to, 'yaolkhina@gmail.com');
+  assert.match(r.emails[1].subject, /клуб/);
 });
 
 test('номер сертификата детерминирован и читаем', () => {
@@ -98,7 +98,7 @@ test('письмо несёт номер и ссылку на страницу �
   assert.ok(r.emails[0].html.includes(num));
   assert.ok(r.emails[0].html.includes('https://www.milaushakova.com/sertifikat/c/pg1'));
   assert.ok(r.emails[0].subject.includes(num));
-  assert.ok(r.emails[1].html.includes(num));
+  assert.ok(!r.emails.some((m) => m.to === 'ira@mail.ru'));
 });
 
 test('ссылка Продамуса: цена из каталога, подпись сходится, номер заказа узнаётся', () => {
@@ -120,4 +120,39 @@ test('оплата в другой валюте или без суммы сер�
     assert.equal((await fulfillCertificate(s, 'val', prodamusPaid(body))).error, 'amount');
   }
   assert.equal((await fulfillCertificate(s, 'val', prodamusPaid({ sum: '7100.00', currency: 'rub' }))).ok, true);
+});
+
+test('дата отправки: письмо отложено, срок считается от неё, чужие даты не проходят', async () => {
+  const now = new Date('2026-12-08T10:00:00Z');
+  const img = { ...base, product: 'image', tier: 'base', sex: 'w' };
+  for (const d of ['2026-12-01', '2027-03-08', 'завтра']) assert.equal(prepareOrder({ ...img, sendDay: d }, now).error, 'date');
+  assert.equal(prepareOrder({ ...img, sendDay: '2027-01-06' }, now).error, undefined);
+  const { order } = prepareOrder({ ...img, sendDay: '2026-12-31' }, now);
+  assert.equal(order.sendAt, '2026-12-31T07:00:00.000Z');
+  const s = memStore();
+  await s.setJson('cert:d1', order);
+  const r = await fulfillCertificate(s, 'd1', '7000', { now });
+  assert.equal(r.emails[0].sendAt, order.sendAt);
+  assert.equal(r.access.until.slice(0, 7), '2027-06');
+  // действующий премиум не теряется до дня подарка
+  const s2 = memStore();
+  await s2.setJson('acc:anna@mail.ru', { tier: 'premium', until: '2026-12-20T00:00:00.000Z', versions: ['w'] });
+  await s2.setJson('cert:d2', order);
+  assert.equal((await fulfillCertificate(s2, 'd2', '7000', { now })).access.tier, 'premium');
+  // оплатили уже после выбранного дня: письмо уходит сразу
+  await s.setJson('cert:d3', order);
+  assert.equal((await fulfillCertificate(s, 'd3', '7000', { now: new Date('2027-01-01T10:00:00Z') })).emails[0].sendAt, undefined);
+});
+
+test('«Вечер» на Новый год: рассылка 12.12 сюрприз не раскрывает', async () => {
+  const now = new Date('2026-12-08T10:00:00Z');
+  const { order } = prepareOrder({ ...base, product: 'evening', sendDay: '2026-12-31' }, now);
+  assert.equal(order.price, 1500);
+  assert.equal(order.detail, 'Доступ на 6 месяцев');
+  const s = memStore();
+  await s.setJson('cert:n', order);
+  const r = await fulfillCertificate(s, 'n', '1500', { now });
+  assert.equal(await s.getJson('vecher:buyer:anna@mail.ru'), null);
+  assert.ok(r.emails.every((m) => m.sendAt === order.sendAt));
+  assert.match(r.emails[1].subject, /отправить ссылку/);
 });

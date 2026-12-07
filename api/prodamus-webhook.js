@@ -26,9 +26,9 @@ function parseBody(raw, contentType, unflatten) {
   return unflatten(flat);
 }
 
-async function sendMail(to, { subject, html }) {
+async function sendMail(to, { subject, html, sendAt }) {
   const key = process.env.RESEND_API_KEY;
-  if (!key) return;
+  if (!key) return false;
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
@@ -38,9 +38,11 @@ async function sendMail(to, { subject, html }) {
       reply_to: 'yaolkhina@gmail.com',
       subject,
       html,
+      ...(sendAt ? { scheduled_at: sendAt } : {}),
     }),
   });
   if (!r.ok) console.error('prodamus: mail status ' + r.status);
+  return r.ok;
 }
 
 async function sendWelcome(email, access, welcomeMail) {
@@ -86,7 +88,13 @@ export default async function handler(req, res) {
       const r = await C.fulfillCertificate(upstashStore(url, token), certId, C.prodamusPaid(signed));
       console.log('prodamus: cert=' + (r.error || r.skipped || 'granted'));
       const mails = r.ok ? r.emails || [] : [{ to: 'yaolkhina@gmail.com', ...C.certProblemMail(certId, signed, r.error) }];
-      for (const m of mails) await sendMail(m.to, m).catch(() => console.error('prodamus: cert mail failed'));
+      for (const m of mails) {
+        const sent = await sendMail(m.to, m).catch(() => false);
+        if (!sent) {
+          console.error('prodamus: cert mail failed');
+          await sendMail('yaolkhina@gmail.com', C.certMailFailed(certId, m)).catch(() => false);
+        }
+      }
       return res.status(200).send('success');
     } catch (e) {
       console.error('prodamus: cert store failed'); // 500: Prodamus повторит уведомление
