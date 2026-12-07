@@ -20,7 +20,7 @@
 .stage{position:sticky;top:104px;max-width:480px;width:100%;justify-self:end}
 .sec-kicker{color:#6A6A6A}
 input,select,textarea{font:inherit;color:inherit}
-form{display:grid;gap:28px}
+form{display:grid;gap:28px;scroll-margin-top:92px}
 fieldset{border:0;min-width:0}
 legend{font-family:var(--serif);font-size:clamp(28px,3.6vw,46px);line-height:1;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1.5rem}
 .opt{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:1.1rem;align-items:center;padding:1rem 0;border-top:1px solid var(--rule);cursor:pointer}
@@ -98,7 +98,6 @@ label.f{display:block;font-size:11px;font-weight:400;letter-spacing:.14em;text-t
     </picture>
     <div class="hero-cap g"><div class="in">
       <h1>Подарочный<br>сертификат</h1>
-      <p class="hero-roles">Подарок, который не ошибается с размером. Выберите продукт, напишите, кому он, и после оплаты сертификат с личным номером придёт получателю на почту.</p>
     </div></div>
   </section>
   <section class="sec"><div class="g"><div class="in">
@@ -223,6 +222,9 @@ function paintDay(){
 }
 when.addEventListener('change', paintDay);
 paintDay();
+// Кнопки рассылки: ?p=image или ?p=evening сразу выбирает подарок
+var want = (location.search.match(/[?&]p=(image|evening|club)\b/) || [])[1];
+if (want) f.product.value = want;
 f.addEventListener('input', paint);
 f.addEventListener('change', paint);
 paint();
