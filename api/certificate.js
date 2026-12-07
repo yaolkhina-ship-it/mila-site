@@ -46,6 +46,7 @@ export default async function handler(req, res) {
     });
     const data = await response.json();
     if (!response.ok || !data.confirmation || !data.confirmation.confirmation_url) {
+      console.error('certificate: yookassa ' + response.status + ' ' + (data.code || '') + ' ' + (data.parameter || '') + ' ' + (data.description || ''));
       await store.del('cert:' + id);
       return res.status(502).json({ error: 'pay' });
     }
