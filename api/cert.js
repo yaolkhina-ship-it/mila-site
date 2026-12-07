@@ -1,11 +1,9 @@
 // Публичная страница сертификата: номер, статус, QR и печать. Ссылка живёт в письме получателя.
-import { certNumber, certPageUrl, VECHER_START } from '../lib/certificates.mjs';
-import { upstashStore } from '../lib/access-core.mjs';
-import qrcode from '../lib/qrcodegen.mjs';
+// lib/*.mjs подключаются через import(): статический импорт на Vercel падает с ERR_REQUIRE_ESM.
 
 const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-function qrSvg(text) {
+function qrSvg(qrcode, text) {
   const q = qrcode(0, 'M');
   q.addData(text);
   q.make();
@@ -19,7 +17,9 @@ function qrSvg(text) {
   return '<svg viewBox="0 0 ' + n + ' ' + n + '" role="img" aria-label="QR-код сертификата" shape-rendering="crispEdges"><path d="' + d + '" fill="#111"/></svg>';
 }
 
-export function page(cert, id) {
+export async function page(cert, id) {
+  const { certNumber, certPageUrl, VECHER_START } = await import('../lib/certificates.mjs');
+  const { default: qrcode } = await import('../lib/qrcodegen.mjs');
   const photo = '/sertifikat/img/' + (['color', 'evening', 'club'].includes(cert.product) ? cert.product : 'image') + '.jpg';
   const num = certNumber(id);
   const url = certPageUrl(id);
@@ -82,7 +82,7 @@ export function page(cert, id) {
       ${wish}
       <div class="cert-foot">
         <div><div class="cert-sign">Мила Ушакова</div><div class="cert-num">№ ${esc(num)}</div></div>
-        <div class="cert-qr">${qrSvg(url)}</div>
+        <div class="cert-qr">${qrSvg(qrcode, url)}</div>
       </div>
     </div>
   </div>
@@ -102,6 +102,7 @@ export default async function handler(req, res) {
   const url = process.env.KV_REST_API_URL;
   const token = process.env.KV_REST_API_TOKEN;
   if (!url || !token) return res.status(503).send('config');
+  const { upstashStore } = await import('../lib/access-core.mjs');
   let cert = null;
   try {
     cert = id ? await upstashStore(url, token).getJson('cert:' + id) : null;
@@ -114,5 +115,5 @@ export default async function handler(req, res) {
   if (!cert) {
     return res.status(404).send('<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><title>Сертификат не найден</title><body style="font-family:Georgia,serif;background:#F7F5F1;color:#111;display:grid;place-items:center;min-height:100vh;margin:0"><p>Сертификат не найден. Проверьте ссылку из письма.</p></body></html>');
   }
-  return res.status(200).send(page(cert, id));
+  return res.status(200).send(await page(cert, id));
 }

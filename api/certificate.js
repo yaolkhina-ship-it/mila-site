@@ -1,10 +1,11 @@
 // Форма сертификата создаёт оплату. Сумма берётся из каталога, не из браузера.
+// lib/*.mjs подключаются через import() внутри обработчика: статический импорт на Vercel падает с ERR_REQUIRE_ESM.
 import crypto from 'node:crypto';
-import { prepareOrder } from '../lib/certificates.mjs';
-import { upstashStore } from '../lib/access-core.mjs';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
+  const { prepareOrder } = await import('../lib/certificates.mjs');
+  const { upstashStore } = await import('../lib/access-core.mjs');
   const prepared = prepareOrder(req.body || {});
   if (prepared.error) return res.status(400).json({ error: prepared.error });
   const url = process.env.KV_REST_API_URL;
