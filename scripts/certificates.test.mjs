@@ -31,6 +31,10 @@ test('вечер: 1500 до запуска 12.12, потом 1990; получа�
   assert.match(late.emails[2].subject, /отправить ссылку/);
 });
 
+test('дневную систему цвета в подарок не купить', () => {
+  assert.equal(prepareOrder({ ...base, product: 'color' }).error, 'product');
+});
+
 test('имидж: сумма и версия не берутся из браузера', () => {
   const r = prepareOrder({ ...base, product: 'image', tier: 'premium', sex: 'm', price: 1 });
   assert.equal(r.order.price, 9900);
@@ -56,7 +60,7 @@ test('после оплаты доступ открывается получат
 
 test('чужая сумма доступ не открывает', async () => {
   const s = memStore();
-  const { order } = prepareOrder({ ...base, product: 'color' });
+  const { order } = prepareOrder({ ...base, product: 'club', months: '2' });
   await s.setJson('cert:c', order);
   const r = await fulfillCertificate(s, 'c', '1.00');
   assert.equal(r.error, 'amount');
@@ -86,9 +90,9 @@ test('номер сертификата детерминирован и чита
 
 test('письмо несёт номер и ссылку на страницу сертификата', async () => {
   const s = memStore();
-  const { order } = prepareOrder({ ...base, product: 'color' });
+  const { order } = prepareOrder({ ...base, product: 'club', months: '2' });
   await s.setJson('cert:pg1', order);
-  const r = await fulfillCertificate(s, 'pg1', '1990.00', { guideUrl: 'https://example.com/g' });
+  const r = await fulfillCertificate(s, 'pg1', '7100.00');
   const num = certNumber('pg1');
   assert.ok(r.emails[0].html.includes(num));
   assert.ok(r.emails[0].html.includes('https://www.milaushakova.com/sertifikat/c/pg1'));

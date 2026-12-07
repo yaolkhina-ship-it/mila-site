@@ -108,7 +108,6 @@ label.f{display:block;font-size:11px;font-weight:400;letter-spacing:.14em;text-t
       <fieldset>
         <legend>Какой подарок</legend>
         <label class="opt sel"><input type="radio" name="product" value="image" checked><img src="/sertifikat/img/image.jpg" alt=""><span><b>Система имиджа</b><em>Шесть месяцев персональной системы стиля</em></span><small>от 7 000 ₽</small></label>
-        <label class="opt"><input type="radio" name="product" value="color"><img src="/sertifikat/img/color.jpg" alt=""><span><b>Система цветовых сочетаний</b><em>Гид по цвету, доступ открывается сразу</em></span><small>1 990 ₽</small></label>
         <label class="opt"><input type="radio" name="product" value="evening"><img src="/sertifikat/img/evening.jpg" alt=""><span><b>Система цвета «Вечер»</b><em id="eNote">Предпродажа до 12.12.2026, доступ откроется 12.12.2026</em></span><small id="ePrice">1 500 ₽ <s>1 990 ₽</s></small></label>
         <label class="opt"><input type="radio" name="product" value="club"><img src="/sertifikat/img/club.jpg" alt=""><span><b>Вход в клуб «В моём стиле»</b><em>Закрытое сообщество в Telegram</em></span><small>от 7 100 ₽</small></label>
       </fieldset>
@@ -177,13 +176,11 @@ if (!presale) {
 }
 var products = {
   image: ['Система имиджа', ''],
-  color: ['Система цветовых сочетаний', 'Доступ открывается по ссылке в письме'],
   evening: ['Система цветовых сочетаний «Вечер»', presale ? 'Доступ откроется 12 декабря 2026 года, на 6 месяцев' : 'Доступ на 6 месяцев'],
   club: ['Вход в клуб «В\u00a0моём стиле»', '']
 };
 var photos = {
   image: '/sertifikat/img/image.jpg',
-  color: '/sertifikat/img/color.jpg',
   evening: '/sertifikat/img/evening.jpg',
   club: '/sertifikat/img/club.jpg'
 };
