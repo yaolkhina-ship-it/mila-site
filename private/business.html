@@ -376,6 +376,9 @@ body.en .goal b{font-size:18px}
 .vc.on .ic{width:9px;height:12px;border:0;border-left:3px solid var(--gold,#A88B5C);border-right:3px solid var(--gold,#A88B5C)}
 .vc .tx{flex:1}.vc .du{color:var(--gold,#A88B5C);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .vc .bar{position:absolute;left:0;right:0;bottom:0;height:2px}.vc .bar i{display:block;height:100%;width:0;background:var(--gold,#A88B5C);transition:width .25s linear}
+.eve{margin-top:28px;background:var(--ink);color:var(--paper)}.eve .im{position:relative;display:block;height:190px;color:inherit;text-decoration:none}.eve .im img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}.eve .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.1),rgba(17,17,17,.3) 45%,#111)}
+.eve .im b{position:absolute;z-index:1;left:20px;right:20px;bottom:6px;font-family:var(--serif);font-weight:300;font-size:26px;line-height:1.15}.eve .bd2{padding:10px 20px 20px}.eve p{margin:0 0 14px;font-size:14px;line-height:1.5;color:#d8d4cc}.eve .pr{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}.eve .pr b{font-family:var(--serif);font-weight:300;font-size:26px;color:#C9A96A}.eve .pr s{font-size:14px;color:#a5a099}.eve .pr span{margin-left:auto;font-size:12px;color:#d8d4cc}
+.eve .py{display:block;padding:15px 10px;margin-top:10px;text-align:center;text-decoration:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid #C9A96A;color:#C9A96A}.eve .py.g{background:#C9A96A;color:#111}.eve+.pair{margin-top:24px}
 .pz-cta{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;margin-top:28px;padding:22px 20px;background:var(--ink);color:var(--paper)}
 .pz-cta b{font-family:var(--serif);font-weight:300;font-size:24px;line-height:1.15}.pz-cta small{display:block;margin-top:6px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#C9A96A}.pz-cta em{font-style:normal;color:#C9A96A}
 .pz-list{margin:18px 0 24px;padding:0;list-style:none;border-top:1px solid var(--rule)}.pz-list li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.55;color:var(--ink2)}.pz-list b{font-weight:500;color:var(--ink)}
@@ -1525,7 +1528,7 @@ function step1(){
     '<div class="envs">' + ENV.map(function(e, i){ return '<button class="' + (i === ei ? 'on' : '') + '" data-tab="' + i + '"><b>' + e.r + '</b><span>' + L(e.n) + '</span></button>'; }).join('') + '</div>' +
     '<div class="events">' + ENV[ei].s.map(function(s, k){ var im = evImg(s);
       var sn = st.sex === 'm' && !menReady(s);
-      return '<button class="ev im' + (sn ? ' soon' : '') + '"' + (sn ? ' disabled' : ' data-sit="' + esc(s) + '" data-env="' + ei + '"') + '>' + (im ? '<img class="th" loading="lazy" src="' + im + '" alt="">' : '<span class="th no">' + ENV[ei].r + '</span>') + '<b>' + esc(L(s)) + '</b>' + (sn ? '<em class="sn">' + t('скоро','soon') + '</em>' : '') + '</button>'; }).join('') + '</div>' +
+      return '<button class="ev im' + (sn ? ' soon' : '') + '"' + (sn ? ' disabled' : ' data-sit="' + esc(s) + '" data-env="' + ei + '"') + '>' + (im ? '<img class="th" loading="lazy" src="' + im + '" alt="">' : '<span class="th no">' + ENV[ei].r + '</span>') + '<b>' + esc(L(s)) + '</b>' + (sn ? '<em class="sn">' + t('скоро','soon') + '</em>' : '') + '</button>'; }).join('') + '</div>' + (ENV[ei].n === 'Вечер' ? eveCard() : '') +
     pager(1, !!st.sit) + '</div>');
 }
 function step2(){
@@ -1677,6 +1680,7 @@ function step4(){
     (x.sil || x.col || x.det || !real ? '<div class="tabs3">' + TABS.map(function(t, i){ return '<button data-tabx="' + i + '"' + (i === (st.tab || 0) ? ' class="on"' : '') + '>' + t[0] + '</button>'; }).join('') + '</div>' +
     '<div class="tab-t">' + (x[tb[1]] ? esc(x[tb[1]]) : '<span class="ph">' + tb[0] + ': ' + t('рекомендация Милы','a note from Mila') + '</span>') + '</div>' : '') +
     (TO_SYSTEM[st.sit] ? '<button class="rz-all" data-sys="1" style="margin-bottom:24px">' + t('Продолжить просмотр →','Continue in the Colour System →') + '</button>' : '') +
+    (envOf(st.sit) === 'Вечер' ? eveCard() : '') +
     '<div class="pair">' + (goalsFor(st.sit).length > 1 ? '<button data-go="2">' + t('Другая цель','Another aim') + '</button>' : '') + '<button class="dk" data-go="1">' + t('Новое событие','Another occasion') + '</button></div>' +
     '<button class="ghost lt" data-go="books"><u>' + t('Книжная полка','The shelf') + '</u></button>' +
     '<button class="ghost lt" data-go="tariffs"><u>' + t('Подключить для компании','For a company') + '</u></button></div>');
@@ -1699,6 +1703,15 @@ function tariffs(){
 // История: «Назад» в доке, жест назад и кнопка браузера идут по шагам
 // Инструмент «Сила вашей портретной зоны» (Zoom): анализ фото в браузере, guide/portrait/*.mjs
 var PZ_SITS = {'Zoom': 1};
+// 07.12: продажа Системы цвета «Вечер» там, где человек выбирает вечерний образ: раздел «Вечер» и «Решение» вечерних событий. Цена на подписи меняется 12.12.2026 00:00 мск.
+function eveCard(){
+  var pre = Date.now() < Date.parse('2026-12-12T00:00:00+03:00');
+  return '<section class="eve"><a class="im" href="/vecher/" target="_blank" rel="noopener"><img src="/vecher/cover-lustra.jpg" alt=""><b>' + t('Система цвета «Вечер»','Colour system “Vecher”') + '</b></a><div class="bd2">' +
+    '<p>' + t('Готовые вечерние образы для женщин и мужчин. Цветовые сочетания за пределами привычного чёрного и белого.','Evening looks for women and men. Colour combinations beyond the usual black and white.') + '</p>' +
+    '<div class="pr">' + (pre ? '<b>1 500 ₽</b><s>1 990 ₽</s><span>' + t('Доступ с 12 декабря','Access from 12 December') + '</span>' : '<b>1 990 ₽</b><span>' + t('Доступ на 6 месяцев','Access for 6 months') + '</span>') + '</div>' +
+    '<a class="py g" href="https://payform.ru/46dbifE/" target="_blank" rel="noopener">' + t('Карты России и СНГ','Cards of Russia and CIS') + '</a>' +
+    '<a class="py" href="https://app.lava.top/products/ab157579-523f-4f1e-b33c-91f8b9a86658" target="_blank" rel="noopener">' + t('Карты всех стран','Cards of all countries') + '</a></div></section>';
+}
 function pzCta(){ return '<button class="pz-cta" data-go="portrait"><span><b>' + t('Сила вашей портретной зоны','The power of your portrait zone') + '</b><small>' + t('Применить к себе','Apply it to yourself') + '</small></span><em>→</em></button>'; }
 var PZ_ITEMS = [['Украшения', 'рекомендуемый масштаб серёг, толщина цепей, размер подвесок'], ['Очки', 'масштаб оправы относительно лица, толщина, геометрия'], ['Лацканы', 'ширина и форма, которые поддерживают архитектуру лица и плеч'], ['Вырез', 'глубина, открытость, геометрия линии'], ['Воротник', 'масштаб и форма'], ['Принт возле лица', 'размер раппорта и степень графичности'], ['Аксессуары', 'платок, брошь, украшения — насколько крупным может быть визуальный элемент рядом с лицом']];
 var PZ_RETAKE = {noface: 'Мы не нашли лицо. Сфотографируйтесь анфас при дневном свете.', many: 'В кадре несколько лиц. Нужно фото, где вы одна.', small: 'Лицо слишком далеко. Сделайте кадр по плечи.', turned: 'Голова повёрнута. Посмотрите прямо в камеру.'};

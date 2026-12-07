@@ -144,6 +144,18 @@
       '<div class="a-pv-t"><p>' + (lang === 'en' ? 'Colour changes a look.<br>Image changes what is possible.' : IMG_IDEA) + '</p><p class="s">' + t('Что надеть на переговоры, собеседование или деловой ужин, чтобы впечатление работало на вашу цель. Можно оплатить в рассрочку.', 'What to wear to a negotiation, an interview or a business dinner, so the impression works for your aim. Instalments are available.') + '</p>' +
       '<a class="a-wait" href="' + IMG_WAIT + '" target="_blank" rel="noopener">' + t('Открыть Систему имиджа', 'Open the Image System') + '</a></div></div>';
   }
+  /* 07.12: «Вечер» на главной, сразу под карточкой Милы. Фото ведёт на страницу продукта, кнопки сразу на оплату.
+     Предпродажа 1 500 ₽ до 12.12.2026 00:00 мск, дальше 1 990 ₽: подпись меняется сама (цену в Продамусе и Lava менять отдельно). */
+  function eveBlock() {
+    var pre = Date.now() < Date.parse('2026-12-12T00:00:00+03:00');
+    return '<section class="a-eve"><a class="im" href="/vecher/" target="_blank" rel="noopener"><img src="/vecher/cover-lustra.jpg" alt=""><span class="a-lbl">' + t('Новая система', 'New system') + '</span>' +
+      '<b>' + t('Система цвета «Вечер»', 'Colour system “Vecher”') + '</b></a>' +
+      '<p>' + t('Готовые вечерние образы для женщин и мужчин. Цветовые сочетания за пределами привычного чёрного и белого.', 'Evening looks for women and men. Colour combinations beyond the usual black and white.') + '</p>' +
+      '<div class="pr">' + (pre ? '<b>1 500 ₽</b><s>1 990 ₽</s><span>' + t('Предпродажа до 12 декабря.<br>Доступ откроется 12 декабря', 'Presale until 12 December.<br>Access opens on 12 December') + '</span>' : '<b>1 990 ₽</b><span>' + t('Доступ на 6 месяцев', 'Access for 6 months') + '</span>') + '</div>' +
+      '<a class="a-btn gold" href="https://payform.ru/46dbifE/" target="_blank" rel="noopener">' + t('Купить: карты России и СНГ', 'Buy: cards of Russia and CIS') + '</a>' +
+      '<a class="a-btn line" href="https://app.lava.top/products/ab157579-523f-4f1e-b33c-91f8b9a86658" target="_blank" rel="noopener">' + t('Купить: карты всех стран', 'Buy: cards of all countries') + '</a>' +
+      '<a class="more" href="/vecher/" target="_blank" rel="noopener">' + t('Подробнее о «Вечере»', 'More about “Vecher”') + '</a></section>';
+  }
   /* Библиотека: лекции Милы на продажу. Новая лекция = новая строка В НАЧАЛЕ списка (первой стоит на полке). */
   var LECTURES = [
     // 29.10: «Дресс-код», 777 ₽ / 48 ч, без подзаголовка (её решение); 04.11: обложка, название и кнопка ведут на оплату Prodamus
@@ -191,7 +203,7 @@
   }
   V.home = function () {
     var h = top('', t('Система цветовых сочетаний', 'Colour system'));
-    h += '<a class="a-mila" style="margin-top:14px" href="' + H + '#/page/p1"><img src="about-photo.jpg" alt=""><div><div class="t" style="margin-top:0">Мила Ушакова</div><div class="s">' + t('Персональный стилист и аналитик моды', 'Personal stylist and fashion analyst') + '</div></div><span>›</span></a>' +
+    h += '<a class="a-mila" style="margin-top:14px" href="' + H + '#/page/p1"><img src="about-photo.jpg" alt=""><div><div class="t" style="margin-top:0">Мила Ушакова</div><div class="s">' + t('Персональный стилист и аналитик моды', 'Personal stylist and fashion analyst') + '</div></div><span>›</span></a>' + eveBlock() +
       '<div class="a-list a-chap">' + [['p2', t('О Системе', 'About the system')], ['p3', t('Как пользоваться', 'How to use it')], ['p_bonus', t('Бонус: промокоды партнёров', 'Bonus: partner codes')], ['p6', t('Рекомендации на сезон', 'Notes for the season')]].map(function (r) {
         return '<a href="' + H + '#/page/' + r[0] + '"><span class="t">' + r[1] + '</span><span class="n">›</span></a>'; }).join('') +
       '<a href="' + H + '#/tools"><span class="t">' + t('Инструменты', 'Tools') + '</span><span class="n">›</span></a></div>';
