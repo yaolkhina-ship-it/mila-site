@@ -20,7 +20,7 @@ function qrSvg(qrcode, text) {
 export async function page(cert, id) {
   const { certNumber, certPageUrl, VECHER_START } = await import('../lib/certificates.mjs');
   const { default: qrcode } = await import('../lib/qrcodegen.mjs');
-  const photo = '/sertifikat/img/' + (['color', 'evening', 'club'].includes(cert.product) ? cert.product : 'image') + '.jpg';
+  const photo = '/sertifikat/img/' + (['color', 'evening', 'club'].includes(cert.product) ? cert.product : 'image-app') + '.jpg';
   const num = certNumber(id);
   const url = certPageUrl(id);
   const paid = cert.status === 'paid';
@@ -48,7 +48,7 @@ export async function page(cert, id) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Montserrat:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="/sertifikat/site.css">
-<link rel="stylesheet" href="/sertifikat/cert.css">
+<link rel="stylesheet" href="/sertifikat/cert.css?v=2">
 <style>
 .page{max-width:520px;margin:0 auto;padding:28px 20px 56px}
 .status{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
@@ -69,7 +69,7 @@ export async function page(cert, id) {
 <main class="page">
   <div class="status"><a class="monogram" href="/" aria-label="Мила Ушакова">MU</a><b>${paid ? 'Активен' : 'Ожидает оплаты'}</b></div>
   <div class="cert">
-    <div class="cert-photo">
+    <div class="cert-photo${photo.includes('image-app') ? ' app' : ''}">
       <img src="${photo}" alt="">
       <div class="cert-head"><span class="cert-mu">MU</span><span class="cert-kind">Подарочный<br>сертификат</span></div>
       <div><div class="cert-title">${esc(cert.title)}</div><div class="cert-detail">${esc(cert.detail)}</div></div>

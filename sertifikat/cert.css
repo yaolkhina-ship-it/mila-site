@@ -20,3 +20,11 @@
 .cert-sign{font:400 17px/1.2 'Bodoni Moda',Didot,'Times New Roman',serif;letter-spacing:.06em;text-transform:uppercase}
 .cert-num{margin-top:8px;font-size:11px;letter-spacing:.08em;color:#6A6A6A}
 .cert-qr svg{display:block;width:88px;height:88px}
+/* Система имиджа: первый экран приложения в виде телефона справа, текст слева */
+.cert-photo.app{background:#111;container-type:inline-size}
+.cert-photo.app::after{display:none}
+.cert-photo.app img{inset:auto;right:6.5%;top:50%;transform:translateY(-50%);height:87%;width:auto;aspect-ratio:390/844;border-radius:20px;box-shadow:0 0 0 2px #5C5444,0 18px 40px rgba(0,0,0,.6)}
+.cert-photo.app .cert-head{flex-direction:column;align-items:flex-start;gap:14px}
+.cert-photo.app .cert-kind{text-align:left}
+.cert-photo.app>div{width:46%}
+.cert-photo.app .cert-title{font-size:clamp(20px,7.4cqw,38px);letter-spacing:.02em}

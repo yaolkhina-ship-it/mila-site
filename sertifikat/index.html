@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Montserrat:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="/sertifikat/site.css">
-<link rel="stylesheet" href="/sertifikat/cert.css">
+<link rel="stylesheet" href="/sertifikat/cert.css?v=2">
 <style>
 .hero,.hero-cap{min-height:78svh}
 .hero-cap{justify-content:flex-end;padding-top:9rem;padding-bottom:clamp(2.5rem,7vh,4.5rem);padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
@@ -107,7 +107,7 @@ label.f{display:block;font-size:11px;font-weight:400;letter-spacing:.14em;text-t
     <form id="f">
       <fieldset>
         <legend>Какой подарок</legend>
-        <label class="opt sel"><input type="radio" name="product" value="image" checked><img src="/sertifikat/img/image.jpg" alt=""><span><b>Система имиджа</b><em>Шесть месяцев персональной системы стиля</em></span><small>от 7 000 ₽</small></label>
+        <label class="opt sel"><input type="radio" name="product" value="image" checked><img style="object-position:50% 88%" src="/sertifikat/img/image-app.jpg" alt=""><span><b>Система имиджа</b><em>Шесть месяцев персональной системы стиля</em></span><small>от 7 000 ₽</small></label>
         <label class="opt"><input type="radio" name="product" value="evening"><img src="/sertifikat/img/evening.jpg" alt=""><span><b>Система цвета «Вечер»</b><em id="eNote">Предпродажа до 12.12.2026, доступ откроется 12.12.2026</em></span><small id="ePrice">1 500 ₽ <s>1 990 ₽</s></small></label>
         <label class="opt"><input type="radio" name="product" value="club"><img src="/sertifikat/img/club.jpg" alt=""><span><b>Вход в клуб «В моём стиле»</b><em>Закрытое сообщество в Telegram</em></span><small>от 7 100 ₽</small></label>
       </fieldset>
@@ -137,8 +137,8 @@ label.f{display:block;font-size:11px;font-weight:400;letter-spacing:.14em;text-t
     <div class="stage">
       <p class="sec-kicker">Так будет выглядеть сертификат</p>
       <div class="cert">
-        <div class="cert-photo">
-          <img id="cPhoto" src="/sertifikat/img/image.jpg" alt="">
+        <div class="cert-photo app" id="cBox">
+          <img id="cPhoto" src="/sertifikat/img/image-app.jpg" alt="">
           <div class="cert-head"><span class="cert-mu">MU</span><span class="cert-kind">Подарочный<br>сертификат</span></div>
           <div><div class="cert-title" id="cTitle">Система имиджа</div><div class="cert-detail" id="cDetail"></div></div>
         </div>
@@ -180,7 +180,7 @@ var products = {
   club: ['Вход в клуб «В\u00a0моём стиле»', '']
 };
 var photos = {
-  image: '/sertifikat/img/image.jpg',
+  image: '/sertifikat/img/image-app.jpg',
   evening: '/sertifikat/img/evening.jpg',
   club: '/sertifikat/img/club.jpg'
 };
@@ -195,6 +195,7 @@ function paint(){
     opts[i].classList.toggle('sel', r.checked);
   }
   var photo = document.getElementById('cPhoto');
+  document.getElementById('cBox').classList.toggle('app', p === 'image');
   if (photo.getAttribute('src') !== photos[p]) photo.src = photos[p];
   var title = products[p][0];
   var detail = products[p][1];
