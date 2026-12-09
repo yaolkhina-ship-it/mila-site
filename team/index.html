@@ -372,6 +372,20 @@ async function botFill(){
 // Финансы: по месяцам и продуктам из Lava (оборот, комиссия, налог, доли), выводы из таблицы «расчеты», расходы
 function fin(){
   var F = D.fin, R = function(s, v){ return s.cur === 'RUB' ? v : v * (F.rate[s.cur] || 0); };
+  var taxRate = function(m){ return (F.tax && F.tax[m] != null) ? F.tax[m] : 0.08; };
+  var share = function(m){ var from = F.split_from || {}, keys = Object.keys(from).filter(function(k){ return k <= m; }).sort(); return keys.length ? from[keys[keys.length - 1]] : F.split; };
+  var channel = function(s){ var m = s.manual || ''; if (m.indexOf('Продамус') === 0) return 'Продамус'; if (!m || m.indexOf('Lava') === 0) return 'Lava'; return ''; };
+  var plat = {'Lava': {n:0, gross:0, net:0, tax:0}, 'Продамус': {n:0, gross:0, net:0, tax:0}};
+  D.sales.filter(ok).forEach(function(s){ var c = channel(s); if (!c) return;
+    var fee = s.fee || 0, gross = s.sum + (s.fp === 'Customer' ? 0 : fee), net = R(s, s.sum);
+    var a = plat[c]; a.n++; a.gross += R(s, gross); a.net += net; a.tax += net * taxRate(s.d.slice(0,7)); });
+  var platRow = function(c, bold){ var a = plat[c], st = bold ? ' style="font-weight:600;border-top:1px solid rgba(13,26,30,.3)"' : '';
+    return '<tr><td'+st+'>'+c+'</td><td class="n"'+st+'>'+a.n+'</td><td class="n"'+st+'>'+rub(a.gross)+'</td><td class="n"'+st+'>'+rub(a.net)+'</td><td class="n"'+st+'>'+rub(a.net - a.tax)+'</td></tr>'; };
+  var platTot = {n:0, gross:0, net:0, tax:0}; ['Lava','Продамус'].forEach(function(c){ var a = plat[c]; platTot.n += a.n; platTot.gross += a.gross; platTot.net += a.net; platTot.tax += a.tax; });
+  var platHtml = '<h3>Lava и Продамус</h3><div class="card"><table><tr><th>Площадка</th><th class="n">Оплат</th><th class="n">До комиссии</th><th class="n">После комиссии</th><th class="n">После налога</th></tr>' +
+    platRow('Lava') + platRow('Продамус') +
+    '<tr><td style="font-weight:600;border-top:1px solid rgba(13,26,30,.3)">Итого</td><td class="n" style="font-weight:600;border-top:1px solid rgba(13,26,30,.3)">'+platTot.n+'</td><td class="n" style="font-weight:600;border-top:1px solid rgba(13,26,30,.3)">'+rub(platTot.gross)+'</td><td class="n" style="font-weight:600;border-top:1px solid rgba(13,26,30,.3)">'+rub(platTot.net)+'</td><td class="n" style="font-weight:600;border-top:1px solid rgba(13,26,30,.3)">'+rub(platTot.net - platTot.tax)+'</td></tr></table></div>' +
+    '<p class="muted" style="margin-top:6px">До комиссии — цена для покупателя. После комиссии — то, что пришло. После налога — от пришедшего, ставка месяца: май–август 4%, сентябрь 6%, с октября 8%. Валюта Lava в ₽ по курсу € '+F.rate.EUR+' / $ '+F.rate.USD+'. Переводы на карту сюда не входят.</p>';
   var rows = {}, months = {};
   D.sales.filter(ok).forEach(function(s){ var m = s.d.slice(0,7), k = m + '|' + s.p, r = rows[k] = rows[k] || {m:m, p:s.p, n:0, gross:0, fee:0, net:0};
     r.n++; r.net += R(s, s.sum); r.fee += R(s, s.fee); r.gross += R(s, s.sum + (s.fp === 'Customer' ? 0 : s.fee)); months[m] = 1; });
@@ -381,24 +395,24 @@ function fin(){
   var html = M.map(function(m){
     var L = Object.keys(rows).filter(function(k){ return k.indexOf(m) === 0; }).map(function(k){ return rows[k]; }).sort(function(a,b){ return b.net - a.net; });
     var t = {gross:0, fee:0, net:0}; L.forEach(function(r){ t.gross += r.gross; t.fee += r.fee; t.net += r.net; });
-    var tr = F.tax[m] || 0, tax = t.net * tr, base = t.net - tax, e = exp[m] || 0;
-    tot.gross += t.gross; tot.fee += t.fee; tot.net += t.net; tot.tax += tax; tot.mila += base * F.split['Мила']; tot.yana += base * F.split['Яна']; tot.exp += e;
-    return '<h3>'+mon(m)+'</h3><div class="card"><table><tr><th>Продукт</th><th class="n">Оплат</th><th class="n">Оборот</th><th class="n">Комиссия Lava</th><th class="n hide-m">%</th><th class="n">Получено</th></tr>' +
+    var tr = taxRate(m), tax = t.net * tr, base = t.net - tax, e = exp[m] || 0, sh = share(m);
+    tot.gross += t.gross; tot.fee += t.fee; tot.net += t.net; tot.tax += tax; tot.mila += base * sh['Мила']; tot.yana += base * sh['Яна']; tot.exp += e;
+    return '<h3>'+mon(m)+'</h3><div class="card"><table><tr><th>Продукт</th><th class="n">Оплат</th><th class="n">До комиссии</th><th class="n">Комиссия площадки</th><th class="n hide-m">%</th><th class="n">После комиссии</th></tr>' +
       L.map(function(r){ return '<tr><td>'+esc(r.p)+'</td><td class="n">'+r.n+'</td><td class="n">'+rub(r.gross)+'</td><td class="n">'+rub(r.fee)+'</td><td class="n hide-m">'+pct(r.fee, r.gross)+'</td><td class="n">'+rub(r.net)+'</td></tr>'; }).join('') +
       '<tr><td><b style="color:var(--ink);font-size:13px;letter-spacing:0;text-transform:none;margin:0">Итого</b></td><td></td><td class="n"><b style="color:var(--ink);font-size:13px;margin:0">'+rub(t.gross)+'</b></td><td class="n">'+rub(t.fee)+'</td><td class="n hide-m">'+pct(t.fee, t.gross)+'</td><td class="n"><b style="color:var(--ink);font-size:13px;margin:0">'+rub(t.net)+'</b></td></tr>' +
       '<tr><td colspan="5" class="muted">Налог '+(tr*100)+'%</td><td class="n">−'+rub(tax)+'</td></tr>' +
-      '<tr><td colspan="5">Мила '+(F.split['Мила']*100)+'%</td><td class="n">'+rub(base*F.split['Мила'])+'</td></tr>' +
-      '<tr><td colspan="5">Яна '+(F.split['Яна']*100)+'%</td><td class="n">'+rub(base*F.split['Яна'])+'</td></tr>' +
+      '<tr><td colspan="5">Мила '+(sh['Мила']*100)+'%</td><td class="n">'+rub(base*sh['Мила'])+'</td></tr>' +
+      '<tr><td colspan="5">Яна '+(sh['Яна']*100)+'%</td><td class="n">'+rub(base*sh['Яна'])+'</td></tr>' +
       (e ? '<tr><td colspan="5" class="muted">Расходы месяца</td><td class="n">−'+rub(e)+'</td></tr>' : '') + '</table></div>';
   }).join('');
   var P = F.payouts, ps = {net:0, tax:0, m:0, y:0}; P.forEach(function(x){ ps.net += x.net; ps.tax += x.tax; ps.m += x.m; ps.y += x.y; });
-  return '<h2>Финансы</h2><div class="kpis">' +
-    '<div class="kpi"><small>Оборот через Lava</small><b>'+rub(tot.gross)+'</b><i>комиссия '+rub(tot.fee)+' · '+pct(tot.fee, tot.gross)+'</i></div>' +
+  return '<h2>Финансы</h2>' + platHtml + '<div class="kpis">' +
+    '<div class="kpi"><small>До комиссии</small><b>'+rub(tot.gross)+'</b><i>комиссия площадок '+rub(tot.fee)+' · '+pct(tot.fee, tot.gross)+'</i></div>' +
     '<div class="kpi"><small>Налог (расчёт)</small><b>'+rub(tot.tax)+'</b><i>по ставкам месяцев</i></div>' +
-    '<div class="kpi"><small>Мила '+(F.split['Мила']*100)+'%</small><b>'+rub(tot.mila)+'</b><i>после комиссии и налога</i></div>' +
-    '<div class="kpi"><small>Яна '+(F.split['Яна']*100)+'%</small><b>'+rub(tot.yana)+'</b><i>после комиссии и налога</i></div>' +
+    '<div class="kpi"><small>Мила</small><b>'+rub(tot.mila)+'</b><i>70% до ноября, 60% с ноября</i></div>' +
+    '<div class="kpi"><small>Яна</small><b>'+rub(tot.yana)+'</b><i>30% до ноября, 40% с ноября</i></div>' +
     '<div class="kpi"><small>Расходы</small><b>'+rub(tot.exp)+'</b><i>'+F.expenses.length+' статей</i></div></div>' +
-    '<p class="foot" style="margin-top:12px">Расчёт по отчёту Lava: оборот = цена для покупателя, комиссия = из отчёта, валюта по ≈ курсу € '+F.rate.EUR+' и $ '+F.rate.USD+'. Не входят продажи вне Lava (ЮKassa в мае, пилотный проект) — они в «Выводах» ниже.</p>' +
+    '<p class="foot" style="margin-top:12px">Таблицы по месяцам включают Lava и Продамус. До комиссии — цена для покупателя, после комиссии — то, что пришло. Налог считается с пришедшего. Валюта по курсу € '+F.rate.EUR+' и $ '+F.rate.USD+'. Переводы на карту и пилот в таблице площадок выше не смешаны, в месяцах они есть.</p>' +
     html +
     '<h3>Выводы на карту (из таблицы «расчеты»)</h3><div class="card"><table><tr><th>Когда</th><th>Что</th><th class="n">На карту</th><th class="n hide-m">Налог</th><th class="n">Мила</th><th class="n">Яна</th></tr>' +
       P.map(function(x){ return '<tr><td style="white-space:nowrap">'+esc(x.d)+'</td><td>'+esc(x.what)+'</td><td class="n">'+rub(x.net)+'</td><td class="n hide-m">'+rub(x.tax)+'</td><td class="n">'+rub(x.m)+'</td><td class="n">'+rub(x.y)+'</td></tr>'; }).join('') +
