@@ -401,16 +401,16 @@ function fin(){
       L.map(function(r){ return '<tr><td>'+esc(r.p)+'</td><td class="n">'+r.n+'</td><td class="n">'+rub(r.gross)+'</td><td class="n">'+rub(r.fee)+'</td><td class="n hide-m">'+pct(r.fee, r.gross)+'</td><td class="n">'+rub(r.net)+'</td></tr>'; }).join('') +
       '<tr><td><b style="color:var(--ink);font-size:13px;letter-spacing:0;text-transform:none;margin:0">Итого</b></td><td></td><td class="n"><b style="color:var(--ink);font-size:13px;margin:0">'+rub(t.gross)+'</b></td><td class="n">'+rub(t.fee)+'</td><td class="n hide-m">'+pct(t.fee, t.gross)+'</td><td class="n"><b style="color:var(--ink);font-size:13px;margin:0">'+rub(t.net)+'</b></td></tr>' +
       '<tr><td colspan="5" class="muted">Налог '+(tr*100)+'%</td><td class="n">−'+rub(tax)+'</td></tr>' +
-      '<tr><td colspan="5">Мила '+(sh['Мила']*100)+'%</td><td class="n">'+rub(base*sh['Мила'])+'</td></tr>' +
-      '<tr><td colspan="5">Яна '+(sh['Яна']*100)+'%</td><td class="n">'+rub(base*sh['Яна'])+'</td></tr>' +
+      '<tr><td colspan="5">Мила</td><td class="n">'+rub(base*sh['Мила'])+'</td></tr>' +
+      '<tr><td colspan="5">Яна</td><td class="n">'+rub(base*sh['Яна'])+'</td></tr>' +
       (e ? '<tr><td colspan="5" class="muted">Расходы месяца</td><td class="n">−'+rub(e)+'</td></tr>' : '') + '</table></div>';
   }).join('');
   var P = F.payouts, ps = {net:0, tax:0, m:0, y:0}; P.forEach(function(x){ ps.net += x.net; ps.tax += x.tax; ps.m += x.m; ps.y += x.y; });
   return '<h2>Финансы</h2>' + platHtml + '<div class="kpis">' +
     '<div class="kpi"><small>До комиссии</small><b>'+rub(tot.gross)+'</b><i>комиссия площадок '+rub(tot.fee)+' · '+pct(tot.fee, tot.gross)+'</i></div>' +
     '<div class="kpi"><small>Налог (расчёт)</small><b>'+rub(tot.tax)+'</b><i>по ставкам месяцев</i></div>' +
-    '<div class="kpi"><small>Мила</small><b>'+rub(tot.mila)+'</b><i>70% до ноября, 60% с ноября</i></div>' +
-    '<div class="kpi"><small>Яна</small><b>'+rub(tot.yana)+'</b><i>30% до ноября, 40% с ноября</i></div>' +
+    '<div class="kpi"><small>Мила</small><b>'+rub(tot.mila)+'</b><i>после комиссии и налога</i></div>' +
+    '<div class="kpi"><small>Яна</small><b>'+rub(tot.yana)+'</b><i>после комиссии и налога</i></div>' +
     '<div class="kpi"><small>Расходы</small><b>'+rub(tot.exp)+'</b><i>'+F.expenses.length+' статей</i></div></div>' +
     '<p class="foot" style="margin-top:12px">Таблицы по месяцам включают Lava и Продамус. До комиссии — цена для покупателя, после комиссии — то, что пришло. Налог считается с пришедшего. Валюта по курсу € '+F.rate.EUR+' и $ '+F.rate.USD+'. Переводы на карту и пилот в таблице площадок выше не смешаны, в месяцах они есть.</p>' +
     html +
