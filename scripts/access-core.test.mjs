@@ -317,3 +317,15 @@ test('Lava: ссылка доплаты открывает версию m без
   const a = await A.getAccess(s, 'anna@mail.ru', NOW);
   assert.deepEqual(a.versions, ['w', 'm']); assert.equal(a.until.slice(0, 10), '2027-05-16');
 });
+
+test('закрытый доступ: почта из BLOCKED неактивна даже с действующей записью', async () => {
+  const { BLOCKED, getAccess: ga } = await import('../lib/access-core.mjs');
+  const crypto = await import('node:crypto');
+  const m = new Map(); const store = { getJson: async (k) => (m.has(k) ? JSON.parse(m.get(k)) : null), setJson: async (k, v) => { m.set(k, JSON.stringify(v)); } };
+  m.set('acc:blocked-test@example.com', JSON.stringify({ tier: 'base', until: '2099-01-01T00:00:00.000Z' }));
+  assert.equal((await ga(store, 'blocked-test@example.com')).active, true);
+  const h = crypto.createHash('sha256').update('blocked-test@example.com').digest('hex');
+  BLOCKED.add(h);
+  assert.equal((await ga(store, ' Blocked-Test@example.com ')).active, false);
+  BLOCKED.delete(h);
+});
