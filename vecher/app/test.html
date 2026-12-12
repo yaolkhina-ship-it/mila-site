@@ -335,13 +335,8 @@ h2{
 body.on-pal .care{display:none}
 .sheet .sheet-care{color:#C9A96A}
 
-/* Главная = заставка с люстрой и разделами (12.12) */
-.cover-nav{margin:26px auto 0;max-width:300px;text-align:center}
-.cover-nav a{display:block;padding:13px 0;border-top:1px solid rgba(196,181,164,.32);font-size:17px;color:var(--paper)}
-.cover-nav a:last-child{border-bottom:1px solid rgba(196,181,164,.32)}
-.cover-nav a:hover{color:var(--sheen)}
-.phone.routed .cover::after{background:linear-gradient(180deg,rgba(11,6,3,0) 18%,rgba(16,12,9,.62) 42%,rgba(16,12,9,.93) 62%,#100C09 100%)}
-.phone.routed .cover-in{padding-bottom:max(34px,env(safe-area-inset-bottom,0px))}
+/* Главная: заставка с люстрой, под ней разделы (12.12) */
+.phone.routed #nav.on .pad{padding-top:40px}
 </style>
 </head>
 <body>
@@ -369,13 +364,7 @@ body.on-pal .care{display:none}
         <h1>Вечер</h1>
         <div class="rule"></div>
         <p class="sys">Система цветовых<br>сочетаний</p>
-        <nav class="cover-nav">
-          <a href="#tones">Цветовые сочетания</a>
-          <a href="#kino">Лекция «Винтаж»</a>
-          <a href="#look">Образы</a>
-          <a href="#cats">Категории</a>
-          <a href="#use">Как пользоваться</a>
-        </nav>
+        <button type="button" class="hint" id="coverHint" style="background:none;border:0;cursor:pointer;font-family:inherit">Разделы<i></i></button>
       </div>
     </section>
 
@@ -394,7 +383,7 @@ body.on-pal .care{display:none}
 
     <section class="screen" id="nav">
       <div class="pad">
-        <h2>Вечер</h2>
+        <h2>Разделы</h2>
         <ul class="rows">
           <li><a href="#tones">Цветовые сочетания <small>по оттенкам</small></a></li>
           <li><a href="#kino">Лекция <small>«Винтаж»</small></a></li>
@@ -843,7 +832,7 @@ document.body.setAttribute('data-menu-ready', '1');
   function show(){
     var id = (location.hash || '').slice(1);
     if (!byId[id] || id === 'type' || id === 'nav') id = 'cover';
-    screens.forEach(function(s){ s.classList.toggle('on', s.id === id); });
+    screens.forEach(function(s){ s.classList.toggle('on', s.id === id || (id === 'cover' && s.id === 'nav')); });
     phone.scrollTop = 0;
     var par = parentOf(id);
     bar.classList.toggle('on', id !== 'cover');
@@ -853,6 +842,7 @@ document.body.setAttribute('data-menu-ready', '1');
     document.body.classList.toggle('on-pal', !!(byId[id] && byId[id]._g));
   }
   window.addEventListener('hashchange', show); show();
+  document.getElementById('coverHint').addEventListener('click', function(){ byId.nav.scrollIntoView({ behavior: 'smooth' }); });
   function step(d){
     var s = byId[(location.hash || '').slice(1)]; if (!s || !s._g) return;
     var ids = s._g.ids, i = ids.indexOf(s.id) + d;
