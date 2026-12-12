@@ -139,3 +139,17 @@ test('кинозал: лимит попыток с одного IP', async () =>
   assert.equal((await V.kinoAccess(s, 'yaolkhina@gmail.com', '1.2.3.4')).error, 'limit');
   assert.equal((await V.kinoAccess(s, 'yaolkhina@gmail.com', '5.6.7.8')).ok, true);
 });
+
+// ── Lava по ссылке из продукта ──
+test('claimVecherLava: верный токен записывает покупателя, повтор не дублирует, чужой токен отклоняется', async () => {
+  const s = memStore();
+  const crypto = await import('node:crypto');
+  const claims = new Set([crypto.createHash('sha256').update('tok123').digest('hex')]);
+  assert.deepEqual(await V.claimVecherLava(s, 'bad', 'a@b.ru', new Date(), claims), { ok: false, error: 'link' });
+  assert.equal((await V.claimVecherLava(s, 'tok123', 'нет', new Date(), claims)).error, 'email');
+  const r = await V.claimVecherLava(s, 'tok123', 'Lava@Mail.ru', new Date(), claims);
+  assert.equal(r.ok, true); assert.equal(r.again, false); assert.equal(r.email, 'lava@mail.ru');
+  assert.equal((await s.getJson('vecher:buyer:lava@mail.ru')).source, 'lava-link');
+  assert.equal((await V.claimVecherLava(s, 'tok123', 'lava@mail.ru', new Date(), claims)).again, true);
+  assert.equal((await V.kinoAccess(s, 'lava@mail.ru')).ok, true);
+});

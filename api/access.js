@@ -1,6 +1,7 @@
 // Вход по почте и коду, проверка доступа.
 // POST /api/access?do=gift-status|gift-open {token}: подарочная ссылка
 // POST /api/access?do=vecher-kino {email}: Кинозал «Вечера»
+// POST /api/access?do=vecher-lava {t, email}: покупатель Lava пришёл по ссылке из продукта «Вечер»
 // POST /api/access?do=code {email} · POST /api/access?do=verify {email, code} · POST /api/access?do=logout · GET /api/access?do=me
 
 async function sendCode(email, code) {
@@ -70,6 +71,21 @@ export default async function handler(req, res) {
     }
     if (req.method !== 'POST') return res.status(405).json({ ok: false });
     // 12.12: Кинозал «Вечера» — почта покупателя без кода, отдаём номер видео Kinescope
+    if (action === 'vecher-lava') {
+      const V = await import('../lib/vecher.mjs');
+      const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+      if (ip && (await store.incrExpire('rl:vlava:' + ip, 3600)) > 10) return res.status(429).json({ ok: false, error: 'limit' });
+      const c = await V.claimVecherLava(store, body.t, body.email);
+      console.log('access: vecher-lava ' + (c.ok ? (c.again ? 'again' : 'granted') : c.error));
+      if (!c.ok) return res.status(c.error === 'link' ? 404 : 400).json(c);
+      if (!c.again) {
+        const mail = (to, m) => fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: 'Мила Ушакова <mila@milaushakova.com>', to, reply_to: 'yaolkhina@gmail.com', subject: m.subject, html: m.html }) }).catch(() => {});
+        await mail(c.email, V.presaleMail());
+        await mail('yaolkhina@gmail.com', V.noticeMail(c));
+      }
+      const r = await V.kinoAccess(store, c.email, '');
+      return res.status(200).json(r);
+    }
     if (action === 'vecher-kino') {
       const { kinoAccess } = await import('../lib/vecher.mjs');
       const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();

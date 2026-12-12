@@ -1,5 +1,5 @@
 /* «Вечер»: вход в приложение по почте покупателя, без кода (12.12.2026).
-   Проверка: POST /api/access?do=vecher-kino {email} — покупатели vecher:buyer, ручной список vecher:kino:extra, штаб.
+   Проверка: POST /api/access?do=vecher-kino {email}; по ссылке из Lava (?lv=) POST do=vecher-lava {t, email} — покупатели vecher:buyer, ручной список vecher:kino:extra, штаб.
    Почта хранится в localStorage «vecherEmail»; при каждом открытии перепроверяется тихо.
    Ответ сервера кладётся в window.vecherAccess и событие «vecher-access» (его ждёт Кинозал). */
 (function(){
@@ -32,9 +32,18 @@
   (document.head || d).appendChild(st);
 
   function done(r){ window.vecherAccess = r; try { document.dispatchEvent(new CustomEvent('vecher-access', { detail: r })); } catch (e) {} }
+  // Покупатель Lava приходит по ссылке из продукта: /vecher/app/?lv=<токен>. Токен держим в sessionStorage и убираем из адреса.
+  var LV = null;
+  try {
+    var q = new URLSearchParams(location.search), t = q.get('lv');
+    if (t) { sessionStorage.setItem('vecherLv', t); q.delete('lv'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
+    LV = sessionStorage.getItem('vecherLv');
+  } catch (e) {}
   function ask(email){
-    return fetch('/api/access?do=vecher-kino', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
-      .then(function(r){ return r.json(); });
+    var lv = LV && email !== saved;
+    return fetch('/api/access?do=' + (lv ? 'vecher-lava' : 'vecher-kino'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lv ? { t: LV, email: email } : { email: email }) })
+      .then(function(r){ return r.json(); })
+      .then(function(r){ if (lv && r.ok) { try { sessionStorage.removeItem('vecherLv'); } catch (e) {} LV = null; } return r; });
   }
   function lock(){
     d.classList.add('vgate');
