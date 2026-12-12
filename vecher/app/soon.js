@@ -1,6 +1,6 @@
-/* «Вечер»: заставка «скоро» до 12.12.2026 00:00 мск. Обход: ?preview=1 (запоминается), снять: ?preview=0 */
+/* «Вечер»: заставка «Доступ откроется сегодня» 12.12.2026 до 13.12 00:00 мск (снять раньше: сдвинуть OPEN). Обход: ?preview=1 (запоминается), снять: ?preview=0 */
 (function(){
-  var OPEN = Date.UTC(2026, 11, 11, 21, 0, 0); // 12.12.2026 00:00 МСК
+  var OPEN = Date.UTC(2026, 11, 12, 21, 0, 0); // 13.12.2026 00:00 МСК, страховка
   try {
     var q = new URLSearchParams(location.search).get('preview');
     if (q === '1') localStorage.setItem('vecherPreview', '1');
@@ -30,16 +30,8 @@
   function show(){
     var el = document.createElement('div'); el.id = 'vsoon';
     el.innerHTML = '<div class="f"></div><div class="in"><div class="k">Мила Ушакова</div><h1>Вечер</h1><div class="r"></div>' +
-      '<div class="d">Откроется 12 декабря</div><div class="c" id="vsoonc"></div></div>';
+      '<div class="d">Доступ откроется сегодня</div><div class="c">12 декабря</div></div>';
     document.body.appendChild(el);
-    var c = document.getElementById('vsoonc');
-    (function tick(){
-      var s = Math.floor((OPEN - Date.now())/1000);
-      if (s <= 0) { location.reload(); return; }
-      var dd = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60);
-      c.textContent = (dd ? dd + ' дн. ' : '') + pad(h) + ' ч ' + pad(m) + ' мин';
-      setTimeout(tick, 20000);
-    })();
   }
   if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
 })();
