@@ -411,6 +411,21 @@ body.on-pal .care{display:none}
 .lk-list b{margin-left:auto;font-weight:400;color:var(--sheen);font-size:14px}
 .lk-list a:hover{color:var(--sheen)}
 .lk+.slots{grid-template-columns:1fr 1fr}
+/* Переворот карточки: палитра / образ */
+.pal{perspective:1800px}
+.pal .card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.1,.2,1)}
+.pal.flipped .card{transform:rotateY(180deg)}
+.pal .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pal .face.rear{transform:rotateY(180deg);background:var(--night);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pal .face.rear .pad{min-height:100%;padding-bottom:130px}
+.pal.flipped::after,.pal.flipped .pal-arr,.pal.flipped .pal-dots{display:none}
+.screen.moved{display:none!important}
+.seg{display:flex;border:1px solid rgba(244,239,232,.55);background:rgba(16,12,9,.55);box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.pal.flipped .seg{background:var(--night)}
+.seg button{padding:10px 16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+.seg button.on{background:var(--paper);color:var(--night)}
+.pal-bar{justify-content:center}
+@media (prefers-reduced-motion:reduce){.pal .card{transition:none}}
 </style>
 </head>
 <body>
@@ -929,7 +944,18 @@ document.body.setAttribute('data-menu-ready', '1');
     g.ids.forEach(function(id, i){
       var s = byId[id], bar = document.createElement('div');
       bar.className = 'pal-bar';
-      bar.innerHTML = '<a class="look-btn" href="#' + id + '-looks">Образы ›</a>';
+      var lkS = byId[id + '-looks'];
+      if (lkS) {
+        var card = document.createElement('div'); card.className = 'card';
+        var fr = document.createElement('div'); fr.className = 'face front';
+        while (s.firstChild) fr.appendChild(s.firstChild);
+        var bk = document.createElement('div'); bk.className = 'face rear';
+        var pd = lkS.querySelector('.pad'); if (pd) bk.appendChild(pd);
+        card.appendChild(fr); card.appendChild(bk); s.appendChild(card);
+        lkS.classList.add('moved');
+        bar.innerHTML = '<div class="seg" role="tablist"><button type="button" class="on" data-f="0">Палитра</button><button type="button" data-f="1">Образ</button></div>';
+        bar.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ flip(s, b.getAttribute('data-f') === '1'); }); });
+      }
       s.appendChild(bar);
       if (g.ids.length > 1) {
         var dots = document.createElement('div'); dots.className = 'pal-dots';
@@ -941,6 +967,11 @@ document.body.setAttribute('data-menu-ready', '1');
       var lk = byId[id + '-looks']; if (lk) { var b = lk.querySelector('.back'); if (b) { b.href = '#' + id; b.textContent = '‹ Палитра'; } }
     });
   });
+  function flip(s, on){
+    s.classList.toggle('flipped', on);
+    s.querySelectorAll('.seg button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-f') === '1') === on); });
+    var bk = s.querySelector('.face.rear'); if (bk && on) bk.scrollTop = 0;
+  }
   var bar = document.getElementById('topbar'), back = document.getElementById('tbBack');
   function parentOf(id){
     var s = byId[id];
@@ -951,7 +982,10 @@ document.body.setAttribute('data-menu-ready', '1');
   }
   function show(){
     var id = (location.hash || '').slice(1);
+    var wantFlip = false;
+    if (/-looks$/.test(id) && byId[id.replace(/-looks$/, '')] && byId[id.replace(/-looks$/, '')].querySelector('.card')) { id = id.replace(/-looks$/, ''); wantFlip = true; }
     if (!byId[id] || id === 'type' || id === 'nav') id = 'cover';
+    if (byId[id] && byId[id].querySelector('.card')) flip(byId[id], wantFlip);
     var HOME = { cover: 1, welcome: 1, about: 1, nav: 1 };
     screens.forEach(function(s){ s.classList.toggle('on', s.id === id || (id === 'cover' && !!HOME[s.id])); });
     phone.scrollTop = 0;
