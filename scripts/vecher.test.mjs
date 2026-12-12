@@ -114,3 +114,28 @@ test('уведомление о покупке: почта и сумма экр�
   const evil = V.noticeMail({ email: '<b>@b.ru', paymentId: '', amount: '', source: '' });
   assert.ok(!evil.html.includes('<b>@'));
 });
+
+// ── Кинозал ──
+test('кинозал: покупатель видит видео, чужая почта нет', async () => {
+  const s = memStore();
+  await V.applyVecherPayment(s, { email: ' Buyer@Mail.ru ', orderId: 'k1', amount: '1500', source: 'prodamus' }, NOW);
+  assert.deepEqual(await V.kinoAccess(s, 'buyer@mail.ru'), { ok: true, email: 'buyer@mail.ru', video: null });
+  await s.setJson('vecher:kino', { id: 'abc123', title: 'Винтаж' });
+  const r = await V.kinoAccess(s, 'BUYER@mail.ru ');
+  assert.equal(r.ok, true); assert.equal(r.video.id, 'abc123');
+  const no = await V.kinoAccess(s, 'stranger@mail.ru');
+  assert.equal(no.ok, false); assert.equal(no.error, 'not-buyer'); assert.equal(no.video, undefined);
+  assert.equal((await V.kinoAccess(s, 'не почта')).error, 'email');
+});
+test('кинозал: ручной список и штаб', async () => {
+  const s = memStore();
+  await s.setJson('vecher:kino:extra', ['Gift@Ya.ru']);
+  assert.equal((await V.kinoAccess(s, 'gift@ya.ru')).ok, true);
+  assert.equal((await V.kinoAccess(s, 'yaolkhina@gmail.com')).ok, true);
+});
+test('кинозал: лимит попыток с одного IP', async () => {
+  const s = memStore();
+  for (let i = 0; i < V.KINO_LIMIT; i++) await V.kinoAccess(s, 'x' + i + '@a.ru', '1.2.3.4');
+  assert.equal((await V.kinoAccess(s, 'yaolkhina@gmail.com', '1.2.3.4')).error, 'limit');
+  assert.equal((await V.kinoAccess(s, 'yaolkhina@gmail.com', '5.6.7.8')).ok, true);
+});

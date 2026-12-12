@@ -278,6 +278,26 @@ h2{
   .phone{border:0}
   .side{display:none}
 }
+
+/* Кинозал (12.12) */
+.kino{background:#0B0603 url(cover-lustra.jpg) center 30%/cover no-repeat}
+.kino::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,12,9,.78),rgba(16,12,9,.93) 55%,#100C09);pointer-events:none}
+.kino .pad{position:relative;z-index:1}
+.kino h2{font-size:44px;line-height:1;margin:6px 0 10px}
+.kino h2 i{display:block;font-size:20px;color:var(--mist);margin-top:12px}
+.kino .rule{width:48px;height:1px;background:var(--sheen);margin:18px 0 24px}
+.kino-form input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--paper);font:inherit;font-size:18px;padding:12px 0;border-radius:0;outline:none}
+.kino-form input:focus{border-bottom-color:var(--sheen)}
+.kino-form input::placeholder{color:rgba(212,203,192,.5)}
+.kino-form button{display:block;text-align:center;margin-top:22px;width:100%;padding:15px 0;border:1px solid var(--sheen);color:var(--paper);font:inherit;font-size:13px;letter-spacing:.3em;text-transform:uppercase;background:rgba(16,12,9,.4);cursor:pointer}
+.kino-form button:hover{background:var(--sheen);color:var(--night)}
+.kino-form button:disabled{opacity:.5}
+.kino-msg{min-height:1.5em;margin-top:14px;color:var(--mist);font-size:14px;line-height:1.5}
+.kino-msg a{color:#C9A96A}
+.kino-player{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);margin:4px -8px 0}
+.kino-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.kino-note{margin-top:16px;color:var(--mist);font-size:14px;line-height:1.5}
+.kino-note button{color:#C9A96A;font:inherit;font-size:13px;background:none;border:0;padding:0;margin-top:10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -292,6 +312,7 @@ h2{
     <a href="#use">Как пользоваться</a>
     <a href="#nav">Разделы</a>
     <a href="#tones">Цветовые сочетания</a>
+    <a href="#kino">Кинозал</a>
     <a href="#look">Образы</a>
     <a href="#cats">Категории</a>
   </nav>
@@ -324,10 +345,29 @@ h2{
         <h2>Разделы</h2>
         <ul class="rows">
           <li><a href="#tones">Цветовые сочетания <small>по оттенкам</small></a></li>
+          <li><a href="#kino">Кинозал <small>лекция «Винтаж»</small></a></li>
           <li><a href="#look">Образы <small>пока пусто</small></a></li>
           <li><a href="#cats">Категории <small>обувь, сумки, верх</small></a></li>
         </ul>
         <p class="lead" style="margin-top:22px">Тексты Милы и фото образов встанут в эти же экраны. Сейчас стоит только устройство.</p>
+        <p class="ft">Мила Ушакова</p>
+      </div>
+    </section>
+
+    <section class="screen kino" id="kino">
+      <div class="pad">
+        <a class="back" href="#nav">Разделы</a>
+        <p class="kick">Кинозал</p>
+        <h2>Винтаж<i>лекция Милы</i></h2>
+        <div class="rule"></div>
+        <div id="kinoBox">
+          <form class="kino-form" id="kinoForm" novalidate>
+            <p class="lead">Введите почту, с которой покупали «Вечер».</p>
+            <input type="email" id="kinoEmail" placeholder="Ваша почта" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
+            <button type="submit" id="kinoBtn">Смотреть</button>
+            <p class="kino-msg" id="kinoMsg" role="status"></p>
+          </form>
+        </div>
         <p class="ft">Мила Ушакова</p>
       </div>
     </section>
@@ -727,6 +767,39 @@ menuBtn.addEventListener('click', function(){ setMenu(menuBtn.getAttribute('aria
 sheet.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
 document.body.setAttribute('data-menu-ready', '1');
+
+/* Кинозал: почта покупателя → номер видео Kinescope (/api/access?do=vecher-kino) */
+(function(){
+  var box = document.getElementById('kinoBox'), form = document.getElementById('kinoForm');
+  var inp = document.getElementById('kinoEmail'), btn = document.getElementById('kinoBtn'), msg = document.getElementById('kinoMsg');
+  var KEY = 'vecherKinoEmail', CARE = 'https://t.me/MilaUshakova_ClubBot?start=support';
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function player(d){
+    var v = d.video;
+    box.innerHTML = (v
+      ? '<div class="kino-player"><iframe src="https://kinescope.io/embed/' + encodeURIComponent(v.id) + '" title="' + esc(v.title || 'Винтаж') + '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write" allowfullscreen></iframe></div>'
+      : '<p class="lead">Лекция появится здесь совсем скоро. Почта уже запомнена: просто вернитесь в Кинозал.</p>') +
+      '<p class="kino-note">Вход по почте ' + esc(d.email) + '<br><button type="button" id="kinoOut">Другая почта</button></p>';
+    document.getElementById('kinoOut').addEventListener('click', function(){ try { localStorage.removeItem(KEY); } catch(e){} location.reload(); });
+  }
+  function check(email, quiet){
+    btn.disabled = true; if (!quiet) msg.textContent = 'Проверяем…';
+    return fetch('/api/access?do=vecher-kino', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        btn.disabled = false;
+        if (d.ok) { try { localStorage.setItem(KEY, d.email); } catch(e){} player(d); return; }
+        if (quiet) { try { localStorage.removeItem(KEY); } catch(e){} return; }
+        msg.innerHTML = d.error === 'email' ? 'Проверьте, правильно ли написана почта.'
+          : d.error === 'limit' ? 'Слишком много попыток. Попробуйте через час или напишите в <a href="' + CARE + '" target="_blank" rel="noopener">Службу заботы</a>.'
+          : 'Этой почты нет среди покупателей «Вечера». Проверьте почту, с которой оплачивали, или напишите в <a href="' + CARE + '" target="_blank" rel="noopener">Службу заботы</a>.';
+      })
+      .catch(function(){ btn.disabled = false; if (!quiet) msg.textContent = 'Нет связи. Попробуйте ещё раз.'; });
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); var v = inp.value.trim(); if (v) check(v); else msg.textContent = 'Введите почту.'; });
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch(e){}
+  if (saved) { inp.value = saved; check(saved, true); }
+})();
 </script>
 </body>
 </html>

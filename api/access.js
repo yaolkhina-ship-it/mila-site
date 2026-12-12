@@ -1,5 +1,6 @@
 // Вход по почте и коду, проверка доступа.
 // POST /api/access?do=gift-status|gift-open {token}: подарочная ссылка
+// POST /api/access?do=vecher-kino {email}: Кинозал «Вечера»
 // POST /api/access?do=code {email} · POST /api/access?do=verify {email, code} · POST /api/access?do=logout · GET /api/access?do=me
 
 async function sendCode(email, code) {
@@ -68,6 +69,13 @@ export default async function handler(req, res) {
       return res.status(200).json({ signedIn: true, active: true, id: MASTER_DRIVE_ID });
     }
     if (req.method !== 'POST') return res.status(405).json({ ok: false });
+    // 12.12: Кинозал «Вечера» — почта покупателя без кода, отдаём номер видео Kinescope
+    if (action === 'vecher-kino') {
+      const { kinoAccess } = await import('../lib/vecher.mjs');
+      const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+      const r = await kinoAccess(store, body.email, ip);
+      return res.status(r.error === 'limit' ? 429 : 200).json(r);
+    }
     if (action === 'code') {
       const d = await directLogin(store, body.email, secret);
       if (d.ok) { setCookie(res, d.session, SESSION_DAYS * 86400); return res.status(200).json({ ok: true, direct: true }); }
