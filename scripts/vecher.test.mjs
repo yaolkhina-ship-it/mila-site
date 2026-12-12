@@ -101,11 +101,11 @@ test('без почты — на ручной разбор, доступ не т
 
 // ── Письма ──
 
-test('письмо предпродажи: тема и ключевые строки', () => {
+test('письмо после оплаты: доступ открыт, ссылка на приложение', () => {
   const m = V.presaleMail();
-  assert.match(m.subject, /Вечер/);
-  assert.match(m.html, /12 декабря 2026/);
-  assert.match(m.html, /предпродаже/);
+  assert.match(m.subject, /ВЕЧЕР/);
+  assert.match(m.html, /доступ к системе/);
+  assert.match(m.html, /vecher\/app\//);
 });
 test('уведомление о покупке: почта и сумма экранируются', () => {
   const m = V.noticeMail({ email: 'a@b.ru', paymentId: 'o1', amount: '1500', source: 'lava' });

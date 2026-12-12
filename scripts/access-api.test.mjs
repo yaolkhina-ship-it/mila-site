@@ -88,7 +88,7 @@ test('«Вечер»: уведомление Prodamus записывает по�
   assert.equal(rec.amount, '1500'); assert.equal(rec.source, 'prodamus');
   assert.equal(redis.has('acc:vecher@mail.ru'), false); // доступ «Системы имиджа» не открывается
   const toBuyer = mails.filter((m) => m.to === 'vecher@mail.ru');
-  assert.equal(toBuyer.length, 1); assert.match(toBuyer[0].subject, /Вечер/);
+  assert.equal(toBuyer.length, 1); assert.match(toBuyer[0].subject, /ВЕЧЕР/);
   assert.ok(mails.some((m) => m.to === 'yaolkhina@gmail.com' && /Вечер/.test(m.subject)));
   // повтор того же уведомления — без второго письма
   const n = mails.length;
