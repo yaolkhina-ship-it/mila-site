@@ -773,7 +773,7 @@ document.body.setAttribute('data-menu-ready', '1');
     var v = d && d.video;
     box.innerHTML = v
       ? '<div class="kino-player"><iframe src="https://kinescope.io/embed/' + encodeURIComponent(v.id) + '" title="' + esc(v.title || 'Винтаж') + '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write" allowfullscreen></iframe></div>'
-      : '<div class="kino-player"><img src="kino-vintage.jpg" alt="Vintage. За что мы платим?" onerror="this.onerror=null;this.src='cover-lustra.jpg'"><span class="kino-soon">Лекция появится здесь совсем скоро</span></div>';
+      : '<div class="kino-player"><img src="kino-vintage.jpg" alt="Vintage. За что мы платим?" onerror="this.onerror=null;this.src=\'cover-lustra.jpg\'"><span class="kino-soon">Лекция появится здесь совсем скоро</span></div>';
   }
   if (window.vecherAccess) render(window.vecherAccess);
   document.addEventListener('vecher-access', function(e){ render(e.detail); });
