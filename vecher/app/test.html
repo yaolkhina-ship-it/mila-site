@@ -496,6 +496,12 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 .sheet .ch + a{border-top:1px solid var(--line)}
 .sheet .sheet-home{border-top:0;font-family:var(--display);font-size:18px;text-transform:uppercase;letter-spacing:.12em}
 .sheet .sheet-care{margin-top:26px;border-bottom:1px solid var(--line)}
+/* Все 22 палитры списком (12.12) */
+.tones{display:block}
+.tones a{gap:12px;padding:12px 0}
+.tones .no{flex:none;width:26px;font-family:var(--label);font-size:10px;letter-spacing:.08em;color:var(--mist)}
+.tones .strip{margin-left:auto;display:flex;flex:none}
+.tones .strip i{width:13px;height:22px;display:block}
 /* Без курсива нигде (12.12, просьба Яны) */
 *,*::before,*::after,em,i,cite,blockquote{font-style:normal!important}
 </style>
@@ -611,16 +617,28 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
         <h2>Оттенки</h2>
         <nav class="tones" id="toneList">
           <!-- TONES -->
-          <a href="#p02"><i class="sw" style="background:#C9CBCA"></i>Хрусталь</a>
-          <a href="#p03"><i class="sw" style="background:#A83331"></i>Красный</a>
-          <a href="#p01"><i class="sw" style="background:#8A484D"></i>Розовый</a>
-          <a href="#p13"><i class="sw" style="background:#A73C16"></i>Оранжевый</a>
-          <a href="#p11"><i class="sw" style="background:#C4A15A"></i>Жёлтый</a>
-          <a href="#p05"><i class="sw" style="background:#203A2F"></i>Зелёный</a>
-          <a href="#p08"><i class="sw" style="background:#354267"></i>Синий</a>
-          <a href="#p09"><i class="sw" style="background:#3E2C5C"></i>Фиолетовый</a>
-          <a href="#p16"><i class="sw" style="background:#7F4B2A"></i>Бежевый и коричневый</a>
-          <a href="#p07"><i class="sw" style="background:#53545B"></i>Серый и чёрный</a>
+          <a href="#p02"><span class="no">01</span>Хрусталь 1<span class="strip"><i style="background:#0C0604"></i><i style="background:#432A1F"></i><i style="background:#6B584E"></i><i style="background:#9D9D9B"></i><i style="background:#C5CBCF"></i></span></a>
+          <a href="#p20"><span class="no">02</span>Хрусталь 2<span class="strip"><i style="background:#000000"></i><i style="background:#1D1D1D"></i><i style="background:#3F3F3F"></i><i style="background:#5C5C5C"></i><i style="background:#818181"></i></span></a>
+          <a href="#p03"><span class="no">03</span>Красный 1<span class="strip"><i style="background:#040104"></i><i style="background:#3C0D16"></i><i style="background:#897167"></i><i style="background:#AD535E"></i><i style="background:#D6CCC2"></i></span></a>
+          <a href="#p12"><span class="no">04</span>Красный 2<span class="strip"><i style="background:#1E1922"></i><i style="background:#A83331"></i><i style="background:#E84138"></i><i style="background:#A98778"></i><i style="background:#ECD6B9"></i></span></a>
+          <a href="#p19"><span class="no">05</span>Красный 3<span class="strip"><i style="background:#4B100A"></i><i style="background:#88261B"></i><i style="background:#CD563C"></i><i style="background:#E18367"></i><i style="background:#F3D6C1"></i></span></a>
+          <a href="#p01"><span class="no">06</span>Розовый 1<span class="strip"><i style="background:#0A0001"></i><i style="background:#3B3E4C"></i><i style="background:#595434"></i><i style="background:#8A484D"></i><i style="background:#997B5C"></i></span></a>
+          <a href="#p04"><span class="no">07</span>Розовый 2<span class="strip"><i style="background:#11131E"></i><i style="background:#533658"></i><i style="background:#6F5247"></i><i style="background:#2E6289"></i><i style="background:#8D3541"></i></span></a>
+          <a href="#p13"><span class="no">08</span>Оранжевый 1<span class="strip"><i style="background:#170B05"></i><i style="background:#3C1307"></i><i style="background:#561F08"></i><i style="background:#8E3D10"></i><i style="background:#CB621D"></i></span></a>
+          <a href="#p14"><span class="no">09</span>Оранжевый 2<span class="strip"><i style="background:#070102"></i><i style="background:#371107"></i><i style="background:#7B210E"></i><i style="background:#A73C16"></i><i style="background:#D57026"></i></span></a>
+          <a href="#p11"><span class="no">10</span>Жёлтый<span class="strip"><i style="background:#181515"></i><i style="background:#57331E"></i><i style="background:#433D3C"></i><i style="background:#966537"></i><i style="background:#EABA74"></i></span></a>
+          <a href="#p05"><span class="no">11</span>Зелёный 1<span class="strip"><i style="background:#080A0C"></i><i style="background:#0D2123"></i><i style="background:#984C38"></i><i style="background:#81745A"></i><i style="background:#E2DCCD"></i></span></a>
+          <a href="#p22"><span class="no">12</span>Зелёный 2<span class="strip"><i style="background:#030303"></i><i style="background:#11261E"></i><i style="background:#31240B"></i><i style="background:#203A2F"></i><i style="background:#335246"></i></span></a>
+          <a href="#p08"><span class="no">13</span>Синий 1<span class="strip"><i style="background:#08080B"></i><i style="background:#5B5751"></i><i style="background:#557C99"></i><i style="background:#A87A5D"></i><i style="background:#DABFA6"></i></span></a>
+          <a href="#p17"><span class="no">14</span>Синий 2<span class="strip"><i style="background:#090815"></i><i style="background:#0D153C"></i><i style="background:#354267"></i><i style="background:#605C5B"></i><i style="background:#C0B5A7"></i></span></a>
+          <a href="#p09"><span class="no">15</span>Фиолетовый 1<span class="strip"><i style="background:#040303"></i><i style="background:#3B3A40"></i><i style="background:#3E2C5C"></i><i style="background:#926EAD"></i><i style="background:#D19B8B"></i></span></a>
+          <a href="#p10"><span class="no">16</span>Фиолетовый 2<span class="strip"><i style="background:#080409"></i><i style="background:#420823"></i><i style="background:#2B9FAA"></i><i style="background:#978265"></i><i style="background:#BD6480"></i></span></a>
+          <a href="#p06"><span class="no">17</span>Фиолетовый 3<span class="strip"><i style="background:#0F0D15"></i><i style="background:#2E2F2E"></i><i style="background:#414555"></i><i style="background:#A0844C"></i><i style="background:#D8D1C2"></i></span></a>
+          <a href="#p15"><span class="no">18</span>Фиолетовый 4<span class="strip"><i style="background:#0C0203"></i><i style="background:#2F0918"></i><i style="background:#380D2B"></i><i style="background:#402825"></i><i style="background:#64415A"></i></span></a>
+          <a href="#p16"><span class="no">19</span>Бежевый и коричневый 1<span class="strip"><i style="background:#1B1A1C"></i><i style="background:#3D2921"></i><i style="background:#43494F"></i><i style="background:#7F4B2A"></i><i style="background:#90887F"></i></span></a>
+          <a href="#p18"><span class="no">20</span>Бежевый и коричневый 2<span class="strip"><i style="background:#100703"></i><i style="background:#241109"></i><i style="background:#30160A"></i><i style="background:#57341F"></i><i style="background:#774D35"></i></span></a>
+          <a href="#p07"><span class="no">21</span>Серый и чёрный 1<span class="strip"><i style="background:#010102"></i><i style="background:#1D1D21"></i><i style="background:#313137"></i><i style="background:#53545B"></i><i style="background:#6E6F76"></i></span></a>
+          <a href="#p21"><span class="no">22</span>Серый и чёрный 2<span class="strip"><i style="background:#281B14"></i><i style="background:#2A2B33"></i><i style="background:#4C4F59"></i><i style="background:#64524A"></i><i style="background:#858794"></i></span></a>
           <!-- /TONES -->
         </nav>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
@@ -630,7 +648,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
     <!-- PALITRY -->
     <section class="screen pal" id="p02">
       <img class="pal-img" src="pal/02.jpg" alt="" loading="lazy">
-      <p class="pal-top">Хрусталь <span>1 / 2</span></p>
+      <p class="pal-top">Хрусталь 1</p>
       <div class="pal-sw"><i style="background:#0C0604"></i><i style="background:#432A1F"></i><i style="background:#6B584E"></i><i style="background:#9D9D9B"></i><i style="background:#C5CBCF"></i></div>
     </section>
     <section class="screen" id="p02-looks">
@@ -659,7 +677,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p20">
       <img class="pal-img" src="pal/20.jpg" alt="" loading="lazy">
-      <p class="pal-top">Хрусталь <span>2 / 2</span></p>
+      <p class="pal-top">Хрусталь 2</p>
       <div class="pal-sw"><i style="background:#000000"></i><i style="background:#1D1D1D"></i><i style="background:#3F3F3F"></i><i style="background:#5C5C5C"></i><i style="background:#818181"></i></div>
     </section>
     <section class="screen" id="p20-looks">
@@ -673,7 +691,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p03">
       <img class="pal-img" src="pal/03.jpg" alt="" loading="lazy">
-      <p class="pal-top">Красный <span>1 / 3</span></p>
+      <p class="pal-top">Красный 1</p>
       <div class="pal-sw"><i style="background:#040104"></i><i style="background:#3C0D16"></i><i style="background:#897167"></i><i style="background:#AD535E"></i><i style="background:#D6CCC2"></i></div>
     </section>
     <section class="screen" id="p03-looks">
@@ -702,7 +720,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p12">
       <img class="pal-img" src="pal/12.jpg" alt="" loading="lazy">
-      <p class="pal-top">Красный <span>2 / 3</span></p>
+      <p class="pal-top">Красный 2</p>
       <div class="pal-sw"><i style="background:#1E1922"></i><i style="background:#A83331"></i><i style="background:#E84138"></i><i style="background:#A98778"></i><i style="background:#ECD6B9"></i></div>
     </section>
     <section class="screen" id="p12-looks">
@@ -716,7 +734,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p19">
       <img class="pal-img" src="pal/19.jpg" alt="" loading="lazy">
-      <p class="pal-top">Красный <span>3 / 3</span></p>
+      <p class="pal-top">Красный 3</p>
       <div class="pal-sw"><i style="background:#4B100A"></i><i style="background:#88261B"></i><i style="background:#CD563C"></i><i style="background:#E18367"></i><i style="background:#F3D6C1"></i></div>
     </section>
     <section class="screen" id="p19-looks">
@@ -730,7 +748,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p01">
       <img class="pal-img" src="pal/01.jpg" alt="" loading="lazy">
-      <p class="pal-top">Розовый <span>1 / 2</span></p>
+      <p class="pal-top">Розовый 1</p>
       <div class="pal-sw"><i style="background:#0A0001"></i><i style="background:#3B3E4C"></i><i style="background:#595434"></i><i style="background:#8A484D"></i><i style="background:#997B5C"></i></div>
     </section>
     <section class="screen" id="p01-looks">
@@ -757,7 +775,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p04">
       <img class="pal-img" src="pal/04.jpg" alt="" loading="lazy">
-      <p class="pal-top">Розовый <span>2 / 2</span></p>
+      <p class="pal-top">Розовый 2</p>
       <div class="pal-sw"><i style="background:#11131E"></i><i style="background:#533658"></i><i style="background:#6F5247"></i><i style="background:#2E6289"></i><i style="background:#8D3541"></i></div>
     </section>
     <section class="screen" id="p04-looks">
@@ -771,7 +789,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p13">
       <img class="pal-img" src="pal/13.jpg" alt="" loading="lazy">
-      <p class="pal-top">Оранжевый <span>1 / 2</span></p>
+      <p class="pal-top">Оранжевый 1</p>
       <div class="pal-sw"><i style="background:#170B05"></i><i style="background:#3C1307"></i><i style="background:#561F08"></i><i style="background:#8E3D10"></i><i style="background:#CB621D"></i></div>
     </section>
     <section class="screen" id="p13-looks">
@@ -785,7 +803,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p14">
       <img class="pal-img" src="pal/14.jpg" alt="" loading="lazy">
-      <p class="pal-top">Оранжевый <span>2 / 2</span></p>
+      <p class="pal-top">Оранжевый 2</p>
       <div class="pal-sw"><i style="background:#070102"></i><i style="background:#371107"></i><i style="background:#7B210E"></i><i style="background:#A73C16"></i><i style="background:#D57026"></i></div>
     </section>
     <section class="screen" id="p14-looks">
@@ -830,7 +848,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p05">
       <img class="pal-img" src="pal/05.jpg" alt="" loading="lazy">
-      <p class="pal-top">Зелёный <span>1 / 2</span></p>
+      <p class="pal-top">Зелёный 1</p>
       <div class="pal-sw"><i style="background:#080A0C"></i><i style="background:#0D2123"></i><i style="background:#984C38"></i><i style="background:#81745A"></i><i style="background:#E2DCCD"></i></div>
     </section>
     <section class="screen" id="p05-looks">
@@ -859,7 +877,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p22">
       <img class="pal-img" src="pal/22.jpg" alt="" loading="lazy">
-      <p class="pal-top">Зелёный <span>2 / 2</span></p>
+      <p class="pal-top">Зелёный 2</p>
       <div class="pal-sw"><i style="background:#030303"></i><i style="background:#11261E"></i><i style="background:#31240B"></i><i style="background:#203A2F"></i><i style="background:#335246"></i></div>
     </section>
     <section class="screen" id="p22-looks">
@@ -873,7 +891,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p08">
       <img class="pal-img" src="pal/08.jpg" alt="" loading="lazy">
-      <p class="pal-top">Синий <span>1 / 2</span></p>
+      <p class="pal-top">Синий 1</p>
       <div class="pal-sw"><i style="background:#08080B"></i><i style="background:#5B5751"></i><i style="background:#557C99"></i><i style="background:#A87A5D"></i><i style="background:#DABFA6"></i></div>
     </section>
     <section class="screen" id="p08-looks">
@@ -887,7 +905,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p17">
       <img class="pal-img" src="pal/17.jpg" alt="" loading="lazy">
-      <p class="pal-top">Синий <span>2 / 2</span></p>
+      <p class="pal-top">Синий 2</p>
       <div class="pal-sw"><i style="background:#090815"></i><i style="background:#0D153C"></i><i style="background:#354267"></i><i style="background:#605C5B"></i><i style="background:#C0B5A7"></i></div>
     </section>
     <section class="screen" id="p17-looks">
@@ -901,7 +919,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p09">
       <img class="pal-img" src="pal/09.jpg" alt="" loading="lazy">
-      <p class="pal-top">Фиолетовый <span>1 / 4</span></p>
+      <p class="pal-top">Фиолетовый 1</p>
       <div class="pal-sw"><i style="background:#040303"></i><i style="background:#3B3A40"></i><i style="background:#3E2C5C"></i><i style="background:#926EAD"></i><i style="background:#D19B8B"></i></div>
     </section>
     <section class="screen" id="p09-looks">
@@ -915,7 +933,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p10">
       <img class="pal-img" src="pal/10.jpg" alt="" loading="lazy">
-      <p class="pal-top">Фиолетовый <span>2 / 4</span></p>
+      <p class="pal-top">Фиолетовый 2</p>
       <div class="pal-sw"><i style="background:#080409"></i><i style="background:#420823"></i><i style="background:#2B9FAA"></i><i style="background:#978265"></i><i style="background:#BD6480"></i></div>
     </section>
     <section class="screen" id="p10-looks">
@@ -929,7 +947,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p06">
       <img class="pal-img" src="pal/06.jpg" alt="" loading="lazy">
-      <p class="pal-top">Фиолетовый <span>3 / 4</span></p>
+      <p class="pal-top">Фиолетовый 3</p>
       <div class="pal-sw"><i style="background:#0F0D15"></i><i style="background:#2E2F2E"></i><i style="background:#414555"></i><i style="background:#A0844C"></i><i style="background:#D8D1C2"></i></div>
     </section>
     <section class="screen" id="p06-looks">
@@ -943,7 +961,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p15">
       <img class="pal-img" src="pal/15.jpg" alt="" loading="lazy">
-      <p class="pal-top">Фиолетовый <span>4 / 4</span></p>
+      <p class="pal-top">Фиолетовый 4</p>
       <div class="pal-sw"><i style="background:#0C0203"></i><i style="background:#2F0918"></i><i style="background:#380D2B"></i><i style="background:#402825"></i><i style="background:#64415A"></i></div>
     </section>
     <section class="screen" id="p15-looks">
@@ -957,7 +975,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p16">
       <img class="pal-img" src="pal/16.jpg" alt="" loading="lazy">
-      <p class="pal-top">Бежевый и коричневый <span>1 / 2</span></p>
+      <p class="pal-top">Бежевый и коричневый 1</p>
       <div class="pal-sw"><i style="background:#1B1A1C"></i><i style="background:#3D2921"></i><i style="background:#43494F"></i><i style="background:#7F4B2A"></i><i style="background:#90887F"></i></div>
     </section>
     <section class="screen" id="p16-looks">
@@ -971,7 +989,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p18">
       <img class="pal-img" src="pal/18.jpg" alt="" loading="lazy">
-      <p class="pal-top">Бежевый и коричневый <span>2 / 2</span></p>
+      <p class="pal-top">Бежевый и коричневый 2</p>
       <div class="pal-sw"><i style="background:#100703"></i><i style="background:#241109"></i><i style="background:#30160A"></i><i style="background:#57341F"></i><i style="background:#774D35"></i></div>
     </section>
     <section class="screen" id="p18-looks">
@@ -985,7 +1003,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p07">
       <img class="pal-img" src="pal/07.jpg" alt="" loading="lazy">
-      <p class="pal-top">Серый и чёрный <span>1 / 2</span></p>
+      <p class="pal-top">Серый и чёрный 1</p>
       <div class="pal-sw"><i style="background:#010102"></i><i style="background:#1D1D21"></i><i style="background:#313137"></i><i style="background:#53545B"></i><i style="background:#6E6F76"></i></div>
     </section>
     <section class="screen" id="p07-looks">
@@ -999,7 +1017,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 
     <section class="screen pal" id="p21">
       <img class="pal-img" src="pal/21.jpg" alt="" loading="lazy">
-      <p class="pal-top">Серый и чёрный <span>2 / 2</span></p>
+      <p class="pal-top">Серый и чёрный 2</p>
       <div class="pal-sw"><i style="background:#281B14"></i><i style="background:#2A2B33"></i><i style="background:#4C4F59"></i><i style="background:#64524A"></i><i style="background:#858794"></i></div>
     </section>
     <section class="screen" id="p21-looks">
