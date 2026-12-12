@@ -318,6 +318,22 @@ h2{
 .pal-dots{position:absolute;z-index:2;left:0;right:0;top:56px;display:flex;justify-content:center;gap:7px}
 .pal-dots i{width:6px;height:6px;border-radius:50%;background:rgba(244,239,232,.35)}
 .pal-dots i.on{background:var(--paper)}
+
+/* Верхняя панель (12.12): «Назад» по разделам, «Вечер» = главная, меню справа */
+.topbar{position:absolute;z-index:4;top:0;left:0;right:0;height:64px;display:none;align-items:center;justify-content:space-between;padding:0 56px 0 14px;background:linear-gradient(180deg,rgba(16,12,9,.82),rgba(16,12,9,0));pointer-events:none}
+.topbar.on{display:flex}
+.topbar a{pointer-events:auto;color:var(--paper);font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:12px 6px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.topbar a:hover{color:var(--sheen)}
+.topbar .tb-back{min-width:92px}
+.topbar .tb-home{font-size:15px;letter-spacing:.3em;position:absolute;left:50%;transform:translateX(-50%)}
+.phone.routed .back{display:none}
+.phone.routed .pad{padding-top:76px}
+.phone.routed .pal-top{top:70px}
+.phone.routed .pal-dots{top:100px}
+.pal-bar{justify-content:flex-end}
+.pal-bar a.look-btn{padding:10px 16px;border:1px solid rgba(244,239,232,.55);background:rgba(16,12,9,.45);font-size:12px;letter-spacing:.18em}
+body.on-pal .care{display:none}
+.sheet .sheet-care{color:#C9A96A}
 </style>
 </head>
 <body>
@@ -327,14 +343,16 @@ h2{
     <svg class="bars" viewBox="0 0 24 16" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M0 1h24M0 8h24M0 15h24"/></svg>
     <svg class="x" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
   </button>
+  <div class="topbar" id="topbar"><a class="tb-back" id="tbBack" href="#nav">‹ Назад</a><a class="tb-home" href="#nav">Вечер</a></div>
   <a class="care" href="https://t.me/MilaUshakova_ClubBot?start=support" target="_blank" rel="noopener">Служба заботы</a>
   <nav class="sheet" id="sheet">
-    <a href="#use">Как пользоваться</a>
-    <a href="#nav">Разделы</a>
+    <a href="#nav">Главная</a>
     <a href="#tones">Цветовые сочетания</a>
     <a href="#kino">Лекция</a>
     <a href="#look">Образы</a>
     <a href="#cats">Категории</a>
+    <a href="#use">Как пользоваться</a>
+    <a class="sheet-care" href="https://t.me/MilaUshakova_ClubBot?start=support" target="_blank" rel="noopener">Служба заботы</a>
   </nav>
   <main class="phone" id="phone">
 
@@ -352,9 +370,9 @@ h2{
         <h2>Как пользоваться</h2>
         <ol class="steps">
           <li><b>1.</b> Сохраните на экран телефона и открывайте иконкой. В Safari: «Поделиться», затем «На экран Домой». В Chrome: меню, затем «Добавить на главный экран».</li>
-          <li><b>2.</b> Листайте вниз. Каждая секция занимает один экран.</li>
+          <li><b>2.</b> Разделы открываются кнопками. Вернуться можно кнопкой «Назад» вверху слева, на главную ведёт надпись «Вечер».</li>
           <li><b>3.</b> На фото образа нажимайте на точку у изделия. Откроется страница, где его можно купить.</li>
-          <li><b>4.</b> «Цветовые сочетания» разбиты по оттенкам. Выберите нужный в разделе.</li>
+          <li><b>4.</b> «Цветовые сочетания» разбиты по оттенкам. Палитры одного оттенка листайте вбок, под каждой есть её образы.</li>
         </ol>
         <p class="ft">Мила Ушакова</p>
       </div>
@@ -362,14 +380,14 @@ h2{
 
     <section class="screen" id="nav">
       <div class="pad">
-        <h2>Разделы</h2>
+        <h2>Вечер</h2>
         <ul class="rows">
           <li><a href="#tones">Цветовые сочетания <small>по оттенкам</small></a></li>
           <li><a href="#kino">Лекция <small>«Винтаж»</small></a></li>
           <li><a href="#look">Образы <small>пока пусто</small></a></li>
           <li><a href="#cats">Категории <small>обувь, сумки, верх</small></a></li>
+          <li><a href="#use">Как пользоваться <small>коротко</small></a></li>
         </ul>
-        <p class="lead" style="margin-top:22px">Тексты Милы и фото образов встанут в эти же экраны. Сейчас стоит только устройство.</p>
         <p class="ft">Мила Ушакова</p>
       </div>
     </section>
@@ -798,7 +816,7 @@ document.body.setAttribute('data-menu-ready', '1');
     g.ids.forEach(function(id, i){
       var s = byId[id], bar = document.createElement('div');
       bar.className = 'pal-bar';
-      bar.innerHTML = '<a href="#tones">‹ Оттенки</a><a href="#' + id + '-looks">Образы ›</a>';
+      bar.innerHTML = '<a class="look-btn" href="#' + id + '-looks">Образы ›</a>';
       s.appendChild(bar);
       if (g.ids.length > 1) {
         var dots = document.createElement('div'); dots.className = 'pal-dots';
@@ -810,11 +828,25 @@ document.body.setAttribute('data-menu-ready', '1');
       var lk = byId[id + '-looks']; if (lk) { var b = lk.querySelector('.back'); if (b) { b.href = '#' + id; b.textContent = '‹ Палитра'; } }
     });
   });
+  var bar = document.getElementById('topbar'), back = document.getElementById('tbBack');
+  function parentOf(id){
+    var s = byId[id];
+    if (s && s._g) return 'tones';
+    if (/-looks$/.test(id)) return id.replace(/-looks$/, '');
+    if (id === 'nav' || id === 'cover') return null;
+    return 'nav';
+  }
   function show(){
     var id = (location.hash || '').slice(1);
-    if (!byId[id]) id = 'cover';
+    if (!byId[id] || id === 'type') id = 'cover';
     screens.forEach(function(s){ s.classList.toggle('on', s.id === id); });
     phone.scrollTop = 0;
+    var par = parentOf(id);
+    bar.classList.toggle('on', id !== 'cover');
+    back.style.visibility = par ? 'visible' : 'hidden';
+    back.textContent = par === 'tones' ? '‹ Оттенки' : '‹ Назад';
+    back.setAttribute('href', '#' + (par || 'nav'));
+    document.body.classList.toggle('on-pal', !!(byId[id] && byId[id]._g));
   }
   window.addEventListener('hashchange', show); show();
   function step(d){
