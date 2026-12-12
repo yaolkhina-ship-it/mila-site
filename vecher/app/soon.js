@@ -1,6 +1,6 @@
 /* «Вечер»: заставка «Доступ откроется сегодня» 12.12.2026 до 13.12 00:00 мск (снять раньше: сдвинуть OPEN). Обход: ?preview=1 (запоминается), снять: ?preview=0 */
 (function(){
-  var OPEN = Date.UTC(2026, 11, 12, 21, 0, 0); // 13.12.2026 00:00 МСК, страховка
+  var OPEN = Date.UTC(2026, 11, 12, 18, 0, 0); // снята 12.12 ~21:45 мск по просьбе Яны
   try {
     var q = new URLSearchParams(location.search).get('preview');
     if (q === '1') localStorage.setItem('vecherPreview', '1');
