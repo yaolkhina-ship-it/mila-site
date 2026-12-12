@@ -361,7 +361,7 @@ body.on-pal .care{display:none}
 .mag-about .soc b{font-weight:400;color:var(--paper)}
 
 .mag-letter{background:var(--paper);color:#2A1C14}
-.mag-letter .ph{position:relative;margin:0;height:46vh;min-height:300px;max-height:420px;background:#0B0603 url(../evening/martini.jpg) center 12%/cover no-repeat}
+.mag-letter .ph{position:relative;margin:0;aspect-ratio:584/660;background:#0B0603 url(welcome-martini.jpg) center/cover no-repeat}
 .mag-letter .big{position:absolute;right:-12px;bottom:-34px;font-size:118px;line-height:1;font-style:italic;color:var(--velvet)}
 .mag-letter .pad{padding-top:22px!important}
 .mag-letter .hi{font-size:28px;font-style:italic;margin:0 0 18px;color:var(--velvet);line-height:1}
@@ -427,6 +427,19 @@ body.on-pal .care{display:none}
     </section>
 
 
+
+    <section class="screen mag-letter" id="welcome">
+      <div class="ph"></div>
+      <div class="pad">
+        <p class="hi"><span class="cap">Д</span>обро пожаловать!</p>
+        <p>Этот материал появился после глубокого изучения цвета и его влияния на восприятие внешности и выбор одежды. Перед вами цветовые палитры и примеры образов, которые помогут понять, какие оттенки поддерживают ваше настроение, задачи и образ жизни. Рекомендации как для женщин, так и для мужчин.</p>
+        <p>Для меня важно, чтобы гардероб был живым, отражал вашу энергию, характер и внутреннее состояние.</p>
+        <p>Надеюсь, этот материал вдохновит вас, а выбранные образы органично станут частью вашего гардероба.</p>
+        <p class="sign">Мила &amp; Команда</p>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
+      </div>
+    </section>
+
     <section class="screen mag-about" id="about">
       <div class="ph"></div>
       <div class="pad">
@@ -439,18 +452,6 @@ body.on-pal .care{display:none}
           <li>Автор методики «Психология. Стиль. География».</li>
         </ul>
         <p class="soc"><b>Telegram:</b> «Утренний смузи»<br><b>Instagram:</b> @milaushakovva</p>
-        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
-      </div>
-    </section>
-
-    <section class="screen mag-letter" id="welcome">
-      <div class="ph"></div>
-      <div class="pad">
-        <p class="hi"><span class="cap">Д</span>обро пожаловать!</p>
-        <p>Этот материал появился после глубокого изучения цвета и его влияния на восприятие внешности и выбор одежды. Перед вами цветовые палитры и примеры образов, которые помогут понять, какие оттенки поддерживают ваше настроение, задачи и образ жизни. Рекомендации как для женщин, так и для мужчин.</p>
-        <p>Для меня важно, чтобы гардероб был живым, отражал вашу энергию, характер и внутреннее состояние.</p>
-        <p>Надеюсь, этот материал вдохновит вас, а выбранные образы органично станут частью вашего гардероба.</p>
-        <p class="sign">Мила &amp; Команда</p>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -478,7 +479,7 @@ body.on-pal .care{display:none}
           <li><a href="#kino"><span class="no">02</span>Лекция<i class="dots"></i><small>«Винтаж»</small></a></li>
           <li><a href="#look"><span class="no">03</span>Образы<i class="dots"></i><small>пока пусто</small></a></li>
           <li><a href="#cats"><span class="no">04</span>Категории<i class="dots"></i><small>обувь, сумки</small></a></li>
-          <li><a href="#about"><span class="no">05</span>О Миле<i class="dots"></i><small>и письмо</small></a></li>
+          <li><a href="#about"><span class="no">05</span>О Миле<i class="dots"></i><small>о себе</small></a></li>
           <li><a href="#use"><span class="no">06</span>Как пользоваться<i class="dots"></i><small>коротко</small></a></li>
         </ul>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
@@ -922,8 +923,8 @@ document.body.setAttribute('data-menu-ready', '1');
   function show(){
     var id = (location.hash || '').slice(1);
     if (!byId[id] || id === 'type' || id === 'nav') id = 'cover';
-    var HOME = { cover: 1, about: 1, welcome: 1, use: 1, nav: 1 };
-    screens.forEach(function(s){ s.classList.toggle('on', s.id === id || (id === 'cover' && HOME[s.id]) || (id === 'about' && s.id === 'welcome')); });
+    var HOME = { cover: 1, welcome: 1, about: 1, nav: 1 };
+    screens.forEach(function(s){ s.classList.toggle('on', s.id === id || (id === 'cover' && !!HOME[s.id])); });
     phone.scrollTop = 0;
     var par = parentOf(id);
     bar.classList.toggle('on', id !== 'cover');
