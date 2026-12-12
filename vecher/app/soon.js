@@ -23,7 +23,7 @@
     '#vsoon .k{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#C4B5A4}' +
     '#vsoon h1{font-weight:400;font-size:clamp(56px,16vw,104px);line-height:1;margin:28px 0 22px;letter-spacing:.01em}' +
     '#vsoon .r{width:56px;height:1px;background:#C4B5A4;margin:0 auto 22px;opacity:.7}' +
-    '#vsoon .d{font-size:clamp(20px,5.4vw,26px);font-style:italic;color:#D4CBC0}' +
+    '#vsoon .d{font-size:clamp(20px,5.4vw,26px);font-style:normal;color:#D4CBC0}' +
     '#vsoon .c{margin-top:14px;font-size:14px;letter-spacing:.14em;color:#C4B5A4}';
   (document.head || d).appendChild(st);
   function pad(n){return (n<10?'0':'')+n}

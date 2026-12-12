@@ -18,7 +18,7 @@
     '#vgate *{box-sizing:border-box}' +
     '#vgate .k{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#C4B5A4}' +
     '#vgate h1{font-weight:400;font-size:clamp(52px,15vw,84px);line-height:1;margin:22px 0 16px}' +
-    '#vgate .s{font-size:16px;font-style:italic;color:#D4CBC0}' +
+    '#vgate .s{font-size:16px;font-style:normal;color:#D4CBC0}' +
     '#vgate .r{width:56px;height:1px;background:#C4B5A4;margin:22px auto;opacity:.7}' +
     '#vgate .l{font-size:15px;line-height:1.5;color:#D4CBC0;margin:0 0 6px}' +
     '#vgate input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(196,181,164,.42);color:#F4EFE8;font:inherit;font-size:18px;padding:12px 0;text-align:center;border-radius:0;outline:none}' +
