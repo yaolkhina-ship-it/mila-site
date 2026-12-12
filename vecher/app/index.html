@@ -391,6 +391,10 @@ body.on-pal .care{display:none}
 .toc .no{font-size:12px;letter-spacing:.12em;color:var(--sheen);min-width:22px}
 .toc .dots{flex:1;border-bottom:1px dotted rgba(196,181,164,.55);transform:translateY(-4px);min-width:20px}
 .toc small{font-size:12px;letter-spacing:.06em;color:var(--mist);white-space:nowrap}
+.is-soon{pointer-events:none;cursor:default;opacity:.45}
+.is-soon small{margin-left:.5em;font-size:.72em;letter-spacing:.14em;text-transform:uppercase}
+.toc .is-soon small{margin-left:0}
+.soon-note{margin-top:28px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mist)}
 .mag-nav .ill{margin:22px -42px 0 -26px;height:260px;background:#0B0603 url(cover-lustra.jpg) center 30%/cover no-repeat;position:relative}
 .mag-nav .ill::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--night),rgba(16,12,9,0) 45%)}
 .phone.routed #nav.on .pad{padding-top:76px}
@@ -527,7 +531,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
     <p class="ch"><span>II</span>Система</p>
     <a href="#tones">Цветовые сочетания</a>
     <p class="ch"><span>III</span>Образы</p>
-    <a href="#men">Мужские образы</a>
+    <a class="is-soon" aria-disabled="true">Мужские образы <small>скоро</small></a>
     <p class="ch"><span>IV</span>Кинозал</p>
     <a href="#kino">Лекция «Винтаж»</a>
     <a class="sheet-care" href="https://t.me/MilaUshakova_ClubBot?start=support" target="_blank" rel="noopener">Служба заботы</a>
@@ -594,7 +598,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
         <ul class="toc">
           <li><a href="#tones"><span class="no">01</span>Цветовые сочетания<i class="dots"></i><small>по оттенкам</small></a></li>
           <li><a href="#kino"><span class="no">02</span>Лекция<i class="dots"></i><small>«Винтаж»</small></a></li>
-          <li><a href="#men"><span class="no">03</span>Мужские образы<i class="dots"></i><small>пока пусто</small></a></li>
+          <li><a class="is-soon" aria-disabled="true"><span class="no">03</span>Мужские образы<i class="dots"></i><small>скоро</small></a></li>
           <li><a href="#about"><span class="no">04</span>О Миле<i class="dots"></i><small>автор</small></a></li>
           <li><a href="#use"><span class="no">05</span>Как пользоваться<i class="dots"></i><small>коротко</small></a></li>
         </ul>
@@ -1230,7 +1234,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
       <div class="pad">
         <a class="back" href="#nav">Назад</a>
         <h2>Мужские образы</h2>
-        <div class="slots"><div class="slot">Мужской образ</div></div>
+        <p class="soon-note">Скоро</p>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
