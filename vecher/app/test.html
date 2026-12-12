@@ -402,13 +402,13 @@ body.on-pal .care{display:none}
 .lk{margin-bottom:18px}
 .lk-img{position:relative;background:var(--paper);overflow:hidden}
 .lk-img img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
-.lk-p{position:absolute;transform:translateX(-50%);font-style:italic;font-size:15px;color:var(--velvet);padding:6px 4px;border-bottom:1px solid rgba(58,36,25,.45);line-height:1;white-space:nowrap}
+.lk-p{position:absolute;transform:translateX(-50%);background:rgba(244,239,232,.88);font-style:italic;font-size:15px;color:var(--velvet);padding:6px 4px;border-bottom:1px solid rgba(58,36,25,.45);line-height:1;white-space:nowrap}
 .lk-p:hover{color:#000;border-bottom-color:#000}
 .lk-list{list-style:none;margin-top:14px}
 .lk-list a{display:flex;align-items:baseline;gap:8px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--paper)}
 .lk-list li:last-child a{border-bottom:1px solid var(--line)}
-.lk-list span{color:var(--mist);font-size:13px}
-.lk-list b{margin-left:auto;font-weight:400;color:var(--sheen);font-size:14px}
+.lk-list span{color:var(--mist);font-size:13px;white-space:nowrap}
+.lk-list b{white-space:nowrap;margin-left:auto;font-weight:400;color:var(--sheen);font-size:14px}
 .lk-list a:hover{color:var(--sheen)}
 .lk+.slots{grid-template-columns:1fr 1fr}
 /* Переворот карточки: палитра / образ */
@@ -565,7 +565,21 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Хрусталь · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p02-w.jpg" alt="Женский образ: блуза с драпировкой, брюки с бахромой, колье, сумка со стразами, бархатные мюли" loading="lazy">
+            <a class="lk-p" href="https://www.zara.com/us/en/multi-piece-metal-necklace-p04736230.html" target="_blank" rel="noopener" style="left:21%;top:16%">$49.90</a>
+            <a class="lk-p" href="https://eu.thefrankieshop.com/en-de/products/beaufille-ezra-blouse-dark-khaki" target="_blank" rel="noopener" style="left:40%;top:34%">535 €</a>
+            <a class="lk-p" href="https://eu.thefrankieshop.com/en-de/products/bianca-fringed-barrel-leg-pants-brown" target="_blank" rel="noopener" style="left:80%;top:50%">365 €</a>
+            <a class="lk-p" href="https://eu.thefrankieshop.com/en-de/products/simone-strass-bag-silver" target="_blank" rel="noopener" style="left:8%;top:76%">150 €</a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://www.zara.com/us/en/multi-piece-metal-necklace-p04736230.html" target="_blank" rel="noopener">Колье из металла <span>Zara</span><b>$49.90</b></a></li>
+            <li><a href="https://eu.thefrankieshop.com/en-de/products/beaufille-ezra-blouse-dark-khaki" target="_blank" rel="noopener">Блуза <span>Beaufille</span><b>535 €</b></a></li>
+            <li><a href="https://eu.thefrankieshop.com/en-de/products/bianca-fringed-barrel-leg-pants-brown" target="_blank" rel="noopener">Брюки с бахромой <span>The Frankie Shop</span><b>365 €</b></a></li>
+            <li><a href="https://eu.thefrankieshop.com/en-de/products/simone-strass-bag-silver" target="_blank" rel="noopener">Сумка со стразами <span>The Frankie Shop</span><b>150 €</b></a></li>
+            <li><a href="https://www.thereformation.com/products/yoanna-flat-mule/1312774PJQ.html?dwvar_1312774PJQ_color=PJQ" target="_blank" rel="noopener">Бархатные мюли <span>Reformation</span><b></b></a></li>
+          </ul>
+        </div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -579,7 +593,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Хрусталь · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -593,7 +607,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Красный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -607,7 +621,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Красный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -621,7 +635,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Красный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -649,7 +663,6 @@ body.on-pal .care{display:none}
             <li><a href="https://www.zara.com/us/en/patent-effect-heeled-sandals-p12372510.html?v1=554807541&amp;v2=2419986" target="_blank" rel="noopener">Золотые босоножки <span>Zara</span><b>$49.90</b></a></li>
           </ul>
         </div>
-        <div class="slots"><div class="slot">Мужской образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -663,7 +676,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Розовый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -677,7 +690,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Оранжевый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -691,7 +704,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Оранжевый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -705,7 +718,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Жёлтый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -719,7 +732,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Зелёный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -733,7 +746,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Зелёный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -747,7 +760,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Синий · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -761,7 +774,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Синий · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -775,7 +788,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Фиолетовый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -789,7 +802,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Фиолетовый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -803,7 +816,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Фиолетовый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -817,7 +830,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Фиолетовый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -831,7 +844,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Бежевый и коричневый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -845,7 +858,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Бежевый и коричневый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -859,7 +872,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Серый и чёрный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -873,7 +886,7 @@ body.on-pal .care{display:none}
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Серый и чёрный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
+        <div class="slots"><div class="slot">Женский образ</div></div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
