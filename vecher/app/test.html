@@ -488,6 +488,14 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
 .lk-tip i{font-family:var(--display);font-size:15px;color:#C9A96A;margin-left:8px}
 .lk-tip em{display:block;margin-top:4px;font-family:var(--label);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--sheen)}
 
+/* Меню по главам (12.12) */
+.sheet{overflow-y:auto}
+.sheet .ch{margin:26px 0 2px;font-family:var(--label);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#C9A96A}
+.sheet .ch span{display:inline-block;min-width:28px;font-family:var(--display);font-size:13px;letter-spacing:.06em}
+.sheet a{padding:13px 0}
+.sheet .ch + a{border-top:1px solid var(--line)}
+.sheet .sheet-home{border-top:0;font-family:var(--display);font-size:18px;text-transform:uppercase;letter-spacing:.12em}
+.sheet .sheet-care{margin-top:26px;border-bottom:1px solid var(--line)}
 /* Без курсива нигде (12.12, просьба Яны) */
 *,*::before,*::after,em,i,cite,blockquote{font-style:normal!important}
 </style>
@@ -502,13 +510,18 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
   <div class="topbar" id="topbar"><a class="tb-back" id="tbBack" href="#cover">‹ Назад</a><a class="tb-home" href="#cover">Вечер</a></div>
   <a class="care" href="https://t.me/MilaUshakova_ClubBot?start=support" target="_blank" rel="noopener">Служба заботы</a>
   <nav class="sheet" id="sheet">
-    <a href="#cover">Главная</a>
-    <a href="#tones">Цветовые сочетания</a>
-    <a href="#kino">Лекция</a>
-    <a href="#men">Мужские образы</a>
-    <a href="#cats">Категории</a>
+    <a class="sheet-home" href="#cover">Главная</a>
+    <p class="ch"><span>I</span>Знакомство</p>
+    <a href="#welcome">Добро пожаловать</a>
     <a href="#about">О Миле</a>
     <a href="#use">Как пользоваться</a>
+    <p class="ch"><span>II</span>Система</p>
+    <a href="#tones">Цветовые сочетания</a>
+    <a href="#cats">Категории</a>
+    <p class="ch"><span>III</span>Образы</p>
+    <a href="#men">Мужские образы</a>
+    <p class="ch"><span>IV</span>Кинозал</p>
+    <a href="#kino">Лекция «Винтаж»</a>
     <a class="sheet-care" href="https://t.me/MilaUshakova_ClubBot?start=support" target="_blank" rel="noopener">Служба заботы</a>
   </nav>
   <main class="phone" id="phone">
