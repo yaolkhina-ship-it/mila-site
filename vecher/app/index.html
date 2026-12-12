@@ -2,16 +2,20 @@
 <html lang="ru">
 <head>
 <script src="/vecher/app/soon.js?v=3"></script>
+<script src="/vecher/app/gate.js?v=2"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <base href="/vecher/app/">
 <meta name="theme-color" content="#100C09">
 <title>Система цветовых сочетаний. Вечер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Montserrat:wght@300;400;500&family=PT+Serif:wght@400;700&display=swap">
 <style>
 @font-face{font-family:'PT Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pt-serif-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'PT Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pt-serif-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bodoni-moda-latin.woff2) format('woff2')}
 :root{
   --night:#100C09;
   --fold:#2A1C14;
@@ -295,9 +299,215 @@ h2{
 .kino-msg{min-height:1.5em;margin-top:14px;color:var(--mist);font-size:14px;line-height:1.5}
 .kino-msg a{color:#C9A96A}
 .kino-player{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);margin:4px -8px 0}
+.kino-player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.kino-soon{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 12px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.75));font-size:13px;letter-spacing:.06em;color:var(--paper);text-align:center}
+.kino-cap{margin-top:16px;font-size:20px}
+.kino-cap i{color:var(--mist);font-size:15px;margin-left:6px}
 .kino-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .kino-note{margin-top:16px;color:var(--mist);font-size:14px;line-height:1.5}
 .kino-note button{color:#C9A96A;font:inherit;font-size:13px;background:none;border:0;padding:0;margin-top:10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* Переходы вместо ленты (12.12): один экран за раз, внутри оттенка листать вбок */
+.phone.routed{scroll-snap-type:none}
+.phone.routed .screen{display:none}
+.phone.routed .screen.on{display:flex;animation:scrIn .28s ease}
+@keyframes scrIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.phone.routed .screen.on{animation:none}}
+.pal-bar{position:absolute;z-index:2;left:26px;right:26px;bottom:calc(max(28px,env(safe-area-inset-bottom,0px)) + 52px);display:flex;justify-content:space-between;align-items:center}
+.pal-bar a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--paper);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.pal-bar a:hover{color:var(--sheen)}
+.pal-arr{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--paper);font-size:26px;line-height:1;padding-bottom:3px;background:rgba(16,12,9,.45);border:1px solid rgba(244,239,232,.35);opacity:.9}
+.pal-arr:hover{opacity:1}
+.pal-arr.prev{left:10px}.pal-arr.next{right:10px}
+.pal-dots{position:absolute;z-index:2;left:0;right:0;top:56px;display:flex;justify-content:center;gap:7px}
+.pal-dots i{width:6px;height:6px;border-radius:50%;background:rgba(244,239,232,.35)}
+.pal-dots i.on{background:var(--paper)}
+
+/* Верхняя панель (12.12): «Назад» по разделам, «Вечер» = главная, меню справа */
+.topbar{position:absolute;z-index:4;top:0;left:0;right:0;height:64px;display:none;align-items:center;justify-content:space-between;padding:0 56px 0 14px;background:linear-gradient(180deg,rgba(16,12,9,.82),rgba(16,12,9,0));pointer-events:none}
+.topbar.on{display:flex}
+.topbar a{pointer-events:auto;color:var(--paper);font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:12px 6px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.topbar a:hover{color:var(--sheen)}
+.topbar .tb-back{min-width:92px}
+.topbar .tb-home{font-size:15px;letter-spacing:.3em;position:absolute;left:50%;transform:translateX(-50%)}
+.phone.routed .back{display:none}
+.phone.routed .pad{padding-top:76px}
+.phone.routed .pal-top{top:70px}
+.phone.routed .pal-dots{top:100px}
+.pal-bar{justify-content:flex-end}
+.pal-bar a.look-btn{padding:10px 16px;border:1px solid rgba(244,239,232,.55);background:rgba(16,12,9,.45);font-size:12px;letter-spacing:.18em}
+body.on-pal .care{display:none}
+.sheet .sheet-care{color:#C9A96A}
+
+/* Главная: заставка с люстрой, под ней разделы (12.12) */
+.phone.routed #nav.on .pad{padding-top:40px}
+
+/* ===== Журнальные страницы: О Миле, Письмо, Как пользоваться, Разделы ===== */
+.oval{position:relative;display:inline-block;padding:14px 26px;margin:0 0 22px -6px}
+.oval svg{position:absolute;inset:-6px -10px;width:calc(100% + 20px);height:calc(100% + 12px);overflow:visible;pointer-events:none}
+.oval svg path{fill:none;stroke:var(--sheen);stroke-width:1;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.oval h2{margin:0;font-style:normal}
+
+.mag-about{background:rgba(58,36,25,.42)}
+.mag-about .ph{position:relative;margin:0 0 0;height:58vh;max-height:470px;min-height:320px;
+  background:#0B0603 url(/guide/about-photo.jpg) center 22%/cover no-repeat}
+.mag-about .ttl{margin:0 0 18px;font-size:58px;line-height:.9;font-style:normal;font-weight:400;color:var(--paper)}
+.mag-about .ttl span{display:block;padding-left:56px}
+.mag-about .pad{padding-top:30px!important}
+.mag-about .role{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sheen);margin-bottom:16px}
+.mag-about p{color:var(--mist);font-size:15px;line-height:1.6;margin-bottom:12px}
+.mag-about .creds{list-style:none;margin:6px 0 4px}
+.mag-about .creds li{padding:11px 0 11px 22px;border-top:1px solid var(--line);color:var(--paper);font-size:15px;line-height:1.45;position:relative}
+.mag-about .creds li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:1px;background:var(--sheen)}
+.mag-about .creds li:last-child{border-bottom:1px solid var(--line)}
+.mag-about .soc{margin-top:16px;font-size:13px;letter-spacing:.06em;color:var(--mist);line-height:1.8}
+.mag-about .soc b{font-weight:400;color:var(--paper)}
+
+.mag-letter{background:var(--paper);color:#2A1C14}
+.mag-letter .ph{position:relative;margin:0;aspect-ratio:584/660;background:#0B0603 url(welcome-martini.jpg) center/cover no-repeat}
+.mag-letter .big{position:absolute;right:-12px;bottom:-34px;font-size:118px;line-height:1;font-style:normal;color:var(--velvet)}
+.mag-letter .pad{padding-top:22px!important}
+.mag-letter .hi{font-size:28px;font-style:normal;margin:0 0 18px;color:var(--velvet);line-height:1}
+.mag-letter .cap{display:inline-block;font-size:128px;line-height:.8;margin:0 2px 0 -2px;vertical-align:baseline;color:var(--velvet)}
+.mag-letter p{font-size:15px;line-height:1.62;margin-bottom:12px;color:#3A2A20}
+.mag-letter .sign{margin-top:10px;text-align:right;font-style:normal;font-size:19px;color:var(--velvet)}
+.mag-letter .ft{color:#7A6658}
+
+.mag-use{background:#0B0603 url(../evening/sequins.jpg) center/cover no-repeat}
+.mag-use::before{content:"";position:absolute;inset:0;background:rgba(16,12,9,.35);pointer-events:none}
+.mag-use .pad{position:relative;z-index:1}
+.mag-use .oval h2{color:var(--paper)}
+.mag-use .box{background:rgba(58,36,25,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:22px 20px 8px 14px;border:1px solid rgba(196,181,164,.25)}
+.num{list-style:none}
+.num li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;margin-bottom:20px;color:var(--mist);font-size:14.5px;line-height:1.5}
+.num li b{color:var(--paper);font-weight:400}
+.num .n{position:relative;width:46px;height:46px;display:grid;place-items:center;font-size:24px;font-style:normal;color:var(--paper)}
+.num .n svg{position:absolute;inset:-4px;width:54px;height:54px;overflow:visible}
+.num .n path{fill:none;stroke:var(--sheen);stroke-width:1;stroke-linecap:round}
+.num li:nth-child(even){transform:translateX(10px)}
+
+.toc{list-style:none;counter-reset:t;margin-top:4px}
+.toc a{display:flex;align-items:baseline;gap:8px;padding:12px 0;font-size:17px;color:var(--paper)}
+.toc a:hover{color:var(--sheen)}
+.toc .no{font-size:12px;letter-spacing:.12em;color:var(--sheen);min-width:22px}
+.toc .dots{flex:1;border-bottom:1px dotted rgba(196,181,164,.55);transform:translateY(-4px);min-width:20px}
+.toc small{font-size:12px;letter-spacing:.06em;color:var(--mist);white-space:nowrap}
+.mag-nav .ill{margin:22px -42px 0 -26px;height:260px;background:#0B0603 url(cover-lustra.jpg) center 30%/cover no-repeat;position:relative}
+.mag-nav .ill::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--night),rgba(16,12,9,0) 45%)}
+.phone.routed #nav.on .pad{padding-top:76px}
+.ft.mu{font-family:'Bodoni Moda',Didot,serif;font-size:19px;letter-spacing:.06em;text-transform:none;color:#C9A96A;opacity:.75;line-height:1}
+.mag-letter .ft.mu{color:#9A7B45;opacity:.85}
+.mag-nav{background:#0B0603 url(../evening/sequins.jpg) center/cover no-repeat}
+.mag-nav::before{content:"";position:absolute;inset:0;background:rgba(16,12,9,.35);pointer-events:none}
+.mag-nav .pad{position:relative;z-index:1}
+.mag-nav .toc{background:rgba(58,36,25,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:10px 14px 10px 12px;margin-left:-6px;margin-right:-14px;border:1px solid rgba(196,181,164,.25)}
+.mag-nav .oval h2{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.lk{margin-bottom:18px}
+.lk-img{position:relative;background:var(--paper);overflow:hidden}
+.lk-img img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.lk-p{position:absolute;transform:translateX(-50%);background:rgba(244,239,232,.88);font-style:normal;font-size:15px;color:var(--velvet);padding:6px 4px;border-bottom:1px solid rgba(58,36,25,.45);line-height:1;white-space:nowrap}
+.lk-p:hover{color:#000;border-bottom-color:#000}
+.lk-list{list-style:none;margin-top:14px}
+.lk-list a{display:flex;align-items:baseline;gap:8px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--paper)}
+.lk-list li:last-child a{border-bottom:1px solid var(--line)}
+.lk-list span{color:var(--mist);font-size:13px;white-space:nowrap}
+.lk-list b{white-space:nowrap;margin-left:auto;font-weight:400;color:var(--sheen);font-size:14px}
+.lk-list a:hover{color:var(--sheen)}
+.lk+.slots{grid-template-columns:1fr 1fr}
+/* Переворот карточки: палитра / образ */
+.pal{perspective:1800px}
+.pal .card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.1,.2,1)}
+.pal.flipped .card{transform:rotateY(180deg)}
+.pal .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pal .face.rear{transform:rotateY(180deg);background:var(--night);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pal .face.rear .pad{min-height:100%;padding-bottom:130px}
+.pal.flipped::after,.pal.flipped .pal-arr,.pal.flipped .pal-dots{display:none}
+.pal .face.front{visibility:visible;transition:visibility 0s linear .35s}
+.pal.flipped .face.front{visibility:hidden}
+.pal .face.rear{visibility:hidden;transition:visibility 0s linear .35s}
+.pal.flipped .face.rear{visibility:visible}
+.pal .face.front *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.screen.moved{display:none!important}
+.seg{display:flex;border:1px solid rgba(244,239,232,.55);background:rgba(16,12,9,.55);box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.pal.flipped .seg{background:var(--night)}
+.seg button{padding:10px 16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+.seg button.on{background:var(--paper);color:var(--night)}
+.pal-bar{justify-content:center}
+@media (prefers-reduced-motion:reduce){.pal .card{transition:none}}
+
+/* Шрифты как на странице продаж: заголовки Bodoni, текст PT Serif, подписи и кнопки Montserrat; без курсива */
+:root{--display:'Bodoni Moda',Didot,'Times New Roman',serif;--label:'Montserrat','Helvetica Neue',Arial,sans-serif}
+i,em{font-style:normal}
+h1,h2,.cover h1,.mag-about .ttl,.mag-letter .hi,.mag-letter .cap,.num .n,.lk-p,.kino-cap,.mag-letter .sign{font-family:var(--display);font-style:normal}
+.lk-p{font-size:15px;letter-spacing:.02em}
+.kick,.back,.ft:not(.mu),.topbar a,.seg button,.pal-bar a,.mag-about .role,.pal-top,.cover .sys,.hint,.toc .no,.toc small,.rows small,.lk-list span,.lk-list b,.mag-about .soc,.slot,.kino-soon,.care,.pair{font-family:var(--label);font-weight:400}
+.seg button,.topbar a,.kick,.mag-about .role,.pal-top,.cover .sys,.hint,.care{text-transform:uppercase}
+.lk-list span{font-size:11px;letter-spacing:.06em}
+.lk-list b{font-family:var(--display);font-size:15px}
+.toc small{font-size:10.5px;letter-spacing:.08em}
+.sheet a{font-family:var(--display)}
+
+/* Шкала размеров как на странице продаж: подписи 11, второстепенное 10, текст 16, строки меню 17, заголовки 32 */
+.kick,.back,.seg button,.pal-bar a,.mag-about .role,.pal-top,.cover .sys,.hint,.care,.topbar .tb-back,.ft:not(.mu){font-family:var(--label);font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:400}
+.toc small,.rows small,.lk-list span,.slot,.toc .no,.pal-top span,.kino-soon{font-family:var(--label);font-size:10px;letter-spacing:.08em;text-transform:none}
+.toc .no{letter-spacing:.12em}
+p,.steps li,.num li,.mag-about p,.mag-letter p,.mag-about .creds li,.lead,.empty,.piece,.lk-list a,.mag-about .soc{font-family:var(--serif);font-size:16px;line-height:1.7;letter-spacing:0;text-transform:none}
+.mag-about .soc b{font-family:var(--serif)}
+.toc a,.rows a,.rows button,.tones a,.sheet a{font-family:var(--serif);font-size:17px}
+h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;letter-spacing:.01em}
+.mag-about .ttl{font-size:56px}
+.kino-cap,.mag-letter .sign{font-family:var(--display);font-size:22px}
+.kino-cap i{font-family:var(--label);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mist)}
+.topbar .tb-home{font-family:var(--display);font-size:18px;letter-spacing:.24em;text-transform:uppercase}
+.lk-p,.lk-list b{font-family:var(--display);font-size:16px}
+.num .n{font-size:24px}
+.ft.mu{font-size:18px}
+.cover h1{font-size:56px}
+.mag-letter .hi{font-size:28px;white-space:nowrap}
+
+/* Письмо: картинка слева, текст справа */
+.mag-letter{grid-template-columns:44% minmax(0,1fr);align-items:stretch}
+.phone.routed .screen.mag-letter.on{display:grid}
+.mag-letter .ph{aspect-ratio:auto!important;height:auto;min-height:100%;background:#0B0603 url(../evening/martini.jpg) 58% 50%/cover no-repeat!important}
+.mag-letter .pad{padding:76px 30px 26px 16px!important;justify-content:center}
+.mag-letter .hi{font-size:20px!important;margin-bottom:14px;white-space:nowrap}
+.mag-letter .cap{font-size:64px;margin:0 1px 0 -1px}
+.mag-letter p{font-size:14px!important;line-height:1.6!important;margin-bottom:10px}
+.mag-letter .sign{font-size:18px!important}
+.mag-letter .ft.mu{padding-top:16px}
+
+/* Точки на вещах: нажатие показывает название и цену, второе открывает магазин */
+.lk-p{width:30px;height:30px;padding:0!important;border:0!important;background:none!important;font-size:0!important;transform:translate(-50%,-50%);display:block}
+.lk-p::before{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#C9A96A;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 1px 6px rgba(0,0,0,.35)}
+.lk-p::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;border:1px solid #C9A96A;animation:lkpulse 2.6s ease-out infinite}
+@keyframes lkpulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lk-p::after{animation:none;display:none}}
+.lk-tip{position:absolute;z-index:3;transform:translate(14px,-50%);background:rgba(16,12,9,.92);color:var(--paper);padding:9px 12px 9px;white-space:nowrap;pointer-events:none;border:1px solid rgba(201,169,106,.5)}
+.lk-tip.left{transform:translate(calc(-100% - 14px),-50%)}
+.lk-tip b{display:block;font-family:var(--serif);font-weight:400;font-size:14px;line-height:1.3}
+.lk-tip span{font-family:var(--label);font-size:10px;letter-spacing:.08em;color:var(--mist)}
+.lk-tip i{font-family:var(--display);font-size:15px;color:#C9A96A;margin-left:8px}
+.lk-tip em{display:block;margin-top:4px;font-family:var(--label);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--sheen)}
+
+/* Меню по главам (12.12) */
+.sheet{overflow-y:auto}
+.sheet .ch{margin:26px 0 2px;font-family:var(--label);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#C9A96A}
+.sheet .ch span{display:inline-block;min-width:28px;font-family:var(--display);font-size:13px;letter-spacing:.06em}
+.sheet a{padding:13px 0}
+.sheet .ch + a{border-top:1px solid var(--line)}
+.sheet .sheet-home{border-top:0;font-family:var(--display);font-size:18px;text-transform:uppercase;letter-spacing:.12em}
+.sheet .sheet-care{margin-top:26px;border-bottom:1px solid var(--line)}
+/* Оттенки: счётчик палитр и полоски цветов, в палитре «Палитра 1 из 3» (12.12) */
+.tones .cnt{margin-left:auto;font-family:var(--label);font-size:10px;letter-spacing:.08em;color:#C9A96A}
+.pal-dots{display:none}
+.pal-pill{position:absolute;z-index:3;left:50%;transform:translateX(-50%);top:100px;display:flex;align-items:center;gap:4px;padding:3px 6px;background:rgba(16,12,9,.62);border:1px solid rgba(201,169,106,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap}
+.pal-pill b{font-family:var(--label);font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);padding:0 6px}
+.pal-pill a,.pal-pill span{display:grid;place-items:center;width:34px;height:34px;font-size:22px;line-height:1;color:#C9A96A;padding-bottom:3px}
+.pal-pill .off{opacity:.25}
+.pal.flipped .pal-pill{display:none}
+.pal-top span{display:none}
+/* Без курсива нигде (12.12, просьба Яны) */
+*,*::before,*::after,em,i,cite,blockquote{font-style:normal!important}
 </style>
 </head>
 <body>
@@ -307,14 +517,21 @@ h2{
     <svg class="bars" viewBox="0 0 24 16" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M0 1h24M0 8h24M0 15h24"/></svg>
     <svg class="x" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
   </button>
+  <div class="topbar" id="topbar"><a class="tb-back" id="tbBack" href="#cover">‹ Назад</a><a class="tb-home" href="#cover">Вечер</a></div>
   <a class="care" href="https://t.me/MilaUshakova_ClubBot?start=support" target="_blank" rel="noopener">Служба заботы</a>
   <nav class="sheet" id="sheet">
+    <a class="sheet-home" href="#cover">Главная</a>
+    <p class="ch"><span>I</span>Знакомство</p>
+    <a href="#welcome">Добро пожаловать</a>
+    <a href="#about">О Миле</a>
     <a href="#use">Как пользоваться</a>
-    <a href="#nav">Разделы</a>
+    <p class="ch"><span>II</span>Система</p>
     <a href="#tones">Цветовые сочетания</a>
-    <a href="#kino">Кинозал</a>
-    <a href="#look">Образы</a>
-    <a href="#cats">Категории</a>
+    <p class="ch"><span>III</span>Образы</p>
+    <a href="#men">Мужские образы</a>
+    <p class="ch"><span>IV</span>Кинозал</p>
+    <a href="#kino">Лекция «Винтаж»</a>
+    <a class="sheet-care" href="https://t.me/MilaUshakova_ClubBot?start=support" target="_blank" rel="noopener">Служба заботы</a>
   </nav>
   <main class="phone" id="phone">
 
@@ -323,52 +540,76 @@ h2{
         <h1>Вечер</h1>
         <div class="rule"></div>
         <p class="sys">Система цветовых<br>сочетаний</p>
-        <a class="hint" href="#use">Листать<i></i></a>
+        <button type="button" class="hint" id="coverHint" style="background:none;border:0;cursor:pointer">Разделы<i></i></button>
       </div>
     </section>
 
-    <section class="screen" id="use">
+
+
+    <section class="screen mag-letter" id="welcome">
+      <div class="ph"></div>
       <div class="pad">
-        <h2>Как пользоваться</h2>
-        <ol class="steps">
-          <li><b>1.</b> Сохраните на экран телефона и открывайте иконкой. В Safari: «Поделиться», затем «На экран Домой». В Chrome: меню, затем «Добавить на главный экран».</li>
-          <li><b>2.</b> Листайте вниз. Каждая секция занимает один экран.</li>
-          <li><b>3.</b> На фото образа нажимайте на точку у изделия. Откроется страница, где его можно купить.</li>
-          <li><b>4.</b> «Цветовые сочетания» разбиты по оттенкам. Выберите нужный в разделе.</li>
-        </ol>
-        <p class="ft">Мила Ушакова</p>
+        <p class="hi"><span class="cap">Д</span>обро пожаловать!</p>
+        <p>Этот материал появился после глубокого изучения цвета и его влияния на восприятие внешности и выбор одежды. Перед вами цветовые палитры и примеры образов, которые помогут понять, какие оттенки поддерживают ваше настроение, задачи и образ жизни. Рекомендации как для женщин, так и для мужчин.</p>
+        <p>Для меня важно, чтобы гардероб был живым, отражал вашу энергию, характер и внутреннее состояние.</p>
+        <p>Надеюсь, этот материал вдохновит вас, а выбранные образы органично станут частью вашего гардероба.</p>
+        <p class="sign">Мила &amp; Команда</p>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
-    <section class="screen" id="nav">
+    <section class="screen mag-about" id="about">
+      <div class="ph"></div>
       <div class="pad">
-        <h2>Разделы</h2>
-        <ul class="rows">
-          <li><a href="#tones">Цветовые сочетания <small>по оттенкам</small></a></li>
-          <li><a href="#kino">Кинозал <small>лекция «Винтаж»</small></a></li>
-          <li><a href="#look">Образы <small>пока пусто</small></a></li>
-          <li><a href="#cats">Категории <small>обувь, сумки, верх</small></a></li>
+        <p class="ttl">Мила<span>Ушакова</span></p>
+        <p class="role">Персональный стилист</p>
+        <p>Персональный стилист и аналитик моды. Более 7 лет работаю с клиентами по всему миру, помогая выстраивать стиль, который отражает личность, образ жизни и внутреннее состояние.</p>
+        <ul class="creds">
+          <li>Приглашённый редактор Vogue, L'Officiel и No Chaser.</li>
+          <li>Аккредитованный стилист недель моды: Paris, Milan, Copenhagen, Yerevan.</li>
+          <li>Автор методики «Психология. Стиль. География».</li>
         </ul>
-        <p class="lead" style="margin-top:22px">Тексты Милы и фото образов встанут в эти же экраны. Сейчас стоит только устройство.</p>
-        <p class="ft">Мила Ушакова</p>
+        <p class="soc"><b>Telegram:</b> «Утренний смузи»<br><b>Instagram:</b> @milaushakovva</p>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
+      </div>
+    </section>
+
+    <section class="screen mag-use" id="use">
+      <div class="pad">
+        <div class="oval"><svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M150 6C108-2 30 6 10 26 -6 44 30 66 104 64 176 62 204 42 192 24 182 10 150 4 118 6"/></svg><h2>Как пользоваться</h2></div>
+        <div class="box"><ol class="num">
+          <li><span class="n"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M38 6C24 0 6 8 4 26 2 44 18 52 30 50 46 48 52 34 49 22 47 12 40 6 30 5"/></svg>1</span><span>Сохраните на экран телефона и открывайте иконкой. В Safari: «Поделиться», затем «На экран Домой». В Chrome: меню, затем «Добавить на главный экран».</span></li>
+          <li><span class="n"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M38 6C24 0 6 8 4 26 2 44 18 52 30 50 46 48 52 34 49 22 47 12 40 6 30 5"/></svg>2</span><span>Разделы открываются кнопками. Вернуться можно кнопкой «Назад» вверху слева, на главную ведёт надпись «Вечер».</span></li>
+          <li><span class="n"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M38 6C24 0 6 8 4 26 2 44 18 52 30 50 46 48 52 34 49 22 47 12 40 6 30 5"/></svg>3</span><span>На фото образа нажимайте на точку у изделия. Откроется страница, где его можно купить.</span></li>
+          <li><span class="n"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M38 6C24 0 6 8 4 26 2 44 18 52 30 50 46 48 52 34 49 22 47 12 40 6 30 5"/></svg>4</span><span>«Цветовые сочетания» разбиты по оттенкам. Палитры одного оттенка листайте вбок, под каждой есть её образы.</span></li>
+          <li><span class="n"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M38 6C24 0 6 8 4 26 2 44 18 52 30 50 46 48 52 34 49 22 47 12 40 6 30 5"/></svg>5</span><span>Если вы не планируете покупать именно эту вещь, используйте образы как источник вдохновения и подберите аналог в своём ценовом сегменте.</span></li>
+          <li><span class="n"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M38 6C24 0 6 8 4 26 2 44 18 52 30 50 46 48 52 34 49 22 47 12 40 6 30 5"/></svg>6</span><span>Этот материал предназначен для личного использования. Передача третьим лицам и перепродажа запрещены.</span></li>
+        </ol></div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
+      </div>
+    </section>
+
+    <section class="screen mag-nav" id="nav">
+      <div class="pad">
+        <div class="oval"><svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M150 6C108-2 30 6 10 26 -6 44 30 66 104 64 176 62 204 42 192 24 182 10 150 4 118 6"/></svg><h2>Разделы</h2></div>
+        <ul class="toc">
+          <li><a href="#tones"><span class="no">01</span>Цветовые сочетания<i class="dots"></i><small>по оттенкам</small></a></li>
+          <li><a href="#kino"><span class="no">02</span>Лекция<i class="dots"></i><small>«Винтаж»</small></a></li>
+          <li><a href="#men"><span class="no">03</span>Мужские образы<i class="dots"></i><small>пока пусто</small></a></li>
+          <li><a href="#about"><span class="no">04</span>О Миле<i class="dots"></i><small>автор</small></a></li>
+          <li><a href="#use"><span class="no">05</span>Как пользоваться<i class="dots"></i><small>коротко</small></a></li>
+        </ul>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
     <section class="screen kino" id="kino">
       <div class="pad">
         <a class="back" href="#nav">Разделы</a>
-        <p class="kick">Кинозал</p>
-        <h2>Винтаж<i>лекция Милы</i></h2>
-        <div class="rule"></div>
-        <div id="kinoBox">
-          <form class="kino-form" id="kinoForm" novalidate>
-            <p class="lead">Введите почту, с которой покупали «Вечер».</p>
-            <input type="email" id="kinoEmail" placeholder="Ваша почта" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
-            <button type="submit" id="kinoBtn">Смотреть</button>
-            <p class="kino-msg" id="kinoMsg" role="status"></p>
-          </form>
-        </div>
-        <p class="ft">Мила Ушакова</p>
+        <p class="kick">Лекция</p>
+        <div id="kinoBox"><div class="kino-player"><img src="kino-vintage.jpg" alt="Vintage. За что мы платим?" onerror="this.onerror=null;this.src='cover-lustra.jpg'"></div></div>
+        <p class="kino-cap">Винтаж <i>лекция Милы</i></p>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -378,19 +619,19 @@ h2{
         <h2>Оттенки</h2>
         <nav class="tones" id="toneList">
           <!-- TONES -->
-          <a href="#p02"><i class="sw" style="background:#C9CBCA"></i>Хрусталь</a>
-          <a href="#p03"><i class="sw" style="background:#A83331"></i>Красный</a>
-          <a href="#p01"><i class="sw" style="background:#8A484D"></i>Розовый</a>
-          <a href="#p13"><i class="sw" style="background:#A73C16"></i>Оранжевый</a>
-          <a href="#p11"><i class="sw" style="background:#C4A15A"></i>Жёлтый</a>
-          <a href="#p05"><i class="sw" style="background:#203A2F"></i>Зелёный</a>
-          <a href="#p08"><i class="sw" style="background:#354267"></i>Синий</a>
-          <a href="#p09"><i class="sw" style="background:#3E2C5C"></i>Фиолетовый</a>
-          <a href="#p16"><i class="sw" style="background:#7F4B2A"></i>Бежевый и коричневый</a>
-          <a href="#p07"><i class="sw" style="background:#53545B"></i>Серый и чёрный</a>
+          <a href="#p02"><i class="sw" style="background:#C9CBCA"></i>Хрусталь<small class="cnt">2</small></a>
+          <a href="#p03"><i class="sw" style="background:#A83331"></i>Красный<small class="cnt">3</small></a>
+          <a href="#p01"><i class="sw" style="background:#8A484D"></i>Розовый<small class="cnt">2</small></a>
+          <a href="#p13"><i class="sw" style="background:#A73C16"></i>Оранжевый<small class="cnt">2</small></a>
+          <a href="#p11"><i class="sw" style="background:#C4A15A"></i>Жёлтый<small class="cnt">1</small></a>
+          <a href="#p05"><i class="sw" style="background:#203A2F"></i>Зелёный<small class="cnt">2</small></a>
+          <a href="#p08"><i class="sw" style="background:#354267"></i>Синий<small class="cnt">2</small></a>
+          <a href="#p09"><i class="sw" style="background:#3E2C5C"></i>Фиолетовый<small class="cnt">4</small></a>
+          <a href="#p16"><i class="sw" style="background:#7F4B2A"></i>Бежевый и коричневый<small class="cnt">2</small></a>
+          <a href="#p07"><i class="sw" style="background:#53545B"></i>Серый и чёрный<small class="cnt">2</small></a>
           <!-- /TONES -->
         </nav>
-        <p class="ft">Мила Ушакова</p>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -404,8 +645,23 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Хрусталь · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p02-w.jpg" alt="Женский образ: блуза с драпировкой, брюки с бахромой, колье, сумка со стразами, бархатные мюли" loading="lazy">
+            <a class="lk-p" href="https://www.zara.com/us/en/multi-piece-metal-necklace-p04736230.html" target="_blank" rel="noopener" style="left:13%;top:17%">≈ 46 €</a>
+            <a class="lk-p" href="https://eu.thefrankieshop.com/en-de/products/beaufille-ezra-blouse-dark-khaki" target="_blank" rel="noopener" style="left:36%;top:30%">535 €</a>
+            <a class="lk-p" href="https://eu.thefrankieshop.com/en-de/products/bianca-fringed-barrel-leg-pants-brown" target="_blank" rel="noopener" style="left:78%;top:44%">365 €</a>
+            <a class="lk-p" href="https://eu.thefrankieshop.com/en-de/products/simone-strass-bag-silver" target="_blank" rel="noopener" style="left:12%;top:55%">150 €</a>
+            <a class="lk-p" href="https://www.thereformation.com/products/yoanna-flat-mule/1312774PJQ.html?dwvar_1312774PJQ_color=PJQ" target="_blank" rel="noopener" style="left:31%;top:82%">348 €</a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://www.zara.com/us/en/multi-piece-metal-necklace-p04736230.html" target="_blank" rel="noopener">Колье из металла <span>Zara</span><b>≈ 46 €</b></a></li>
+            <li><a href="https://eu.thefrankieshop.com/en-de/products/beaufille-ezra-blouse-dark-khaki" target="_blank" rel="noopener">Блуза <span>Beaufille</span><b>535 €</b></a></li>
+            <li><a href="https://eu.thefrankieshop.com/en-de/products/bianca-fringed-barrel-leg-pants-brown" target="_blank" rel="noopener">Брюки с бахромой <span>The Frankie Shop</span><b>365 €</b></a></li>
+            <li><a href="https://eu.thefrankieshop.com/en-de/products/simone-strass-bag-silver" target="_blank" rel="noopener">Сумка со стразами <span>The Frankie Shop</span><b>150 €</b></a></li>
+            <li><a href="https://www.thereformation.com/products/yoanna-flat-mule/1312774PJQ.html?dwvar_1312774PJQ_color=PJQ" target="_blank" rel="noopener">Бархатные мюли <span>Reformation</span><b>348 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -418,8 +674,21 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Хрусталь · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p20-w.jpg" alt="Женский образ: чёрная шифоновая рубашка, юбка миди с бахромой из пайеток, чёрный шарф, винтажная сумочка из стекляруса, чёрные босоножки" loading="lazy">
+            <a class="lk-p" href="https://eu.thefrankieshop.com/products/verlin-sheer-chiffon-tie-cuff-shirt-black" target="_blank" rel="noopener" style="left:38%;top:18%"></a>
+            <a class="lk-p" href="https://www.massimodutti.com/it/gonna-midi-dettaglio-frange-paillette-l05293512" target="_blank" rel="noopener" style="left:36%;top:62%"></a>
+            <a class="lk-p" href="https://www.luciazolea.com/shop/antique-crochet-fringed-glass-tasseled-purse" target="_blank" rel="noopener" style="left:70%;top:60%"></a>
+            <a class="lk-p" href="https://ekonika.ru/product/en01331cn07black27s" target="_blank" rel="noopener" style="left:70%;top:84%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://eu.thefrankieshop.com/products/verlin-sheer-chiffon-tie-cuff-shirt-black" target="_blank" rel="noopener">Шифоновая рубашка Verlin <span>The Frankie Shop</span><b>175 €</b></a></li>
+            <li><a href="https://www.massimodutti.com/it/gonna-midi-dettaglio-frange-paillette-l05293512" target="_blank" rel="noopener">Юбка миди с бахромой из пайеток <span>Massimo Dutti</span><b>130 €</b></a></li>
+            <li><a href="https://www.luciazolea.com/shop/antique-crochet-fringed-glass-tasseled-purse" target="_blank" rel="noopener">Винтажная сумочка из стекляруса <span>Lucia Zolea</span><b>≈ 296 €</b></a></li>
+            <li><a href="https://ekonika.ru/product/en01331cn07black27s" target="_blank" rel="noopener">Чёрные босоножки <span>Ekonika</span><b>≈ 223 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -432,8 +701,23 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Красный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p03-w.jpg" alt="Женский образ: пальто с мехом, топ с пайетками, бархатные джинсы палаццо, сумка из бисера, носки с цветами, бархатные босоножки" loading="lazy">
+            <a class="lk-p" href="https://eu.soera-store.com/products/rebecca-faux-fur-trim-oversized-floral-winter-jacket" target="_blank" rel="noopener" style="left:30%;top:34%"></a>
+            <a class="lk-p" href="https://www2.hm.com/en_us/productpage.1364924003.html" target="_blank" rel="noopener" style="left:65%;top:22%"></a>
+            <a class="lk-p" href="https://www.bloomingdales.com/shop/product/good-american-good-waist-velvet-high-rise-palazzo-jeans-in-berry-noir?ID=6225060" target="_blank" rel="noopener" style="left:80%;top:64%"></a>
+            <a class="lk-p" href="https://nomia-nyc.com/products/maria-la-rosa-embroidered-crew-socks" target="_blank" rel="noopener" style="left:49%;top:68%"></a>
+            <a class="lk-p" href="https://www.bloomingdales.com/shop/product/sam-edelman-womens-fleur-platform-sandals?ID=6189244&amp;swatchColor=Brown%20Mushroom%20Velvet" target="_blank" rel="noopener" style="left:44%;top:89%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://eu.soera-store.com/products/rebecca-faux-fur-trim-oversized-floral-winter-jacket" target="_blank" rel="noopener">Пальто с мехом <span>SOERA</span><b>95 €</b></a></li>
+            <li><a href="https://www2.hm.com/en_us/productpage.1364924003.html" target="_blank" rel="noopener">Топ с пайетками <span>H&amp;M</span><b>≈ 15 €</b></a></li>
+            <li><a href="https://www.bloomingdales.com/shop/product/good-american-good-waist-velvet-high-rise-palazzo-jeans-in-berry-noir?ID=6225060" target="_blank" rel="noopener">Бархатные палаццо <span>Good American</span><b>≈ 124 €</b></a></li>
+            <li><a href="https://nomia-nyc.com/products/maria-la-rosa-embroidered-crew-socks" target="_blank" rel="noopener">Носки с цветами <span>Maria La Rosa</span><b>≈ 53 €</b></a></li>
+            <li><a href="https://www.bloomingdales.com/shop/product/sam-edelman-womens-fleur-platform-sandals?ID=6189244&amp;swatchColor=Brown%20Mushroom%20Velvet" target="_blank" rel="noopener">Бархатные босоножки <span>Sam Edelman</span><b>≈ 139 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -446,8 +730,24 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Красный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p12-w.jpg" alt="Женский образ: светлое пальто-кимоно с меховым воротником, красное шёлковое платье, чёрный клатч с кистью, бордовые колготки, коричневые туфли" loading="lazy">
+            <a class="lk-p" href="https://eu.soera-store.com/products/natalie-faux-fur-collar-printed-opera-kimono-coat" target="_blank" rel="noopener" style="left:30%;top:30%"></a>
+            <a class="lk-p" href="https://www.modaoperandi.com/women/p/conner-ives/olympia-exclusive-silk-mini-dress/751373" target="_blank" rel="noopener" style="left:75%;top:40%"></a>
+            <a class="lk-p" href="https://www.modaoperandi.com/women/p/marlies-grace/exclusive-the-wood-clutch-red-tassel/710895" target="_blank" rel="noopener" style="left:43%;top:48%"></a>
+            <a class="lk-p" href="https://www.modaoperandi.com/women/p/swedish-stockings/eira-petite-dots-tights/774600" target="_blank" rel="noopener" style="left:78%;top:82%"></a>
+            <a class="lk-p" href="https://ekonika.ru/product/en00853cn15mustang27s" target="_blank" rel="noopener" style="left:40%;top:88%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://eu.soera-store.com/products/natalie-faux-fur-collar-printed-opera-kimono-coat" target="_blank" rel="noopener">Пальто-кимоно с мехом <span>SOERA</span><b>110 €</b></a></li>
+            <li><a href="https://www.modaoperandi.com/women/p/conner-ives/olympia-exclusive-silk-mini-dress/751373" target="_blank" rel="noopener">Шёлковое мини-платье <span>Conner Ives</span><b>≈ 917 €</b></a></li>
+            <li><a href="https://www.modaoperandi.com/women/p/marlies-grace/exclusive-the-wood-clutch-red-tassel/710895" target="_blank" rel="noopener">Клатч с кистью <span>Marlies Grace</span><b>≈ 458 €</b></a></li>
+            <li><a href="https://www.modaoperandi.com/women/p/swedish-stockings/eira-petite-dots-tights/774600" target="_blank" rel="noopener">Колготки в горошек <span>Swedish Stockings</span><b>≈ 45 €</b></a></li>
+            <li><a href="https://ekonika.ru/product/en00853cn15mustang27s" target="_blank" rel="noopener">Туфли-лодочки Диана <span>Ekonika</span><b>≈ 234 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/zw-collection-faux-fur-jacket-p04369243.html" target="_blank" rel="noopener">Куртка из искусственного меха <span>Zara</span><b>≈ 110 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -460,8 +760,8 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Красный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="slots"><div class="slot">Женский образ</div></div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -474,8 +774,21 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Розовый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p01-w.jpg" alt="Женский образ: жаккардовое пальто, атласная сумка, золотые босоножки" loading="lazy">
+            <a class="lk-p" href="https://www.massimodutti.com/it/en/geometric-crystal-dangle-earrings-l04605858?pelement=63571578&amp;utm_source=tradedoubler&amp;utm_medium=affiliates_community&amp;utm_campaign=MD_PER_ALWAYSON_TRADEDOUBLER_US_AFFILIATES_MIX_MIX_MIX_3444791&amp;utm_term=3444791&amp;utm_content=AON_Community" target="_blank" rel="noopener" style="left:10%;top:12%">60 €</a>
+            <a class="lk-p" href="https://shop.com/products/15456279658595/pinch-waist-coat-navy-jacquard?fromShop=true&amp;im_ref=UBwUmkSE3xyZRD3wi6zxEWIoUkrWQB0GbXe0Sk0&amp;sharedid=statement-outerwear-trend&amp;irpid=1305159&amp;utm_source=marketing--affiliate&amp;utm_campaign=49633&amp;utm_content=1305159--statement-outerwear-trend&amp;_forward_params=2&amp;_smtype=3&amp;irgwc=1&amp;afsrc=1" target="_blank" rel="noopener" style="left:47%;top:38%">≈ 639 €</a>
+            <a class="lk-p" href="https://www.zara.com/us/en/satin-mini-bag-p03921230.html?v1=596601631" target="_blank" rel="noopener" style="left:79%;top:47%">≈ 33 €</a>
+            <a class="lk-p" href="https://www.zara.com/us/en/patent-effect-heeled-sandals-p12372510.html?v1=554807541&amp;v2=2419986" target="_blank" rel="noopener" style="left:22%;top:86%">≈ 46 €</a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://www.massimodutti.com/it/en/geometric-crystal-dangle-earrings-l04605858?pelement=63571578&amp;utm_source=tradedoubler&amp;utm_medium=affiliates_community&amp;utm_campaign=MD_PER_ALWAYSON_TRADEDOUBLER_US_AFFILIATES_MIX_MIX_MIX_3444791&amp;utm_term=3444791&amp;utm_content=AON_Community" target="_blank" rel="noopener">Серьги с кристаллами <span>Massimo Dutti</span><b>60 €</b></a></li>
+            <li><a href="https://shop.com/products/15456279658595/pinch-waist-coat-navy-jacquard?fromShop=true&amp;im_ref=UBwUmkSE3xyZRD3wi6zxEWIoUkrWQB0GbXe0Sk0&amp;sharedid=statement-outerwear-trend&amp;irpid=1305159&amp;utm_source=marketing--affiliate&amp;utm_campaign=49633&amp;utm_content=1305159--statement-outerwear-trend&amp;_forward_params=2&amp;_smtype=3&amp;irgwc=1&amp;afsrc=1" target="_blank" rel="noopener">Жаккардовое пальто <span>Chan Luu</span><b>≈ 639 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/satin-mini-bag-p03921230.html?v1=596601631" target="_blank" rel="noopener">Атласная сумка <span>Zara</span><b>≈ 33 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/patent-effect-heeled-sandals-p12372510.html?v1=554807541&amp;v2=2419986" target="_blank" rel="noopener">Золотые босоножки <span>Zara</span><b>≈ 46 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -488,8 +801,27 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Розовый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p04-w.jpg" alt="Женский образ: красный шарф с бахромой, чёрный атласный топ, золотые серьги-спирали, фиолетовая сумка, чёрные брюки, босоножки с золотыми ремешками" loading="lazy">
+            <a class="lk-p" href="https://www.zara.com/us/en/satin-fringed-skinny-scarf-p00653039.html?v1=605278997&amp;v2=2546081" target="_blank" rel="noopener" style="left:22%;top:25%"></a>
+            <a class="lk-p" href="https://eu.thefrankieshop.com/products/eire-satin-tank-top-black" target="_blank" rel="noopener" style="left:60%;top:28%"></a>
+            <a class="lk-p" href="https://www.modaoperandi.com/women/p/la-cano/sami-muhu-earrings/716912" target="_blank" rel="noopener" style="left:82%;top:10%"></a>
+            <a class="lk-p" href="https://www.zara.com/us/en/satin-mini-bag-p03921230.html?v1=596601631&amp;v2=2546081" target="_blank" rel="noopener" style="left:25%;top:62%"></a>
+            <a class="lk-p" href="https://eu.thefrankieshop.com/products/dela-paperbag-pants-black" target="_blank" rel="noopener" style="left:62%;top:62%"></a>
+            <a class="lk-p" href="https://www.zara.com/us/en/metallic-strap-heeled-sandals-p13333810.html" target="_blank" rel="noopener" style="left:30%;top:79%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://www.zara.com/us/en/satin-fringed-skinny-scarf-p00653039.html?v1=605278997&amp;v2=2546081" target="_blank" rel="noopener">Атласный шарф с бахромой <span>Zara</span><b>≈ 33 €</b></a></li>
+            <li><a href="https://eu.thefrankieshop.com/products/eire-satin-tank-top-black" target="_blank" rel="noopener">Атласный топ Eire <span>The Frankie Shop</span><b>140 €</b></a></li>
+            <li><a href="https://www.modaoperandi.com/women/p/la-cano/sami-muhu-earrings/716912" target="_blank" rel="noopener">Серьги Sami Muhu <span>Cano</span><b>≈ 395 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/satin-mini-bag-p03921230.html?v1=596601631&amp;v2=2546081" target="_blank" rel="noopener">Атласная сумка <span>Zara</span><b>≈ 33 €</b></a></li>
+            <li><a href="https://eu.thefrankieshop.com/products/dela-paperbag-pants-black" target="_blank" rel="noopener">Брюки Dela <span>The Frankie Shop</span><b>260 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/metallic-strap-heeled-sandals-p13333810.html" target="_blank" rel="noopener">Босоножки с металлизированными ремешками <span>Zara</span><b>≈ 55 €</b></a></li>
+            <li><a href="https://www.modaoperandi.com/search?q=julietta%20eclipse%20tiger%27s%20eye%20cuff" target="_blank" rel="noopener">Браслет Eclipse с тигровым глазом <span>Julietta</span><b>≈ 301 €</b></a></li>
+            <li><a href="https://www.modaoperandi.com/women/p/like-a-bird/olas-de-marino-necklace/753585" target="_blank" rel="noopener">Колье Olas De Marino <span>Like A Bird</span><b>≈ 222 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -502,8 +834,26 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Оранжевый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p13-w.jpg" alt="Женский образ: рыжий меховой снуд, чёрный пиджак с бархатными лацканами, чёрные брюки, чёрные серьги, клатч из рафии, чёрные слиперы" loading="lazy">
+            <a class="lk-p" href="https://eu.thefrankieshop.com/products/ginevra-faux-fur-snood-camel" target="_blank" rel="noopener" style="left:28%;top:15%"></a>
+            <a class="lk-p" href="https://www.zara.com/us/en/velvet-combined-blazer-p07819636.html" target="_blank" rel="noopener" style="left:60%;top:35%"></a>
+            <a class="lk-p" href="https://www.zara.com/us/en/combined-velvet-straight-leg-pants-p08025636.html" target="_blank" rel="noopener" style="left:18%;top:55%"></a>
+            <a class="lk-p" href="https://www.net-a-porter.com/en-us/shop/product/camille-surault/jewelry-and-watches/statement-earrings/black-dowdow-resin-and-sterling-silver-earrings/46376663163179122" target="_blank" rel="noopener" style="left:86%;top:13%"></a>
+            <a class="lk-p" href="https://www.shopbop.com/raffia-anchor-clutch-veronica-beard/vp/v=1/1568466852.htm" target="_blank" rel="noopener" style="left:78%;top:72%"></a>
+            <a class="lk-p" href="https://www.toryburch.com/en-us/shoes/flats/bunny-knot-smoking-slipper/188297.html?color=006" target="_blank" rel="noopener" style="left:50%;top:88%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://eu.thefrankieshop.com/products/ginevra-faux-fur-snood-camel" target="_blank" rel="noopener">Меховой снуд Ginevra <span>The Frankie Shop</span><b>100 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/velvet-combined-blazer-p07819636.html" target="_blank" rel="noopener">Пиджак с бархатными лацканами <span>Zara</span><b>≈ 110 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/combined-velvet-straight-leg-pants-p08025636.html" target="_blank" rel="noopener">Прямые брюки с бархатом <span>Zara</span><b>≈ 55 €</b></a></li>
+            <li><a href="https://www.net-a-porter.com/en-us/shop/product/camille-surault/jewelry-and-watches/statement-earrings/black-dowdow-resin-and-sterling-silver-earrings/46376663163179122" target="_blank" rel="noopener">Серьги Dowdow из смолы <span>Camille Surault</span><b>150 €</b></a></li>
+            <li><a href="https://www.shopbop.com/raffia-anchor-clutch-veronica-beard/vp/v=1/1568466852.htm" target="_blank" rel="noopener">Клатч из рафии <span>Veronica Beard</span><b>≈ 256 €</b></a></li>
+            <li><a href="https://www.toryburch.com/en-us/shoes/flats/bunny-knot-smoking-slipper/188297.html?color=006" target="_blank" rel="noopener">Слиперы Bunny Knot <span>Tory Burch</span><b>≈ 301 €</b></a></li>
+            <li><a href="https://www.net-a-porter.com/en-us/shop/product/lie-studio/accessories/hairclips/the-frida-gold-plated-hair-pin/1647597353941905" target="_blank" rel="noopener">Золотая заколка The Frida <span>LIÉ Studio</span><b>200 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -516,8 +866,8 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Оранжевый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="slots"><div class="slot">Женский образ</div></div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -530,8 +880,25 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Жёлтый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p11-w.jpg" alt="Женский образ: бархатное пальто, чёрное платье, шарф, браслет, сумка, туфли" loading="lazy">
+            <a class="lk-p" href="https://shop.com/products/10955601969464/zoya-dinner-scarf-in-prism-sequins?im_ref=UBwUmkSE3xyZRD3wi6zxEWIoUkrWQsXcPUMG3I0&amp;sharedid=runway-inspired-holiday-party-outfits&amp;irpid=1305159&amp;utm_source=marketing—affiliate&amp;utm_campaign=49633&amp;utm_content=1305159–runway-inspired-holiday-party-outfits&amp;_forward_params=2&amp;_smtype=3&amp;irgwc=1&amp;afsrc=1" target="_blank" rel="noopener" style="left:14%;top:15%">≈ 593 €</a>
+            <a class="lk-p" href="https://www.zara.com/us/en/zw-collection-velvet-coat-with-frog-fastening-p05344294.html?v1=603229006&amp;v2=2546081&amp;sv1=affiliate&amp;sv_campaign_id=632526&amp;awc=21094_1797069912_6d3a39e07f2aab3497015ad3c207587d&amp;utm_source=awin&amp;utm_medium=affiliation&amp;utm_campaign=632526&amp;utm_content=Vogue&amp;utm_term=21094_1797069912_6d3a39e07f2aab3497015ad3c207587d" target="_blank" rel="noopener" style="left:34%;top:42%">≈ 138 €</a>
+            <a class="lk-p" href="https://www.massimodutti.com/it/vestito-midi-con-spalline-sottili-l06650511?pelement=70497507" target="_blank" rel="noopener" style="left:64%;top:42%">100 €</a>
+            <a class="lk-p" href="https://www.shopbop.com/clarke-cuff-heaven-mayhem/vp/v=1/1541145595.htm?extid=affprg_linkshare_SB-0c5b5rpoqTU&amp;cvosrc=affiliate.linkshare.0c5b5rpoqTU&amp;affuid=6565641c6daa16c0fda0c7c1%7Cfr1797070255926ibi%7C6cFxuSSkxGEu2fnxCcbdNs&amp;sharedid=42352&amp;utm_source=RAN&amp;utm_medium=affiliate&amp;utm_content=Vogue&amp;utm_campaign=1&amp;subid1=0c5b5rpoqTU-wBFcsouYS4AWjBbJ1BkQNQ&amp;sizeCode=314" target="_blank" rel="noopener" style="left:78%;top:50%">≈ 93 €</a>
+            <a class="lk-p" href="https://www.jenniferbehr.com/en-de/products/gigi-bag-black?variant=Black&amp;ranMID=45790&amp;ranEAID=3556869&amp;ranSiteID=0c5b5rpoqTU-UrMgsDNJPp8SzWlRMHRmHw&amp;utm_content=1&amp;utm_medium=Affiliate&amp;utm_source=Linkshare&amp;utm_campaign=Vogue&amp;im_ref=QdMXL9SEgxyZREkRqWURxR5DUkrWQLy-ZQJfwk0" target="_blank" rel="noopener" style="left:15%;top:63%">492 €</a>
+            <a class="lk-p" href="https://www.net-a-porter.com/en-us/shop/product/emme-parsons/shoes/mid-heel/leandra-35-suede-pumps/46376663163108014?cm_mmc=LinkshareUS-_-0c5b5rpoqTU-_-Custom-_-LinkBuilder&amp;utm_source=rakuten&amp;utm_medium=affiliation&amp;utm_campaign=US_3556869&amp;utm_content=US_Vogue&amp;utm_term=0c5b5rpoqTU-pw_SNyW3v3Ndv5yi10Ko8w&amp;ranMID=24449&amp;ranEAID=0c5b5rpoqTU&amp;ranSiteID=0c5b5rpoqTU-pw_SNyW3v3Ndv5yi10Ko8w&amp;siteID=0c5b5rpoqTU-pw_SNyW3v3Ndv5yi10Ko8w&amp;adj_t=663co1a&amp;adj_campaign=US_3556869&amp;linkshare_siteID=0c5b5rpoqTU-pw_SNyW3v3Ndv5yi10Ko8w&amp;linkshare_affiliate_mid=24449" target="_blank" rel="noopener" style="left:20%;top:94%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://shop.com/products/10955601969464/zoya-dinner-scarf-in-prism-sequins?im_ref=UBwUmkSE3xyZRD3wi6zxEWIoUkrWQsXcPUMG3I0&amp;sharedid=runway-inspired-holiday-party-outfits&amp;irpid=1305159&amp;utm_source=marketing—affiliate&amp;utm_campaign=49633&amp;utm_content=1305159–runway-inspired-holiday-party-outfits&amp;_forward_params=2&amp;_smtype=3&amp;irgwc=1&amp;afsrc=1" target="_blank" rel="noopener">Бархатный шарф <span>Kallmeyer</span><b>≈ 593 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/zw-collection-velvet-coat-with-frog-fastening-p05344294.html?v1=603229006&amp;v2=2546081&amp;sv1=affiliate&amp;sv_campaign_id=632526&amp;awc=21094_1797069912_6d3a39e07f2aab3497015ad3c207587d&amp;utm_source=awin&amp;utm_medium=affiliation&amp;utm_campaign=632526&amp;utm_content=Vogue&amp;utm_term=21094_1797069912_6d3a39e07f2aab3497015ad3c207587d" target="_blank" rel="noopener">Бархатное пальто <span>Zara</span><b>≈ 138 €</b></a></li>
+            <li><a href="https://www.massimodutti.com/it/vestito-midi-con-spalline-sottili-l06650511?pelement=70497507" target="_blank" rel="noopener">Платье на бретелях <span>Massimo Dutti</span><b>100 €</b></a></li>
+            <li><a href="https://www.shopbop.com/clarke-cuff-heaven-mayhem/vp/v=1/1541145595.htm?extid=affprg_linkshare_SB-0c5b5rpoqTU&amp;cvosrc=affiliate.linkshare.0c5b5rpoqTU&amp;affuid=6565641c6daa16c0fda0c7c1%7Cfr1797070255926ibi%7C6cFxuSSkxGEu2fnxCcbdNs&amp;sharedid=42352&amp;utm_source=RAN&amp;utm_medium=affiliate&amp;utm_content=Vogue&amp;utm_campaign=1&amp;subid1=0c5b5rpoqTU-wBFcsouYS4AWjBbJ1BkQNQ&amp;sizeCode=314" target="_blank" rel="noopener">Браслет <span>Heaven Mayhem</span><b>≈ 93 €</b></a></li>
+            <li><a href="https://www.jenniferbehr.com/en-de/products/gigi-bag-black?variant=Black&amp;ranMID=45790&amp;ranEAID=3556869&amp;ranSiteID=0c5b5rpoqTU-UrMgsDNJPp8SzWlRMHRmHw&amp;utm_content=1&amp;utm_medium=Affiliate&amp;utm_source=Linkshare&amp;utm_campaign=Vogue&amp;im_ref=QdMXL9SEgxyZREkRqWURxR5DUkrWQLy-ZQJfwk0" target="_blank" rel="noopener">Сумка Gigi <span>Jennifer Behr</span><b>492 €</b></a></li>
+            <li><a href="https://www.net-a-porter.com/en-us/shop/product/emme-parsons/shoes/mid-heel/leandra-35-suede-pumps/46376663163108014?cm_mmc=LinkshareUS-_-0c5b5rpoqTU-_-Custom-_-LinkBuilder&amp;utm_source=rakuten&amp;utm_medium=affiliation&amp;utm_campaign=US_3556869&amp;utm_content=US_Vogue&amp;utm_term=0c5b5rpoqTU-pw_SNyW3v3Ndv5yi10Ko8w&amp;ranMID=24449&amp;ranEAID=0c5b5rpoqTU&amp;ranSiteID=0c5b5rpoqTU-pw_SNyW3v3Ndv5yi10Ko8w&amp;siteID=0c5b5rpoqTU-pw_SNyW3v3Ndv5yi10Ko8w&amp;adj_t=663co1a&amp;adj_campaign=US_3556869&amp;linkshare_siteID=0c5b5rpoqTU-pw_SNyW3v3Ndv5yi10Ko8w&amp;linkshare_affiliate_mid=24449" target="_blank" rel="noopener">Замшевые туфли <span>Emme Parsons</span><b>≈ 438 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -544,8 +911,23 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Зелёный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p05-w.jpg" alt="Женский образ: бархатный бюстье, чёрные джинсы клёш, серьги, сумка из бисера, белые туфли" loading="lazy">
+            <a class="lk-p" href="https://eu.thefrankieshop.com/products/laila-velvet-hourglass-bustier-deep-green" target="_blank" rel="noopener" style="left:35%;top:26%"></a>
+            <a class="lk-p" href="https://www.massimodutti.com/it/jeans-a-campana-cropped-vita-media-flock-l05061862?pelement=64141915" target="_blank" rel="noopener" style="left:48%;top:66%"></a>
+            <a class="lk-p" href="https://ihavevertigo.com/products/red-murano-turquoise-rosette-earrings?smsclickid=840a0e57-6c8b-401a-97fe-449e4d3889a2" target="_blank" rel="noopener" style="left:72%;top:12%"></a>
+            <a class="lk-p" href="https://www.thereformation.com/products/valentina-mini-beaded-bag/1318702EDK.html?dwvar_1318702EDK_color=EDK&amp;dwvar_1318702EDK_size_clothing=0OS&amp;quantity=1" target="_blank" rel="noopener" style="left:79%;top:56%"></a>
+            <a class="lk-p" href="https://ekonika.ru/product/pm02163cn02white27s" target="_blank" rel="noopener" style="left:22%;top:89%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://eu.thefrankieshop.com/products/laila-velvet-hourglass-bustier-deep-green" target="_blank" rel="noopener">Бархатный бюстье <span>The Frankie Shop</span><b>235 €</b></a></li>
+            <li><a href="https://www.massimodutti.com/it/jeans-a-campana-cropped-vita-media-flock-l05061862?pelement=64141915" target="_blank" rel="noopener">Джинсы клёш <span>Massimo Dutti</span><b>90 €</b></a></li>
+            <li><a href="https://ihavevertigo.com/products/red-murano-turquoise-rosette-earrings?smsclickid=840a0e57-6c8b-401a-97fe-449e4d3889a2" target="_blank" rel="noopener">Серьги с бирюзой <span>Vertigo</span><b>≈ 1 019 €</b></a></li>
+            <li><a href="https://www.thereformation.com/products/valentina-mini-beaded-bag/1318702EDK.html?dwvar_1318702EDK_color=EDK&amp;dwvar_1318702EDK_size_clothing=0OS&amp;quantity=1" target="_blank" rel="noopener">Сумка из бисера <span>Reformation</span><b>≈ 273 €</b></a></li>
+            <li><a href="https://ekonika.ru/product/pm02163cn02white27s" target="_blank" rel="noopener">Белые туфли <span>Ekonika</span><b>≈ 290 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -558,8 +940,23 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Зелёный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p22-w.jpg" alt="Женский образ: зелёный меховой шарф, чёрный корсетный топ, тёмно-зелёные бархатные брюки, браслеты с тигровым глазом, коричневые туфли-лодочки" loading="lazy">
+            <a class="lk-p" href="https://eu.thefrankieshop.com/products/vivien-faux-fur-scarf-forest-green" target="_blank" rel="noopener" style="left:22%;top:25%"></a>
+            <a class="lk-p" href="https://www.zara.com/us/en/satin-peplum-top-p04764064.html" target="_blank" rel="noopener" style="left:50%;top:52%"></a>
+            <a class="lk-p" href="https://eu.thefrankieshop.com/products/laila-velvet-trousers-deep-green" target="_blank" rel="noopener" style="left:77%;top:22%"></a>
+            <a class="lk-p" href="https://www.modaoperandi.com/women/p/julietta/eclipse-cuff/758565" target="_blank" rel="noopener" style="left:13%;top:57%"></a>
+            <a class="lk-p" href="https://ekonika.ru/product/en00853cn15mustang27s" target="_blank" rel="noopener" style="left:20%;top:78%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://eu.thefrankieshop.com/products/vivien-faux-fur-scarf-forest-green" target="_blank" rel="noopener">Шарф из искусственного меха <span>The Frankie Shop</span><b>175 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/satin-peplum-top-p04764064.html" target="_blank" rel="noopener">Атласный топ с баской <span>Zara</span><b>≈ 46 €</b></a></li>
+            <li><a href="https://eu.thefrankieshop.com/products/laila-velvet-trousers-deep-green" target="_blank" rel="noopener">Бархатные брюки Laila <span>The Frankie Shop</span><b>235 €</b></a></li>
+            <li><a href="https://www.modaoperandi.com/women/p/julietta/eclipse-cuff/758565" target="_blank" rel="noopener">Браслет Eclipse с тигровым глазом <span>Julietta</span><b>≈ 301 €</b></a></li>
+            <li><a href="https://ekonika.ru/product/en00853cn15mustang27s" target="_blank" rel="noopener">Туфли-лодочки Диана <span>Ekonika</span><b>≈ 234 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -572,8 +969,26 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Синий · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p08-w.jpg" alt="Женский образ: жаккардовое пальто, белый топ на бретелях, джинсы со стразами, жемчужный чокер, серебряная заколка, синяя бархатная сумка, серебряные босоножки" loading="lazy">
+            <a class="lk-p" href="https://www.net-a-porter.com/en-gb/shop/product/lie-studio/accessories/hairclips/the-frida-silver-plated-hair-pin/1647597353941907" target="_blank" rel="noopener" style="left:6%;top:20%"></a>
+            <a class="lk-p" href="https://www.thereformation.com/products/stella-coat/1320492BNM.html" target="_blank" rel="noopener" style="left:28%;top:40%"></a>
+            <a class="lk-p" href="https://www.zara.com/us/en/fluid-strappy-top-p07767503.html" target="_blank" rel="noopener" style="left:62%;top:40%"></a>
+            <a class="lk-p" href="https://shop.mango.com/us/en/p/women/jeans/straight/straight-jeans-with-rhinestone-detail/17069107/TS/00" target="_blank" rel="noopener" style="left:85%;top:55%"></a>
+            <a class="lk-p" href="https://www.parfois.com/en/fr/bags/party-bags/velvet-flower-party-bag/254836_BLS.html" target="_blank" rel="noopener" style="left:13%;top:70%"></a>
+            <a class="lk-p" href="https://www.zara.com/us/en/vinyl-heeled-sandals-p13822810.html" target="_blank" rel="noopener" style="left:30%;top:87%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://www.net-a-porter.com/en-gb/shop/product/lie-studio/accessories/hairclips/the-frida-silver-plated-hair-pin/1647597353941907" target="_blank" rel="noopener">Заколка The Frida <span>LIÉ Studio</span><b>200 €</b></a></li>
+            <li><a href="https://www.thereformation.com/products/stella-coat/1320492BNM.html" target="_blank" rel="noopener">Пальто Stella из жаккарда <span>Reformation</span><b>≈ 517 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/fluid-strappy-top-p07767503.html" target="_blank" rel="noopener">Струящийся топ на бретелях <span>Zara</span><b>≈ 43 €</b></a></li>
+            <li><a href="https://shop.mango.com/us/en/p/women/jeans/straight/straight-jeans-with-rhinestone-detail/17069107/TS/00" target="_blank" rel="noopener">Прямые джинсы со стразами <span>Mango</span><b>≈ 130 €</b></a></li>
+            <li><a href="https://www.parfois.com/en/fr/bags/party-bags/velvet-flower-party-bag/254836_BLS.html" target="_blank" rel="noopener">Бархатная сумка-цветок <span>Parfois</span><b>40 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/vinyl-heeled-sandals-p13822810.html" target="_blank" rel="noopener">Виниловые босоножки <span>Zara</span><b>≈ 74 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/sparkly-fabric-choker-necklace-p04548280.html" target="_blank" rel="noopener">Блестящий чокер <span>Zara</span><b>≈ 28 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -586,8 +1001,21 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Синий · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p17-w.jpg" alt="Женский образ: колье с синими камнями, бомбер из экокожи, юбка из меха пони, золотой клатч, синие босоножки" loading="lazy">
+            <a class="lk-p" href="https://cultgaia.com/products/yusra-choker-tide" target="_blank" rel="noopener" style="left:20%;top:15%"></a>
+            <a class="lk-p" href="https://www.zara.com/us/en/faux-leather-bomber-jacket-with-shoulder-pads-p06318247.html" target="_blank" rel="noopener" style="left:60%;top:26%"></a>
+            <a class="lk-p" href="https://www.net-a-porter.com/en-us/shop/product/loulou-de-saison/clothing/midi/debi-calf-hair-midi-skirt/46376663163107447" target="_blank" rel="noopener" style="left:60%;top:66%"></a>
+            <a class="lk-p" href="https://www.farfetch.com/item-38237212.aspx" target="_blank" rel="noopener" style="left:28%;top:88%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://cultgaia.com/products/yusra-choker-tide" target="_blank" rel="noopener">Колье с камнями <span>Cult Gaia</span><b>≈ 288 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/faux-leather-bomber-jacket-with-shoulder-pads-p06318247.html" target="_blank" rel="noopener">Бомбер из экокожи <span>Zara</span><b>≈ 44 €</b></a></li>
+            <li><a href="https://www.net-a-porter.com/en-us/shop/product/loulou-de-saison/clothing/midi/debi-calf-hair-midi-skirt/46376663163107447" target="_blank" rel="noopener">Юбка из меха пони <span>Loulou de Saison</span><b>≈ 726 €</b></a></li>
+            <li><a href="https://www.farfetch.com/item-38237212.aspx" target="_blank" rel="noopener">Босоножки Zia <span>Chloé</span><b>≈ 967 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -600,8 +1028,8 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Фиолетовый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="slots"><div class="slot">Женский образ</div></div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -614,8 +1042,25 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Фиолетовый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p10-w.jpg" alt="Женский образ: серьги с розовыми кристаллами, зелёное бархатное пальто, синяя атласная рубашка, синий клатч, джинсы с бахромой, красные босоножки" loading="lazy">
+            <a class="lk-p" href="https://zarina.ru/catalog/product/zr2612060303-6/" target="_blank" rel="noopener" style="left:24%;top:9%"></a>
+            <a class="lk-p" href="https://www.zara.com/us/en/zw-collection-flowy-velvet-coat-p07296070.html?v1=605816038&amp;v2=2546081" target="_blank" rel="noopener" style="left:27%;top:35%"></a>
+            <a class="lk-p" href="https://www2.hm.com/en_us/productpage.1360508005.html" target="_blank" rel="noopener" style="left:75%;top:30%"></a>
+            <a class="lk-p" href="https://www.thereformation.com/products/inez-clutch/1320481COF.html?dwvar_1320481COF_color=COF" target="_blank" rel="noopener" style="left:25%;top:51%"></a>
+            <a class="lk-p" href="https://www.thereformation.com/products/charlee-low-rise-straight-leg-jeans/1316984ODG.html?dwvar_1316984ODG_color=ODG" target="_blank" rel="noopener" style="left:68%;top:72%"></a>
+            <a class="lk-p" href="https://www.rouje.com/en/products/arlesienne-sandals-uni-vermillon" target="_blank" rel="noopener" style="left:20%;top:88%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://zarina.ru/catalog/product/zr2612060303-6/" target="_blank" rel="noopener">Серьги с кристаллами <span>Zarina</span><b>≈ 18 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/zw-collection-flowy-velvet-coat-p07296070.html?v1=605816038&amp;v2=2546081" target="_blank" rel="noopener">Бархатное пальто <span>Zara</span><b>≈ 231 €</b></a></li>
+            <li><a href="https://www2.hm.com/en_us/productpage.1360508005.html" target="_blank" rel="noopener">Атласная рубашка <span>H&amp;M</span><b>≈ 23 €</b></a></li>
+            <li><a href="https://www.thereformation.com/products/inez-clutch/1320481COF.html?dwvar_1320481COF_color=COF" target="_blank" rel="noopener">Клатч Inez <span>Reformation</span><b>≈ 353 €</b></a></li>
+            <li><a href="https://www.thereformation.com/products/charlee-low-rise-straight-leg-jeans/1316984ODG.html?dwvar_1316984ODG_color=ODG" target="_blank" rel="noopener">Джинсы с бахромой <span>Reformation</span><b>≈ 221 €</b></a></li>
+            <li><a href="https://www.rouje.com/en/products/arlesienne-sandals-uni-vermillon" target="_blank" rel="noopener">Красные босоножки <span>Rouje</span><b>270 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -628,8 +1073,23 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Фиолетовый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p06-w.jpg" alt="Женский образ: чёрный тонкий топ, серебряное колье на шнуре, тёмный платок с бахромой, жёлтые парчовые брюки, бархатный мешочек, чёрные мюли с вышивкой" loading="lazy">
+            <a class="lk-p" href="https://www.cos.com/en-us/women/womenswear/tops/longsleevetops/product/slim-merino-wool-top-black-1325546007" target="_blank" rel="noopener" style="left:28%;top:30%"></a>
+            <a class="lk-p" href="https://www.roops101.com/product/julietta-nova-necklace-16751?v=necklace-63630" target="_blank" rel="noopener" style="left:58%;top:20%"></a>
+            <a class="lk-p" href="https://shop.mango.com/us/en/p/women/scarfs-and-foulards/foulards/devore-velvet-scarf-with-fringes/47081402/99/00" target="_blank" rel="noopener" style="left:82%;top:45%"></a>
+            <a class="lk-p" href="https://www.thereformation.com/products/yoanna-flat-mule/1312774.html" target="_blank" rel="noopener" style="left:40%;top:72%"></a>
+            <a class="lk-p" href="https://www.thereformation.com/products/vida-low-rise-pant/1314838CCF.html" target="_blank" rel="noopener" style="left:68%;top:64%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://www.cos.com/en-us/women/womenswear/tops/longsleevetops/product/slim-merino-wool-top-black-1325546007" target="_blank" rel="noopener">Тонкий топ из мериноса <span>COS</span><b>≈ 74 €</b></a></li>
+            <li><a href="https://www.roops101.com/product/julietta-nova-necklace-16751?v=necklace-63630" target="_blank" rel="noopener">Колье Nova <span>Julietta</span><b>≈ 137 €</b></a></li>
+            <li><a href="https://shop.mango.com/us/en/p/women/scarfs-and-foulards/foulards/devore-velvet-scarf-with-fringes/47081402/99/00" target="_blank" rel="noopener">Бархатный платок с бахромой <span>Mango</span><b>≈ 65 €</b></a></li>
+            <li><a href="https://www.thereformation.com/products/yoanna-flat-mule/1312774.html" target="_blank" rel="noopener">Мюли Yoanna <span>Reformation</span><b>≈ 303 €</b></a></li>
+            <li><a href="https://www.thereformation.com/products/vida-low-rise-pant/1314838CCF.html" target="_blank" rel="noopener">Брюки Vida из парчи <span>Reformation</span><b>≈ 251 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -642,8 +1102,8 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Фиолетовый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="slots"><div class="slot">Женский образ</div></div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -656,8 +1116,8 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Бежевый и коричневый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="slots"><div class="slot">Женский образ</div></div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -670,8 +1130,21 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Бежевый и коричневый · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p18-w.jpg" alt="Женский образ: коричневая атласная куртка, амулет на шнуре, коричневая юбка миди, сумка с орнаментом и кистью, коричневые босоножки" loading="lazy">
+            <a class="lk-p" href="https://eu.thefrankieshop.com/products/baxter-satin-track-jacket-brown" target="_blank" rel="noopener" style="left:28%;top:25%"></a>
+            <a class="lk-p" href="https://ihavevertigo.com/products/bronzite-teardrop-amulet" target="_blank" rel="noopener" style="left:75%;top:24%"></a>
+            <a class="lk-p" href="https://shop.com/products/10987927503181/pouch-with-passementerie-black-and-rust?variantId=55190230499661" target="_blank" rel="noopener" style="left:12%;top:68%"></a>
+            <a class="lk-p" href="https://www.massimodutti.com/it/sandalo-con-tacco-l11638850?pelement=68947128" target="_blank" rel="noopener" style="left:40%;top:79%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://eu.thefrankieshop.com/products/baxter-satin-track-jacket-brown" target="_blank" rel="noopener">Атласная куртка Baxter <span>The Frankie Shop</span><b>415 €</b></a></li>
+            <li><a href="https://ihavevertigo.com/products/bronzite-teardrop-amulet" target="_blank" rel="noopener">Амулет с бронзитом <span>Vertigo</span><b>≈ 648 €</b></a></li>
+            <li><a href="https://shop.com/products/10987927503181/pouch-with-passementerie-black-and-rust?variantId=55190230499661" target="_blank" rel="noopener">Сумка с пассементри <span>Destree</span><b>240 €</b></a></li>
+            <li><a href="https://www.massimodutti.com/it/sandalo-con-tacco-l11638850?pelement=68947128" target="_blank" rel="noopener">Босоножки на каблуке <span>Massimo Dutti</span><b>100 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -684,8 +1157,23 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Серый и чёрный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/p07-w.jpg" alt="Женский образ: меховая накидка, топ с вышивкой бисером, бархатные брюки, серьги с кистями, атласная сумка, туфли металлик" loading="lazy">
+            <a class="lk-p" href="https://eu.thefrankieshop.com/products/loulou-de-saison-zari-shawl-black" target="_blank" rel="noopener" style="left:26%;top:15%"></a>
+            <a class="lk-p" href="https://www.massimodutti.com/it/top-fluido-con-dettaglio-ricamato-l06890399?pelement=66619496" target="_blank" rel="noopener" style="left:44%;top:42%"></a>
+            <a class="lk-p" href="https://www.zara.com/us/en/velvet-balloon-pants-p04391560.html?v1=580475982&amp;v2=2810463" target="_blank" rel="noopener" style="left:72%;top:64%"></a>
+            <a class="lk-p" href="https://www.shopbop.com/favorite-evening-bag-daughter/vp/v=1/1553118816.htm?colorSin=2049373160" target="_blank" rel="noopener" style="left:20%;top:70%"></a>
+            <a class="lk-p" href="https://www.zara.com/us/en/metallic-leather-kitten-heels-p13240810.html?v1=565703969&amp;v2=2419142" target="_blank" rel="noopener" style="left:24%;top:90%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://eu.thefrankieshop.com/products/loulou-de-saison-zari-shawl-black" target="_blank" rel="noopener">Меховая накидка <span>Loulou de Saison</span><b>390 €</b></a></li>
+            <li><a href="https://www.massimodutti.com/it/top-fluido-con-dettaglio-ricamato-l06890399?pelement=66619496" target="_blank" rel="noopener">Топ с вышивкой <span>Massimo Dutti</span><b>60 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/velvet-balloon-pants-p04391560.html?v1=580475982&amp;v2=2810463" target="_blank" rel="noopener">Бархатные брюки <span>Zara</span><b>≈ 55 €</b></a></li>
+            <li><a href="https://www.shopbop.com/favorite-evening-bag-daughter/vp/v=1/1553118816.htm?colorSin=2049373160" target="_blank" rel="noopener">Атласная сумка <span>Favorite Daughter</span><b>≈ 183 €</b></a></li>
+            <li><a href="https://www.zara.com/us/en/metallic-leather-kitten-heels-p13240810.html?v1=565703969&amp;v2=2419142" target="_blank" rel="noopener">Туфли металлик <span>Zara</span><b>≈ 93 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -698,8 +1186,8 @@ h2{
       <div class="pad">
         <a class="back" href="#tones">Оттенки</a>
         <p class="kick">Серый и чёрный · образы</p>
-        <div class="slots"><div class="slot">Женский образ</div><div class="slot">Мужской образ</div></div>
-        <p class="ft">Мила Ушакова</p>
+        <div class="slots"><div class="slot">Женский образ</div></div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
     <!-- /PALITRY -->
@@ -713,10 +1201,18 @@ h2{
         <button class="piece" disabled>Изделие <span>ссылка</span></button>
         <button class="piece" disabled>Изделие <span>ссылка</span></button>
         <button class="piece" disabled>Изделие <span>ссылка</span></button>
-        <p class="ft">Мила Ушакова</p>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
+    <section class="screen" id="men">
+      <div class="pad">
+        <a class="back" href="#nav">Назад</a>
+        <h2>Мужские образы</h2>
+        <div class="slots"><div class="slot">Мужской образ</div></div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
+      </div>
+    </section>
     <section class="screen" id="cats">
       <div class="pad">
         <a class="back" href="#nav">Назад</a>
@@ -727,7 +1223,7 @@ h2{
           <li><a href="#look">Верх</a></li>
           <li><a href="#look">Аксессуары</a></li>
         </ul>
-        <p class="ft">Мила Ушакова</p>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
@@ -738,23 +1234,13 @@ h2{
         <h2>Вечер</h2>
         <p>PT Serif. Тот же шрифт, что в основной системе цвета: заголовки, текст и кнопки.</p>
         <p class="sample-sans">Система цветовых сочетаний. Оттенок, образ, категория.</p>
-        <p class="ft">Мила Ушакова</p>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
 
   </main>
   </div>
 
-  <aside class="side">
-    <p class="pair">Вечер</p>
-    <p class="big">Люстра</p>
-    <p>Заставка и цвет взяты с люстры. Дневная система на сайте не менялась.</p>
-    <p class="pair">Шрифт</p>
-    <p>PT Serif, как в основной системе цвета. Им набраны заголовки, текст и кнопки.</p>
-    <p class="pair">Цвета</p>
-    <p>Ночь #100C09, складка #2A1C14, бархат #3A2419, блик #C4B5A4. Текст #F4EFE8.</p>
-    <p>Один оттенок заполнен как образец. Остальные оттенки, образы и категории пока пустые места.</p>
-  </aside>
 </div>
 <script>
 var menuBtn = document.getElementById('menuBtn');
@@ -768,37 +1254,129 @@ sheet.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', fun
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
 document.body.setAttribute('data-menu-ready', '1');
 
-/* Кинозал: почта покупателя → номер видео Kinescope (/api/access?do=vecher-kino) */
+
+/* Переходы: экран по адресу #id, «Назад» по истории; палитры одного оттенка листаются вбок */
 (function(){
-  var box = document.getElementById('kinoBox'), form = document.getElementById('kinoForm');
-  var inp = document.getElementById('kinoEmail'), btn = document.getElementById('kinoBtn'), msg = document.getElementById('kinoMsg');
-  var KEY = 'vecherKinoEmail', CARE = 'https://t.me/MilaUshakova_ClubBot?start=support';
+  var phone = document.getElementById('phone');
+  var screens = [].slice.call(phone.querySelectorAll('.screen'));
+  var byId = {}; screens.forEach(function(s){ byId[s.id] = s; });
+  phone.classList.add('routed');
+  // группы оттенков: подряд идущие палитры с одним названием
+  var groups = [], cur = null;
+  [].slice.call(phone.querySelectorAll('.screen.pal')).forEach(function(s){
+    var name = (s.querySelector('.pal-top').firstChild.textContent || '').trim();
+    if (!cur || cur.name !== name) { cur = { name: name, ids: [] }; groups.push(cur); }
+    cur.ids.push(s.id); s._g = cur;
+  });
+  groups.forEach(function(g){
+    g.ids.forEach(function(id, i){
+      var s = byId[id], bar = document.createElement('div');
+      bar.className = 'pal-bar';
+      var lkS = byId[id + '-looks'];
+      if (lkS) {
+        var card = document.createElement('div'); card.className = 'card';
+        var fr = document.createElement('div'); fr.className = 'face front';
+        while (s.firstChild) fr.appendChild(s.firstChild);
+        var bk = document.createElement('div'); bk.className = 'face rear';
+        var pd = lkS.querySelector('.pad'); if (pd) bk.appendChild(pd);
+        card.appendChild(fr); card.appendChild(bk); s.appendChild(card);
+        lkS.classList.add('moved');
+        bar.innerHTML = '<div class="seg" role="tablist"><button type="button" class="on" data-f="0">Палитра</button><button type="button" data-f="1">Образ</button></div>';
+        bar.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ flip(s, b.getAttribute('data-f') === '1'); }); });
+      }
+      s.appendChild(bar);
+      if (g.ids.length > 1) {
+        var pill = document.createElement('div'); pill.className = 'pal-pill';
+        pill.innerHTML = (i > 0 ? '<a href="#' + g.ids[i-1] + '" aria-label="Предыдущая палитра">‹</a>' : '<span class="off">‹</span>')
+          + '<b>Палитра ' + (i + 1) + ' из ' + g.ids.length + '</b>'
+          + (i < g.ids.length - 1 ? '<a href="#' + g.ids[i+1] + '" aria-label="Следующая палитра">›</a>' : '<span class="off">›</span>');
+        s.appendChild(pill);
+        if (i > 0) s.insertAdjacentHTML('beforeend', '<a class="pal-arr prev" href="#' + g.ids[i-1] + '" aria-label="Предыдущая палитра">‹</a>');
+        if (i < g.ids.length - 1) s.insertAdjacentHTML('beforeend', '<a class="pal-arr next" href="#' + g.ids[i+1] + '" aria-label="Следующая палитра">›</a>');
+      }
+      var lk = byId[id + '-looks']; if (lk) { var b = lk.querySelector('.back'); if (b) { b.href = '#' + id; b.textContent = '‹ Палитра'; } }
+    });
+  });
+  function flip(s, on){
+    s.classList.toggle('flipped', on);
+    s.querySelectorAll('.seg button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-f') === '1') === on); });
+    var bk = s.querySelector('.face.rear'); if (bk && on) bk.scrollTop = 0;
+  }
+  var bar = document.getElementById('topbar'), back = document.getElementById('tbBack');
+  function parentOf(id){
+    var s = byId[id];
+    if (s && s._g) return 'tones';
+    if (/-looks$/.test(id)) return id.replace(/-looks$/, '');
+    if (id === 'cover') return null;
+    return 'cover';
+  }
+  function show(){
+    var id = (location.hash || '').slice(1);
+    var wantFlip = false;
+    if (/-looks$/.test(id) && byId[id.replace(/-looks$/, '')] && byId[id.replace(/-looks$/, '')].querySelector('.card')) { id = id.replace(/-looks$/, ''); wantFlip = true; }
+    if (!byId[id] || id === 'type' || id === 'nav') id = 'cover';
+    if (byId[id] && byId[id].querySelector('.card')) flip(byId[id], wantFlip);
+    var HOME = { cover: 1, welcome: 1, about: 1, nav: 1 };
+    screens.forEach(function(s){ s.classList.toggle('on', s.id === id || (id === 'cover' && !!HOME[s.id])); });
+    phone.scrollTop = 0;
+    var par = parentOf(id);
+    bar.classList.toggle('on', id !== 'cover');
+    back.style.visibility = par ? 'visible' : 'hidden';
+    back.textContent = par === 'tones' ? '‹ Оттенки' : '‹ Назад';
+    back.setAttribute('href', '#' + (par || 'cover'));
+    document.body.classList.toggle('on-pal', !!(byId[id] && byId[id]._g));
+  }
+  window.addEventListener('hashchange', show); show();
+  document.getElementById('coverHint').addEventListener('click', function(){ byId.nav.scrollIntoView({ behavior: 'smooth' }); });
+  function step(d){
+    var s = byId[(location.hash || '').slice(1)]; if (!s || !s._g || s.classList.contains('flipped')) return;
+    var ids = s._g.ids, i = ids.indexOf(s.id) + d;
+    if (i >= 0 && i < ids.length) location.replace('#' + ids[i]);
+  }
+  var x0 = null, y0 = null;
+  phone.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  phone.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+})();
+/* Кинозал: лекция по ответу входа (gate.js → window.vecherAccess / событие vecher-access) */
+(function(){
+  var box = document.getElementById('kinoBox');
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function player(d){
-    var v = d.video;
-    box.innerHTML = (v
+  function render(d){
+    var v = d && d.video;
+    box.innerHTML = v
       ? '<div class="kino-player"><iframe src="https://kinescope.io/embed/' + encodeURIComponent(v.id) + '" title="' + esc(v.title || 'Винтаж') + '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write" allowfullscreen></iframe></div>'
-      : '<p class="lead">Лекция появится здесь совсем скоро. Почта уже запомнена: просто вернитесь в Кинозал.</p>') +
-      '<p class="kino-note">Вход по почте ' + esc(d.email) + '<br><button type="button" id="kinoOut">Другая почта</button></p>';
-    document.getElementById('kinoOut').addEventListener('click', function(){ try { localStorage.removeItem(KEY); } catch(e){} location.reload(); });
+      : '<div class="kino-player"><img src="kino-vintage.jpg" alt="Vintage. За что мы платим?" onerror="this.onerror=null;this.src=\'cover-lustra.jpg\'"><span class="kino-soon">Лекция появится здесь совсем скоро</span></div>';
   }
-  function check(email, quiet){
-    btn.disabled = true; if (!quiet) msg.textContent = 'Проверяем…';
-    return fetch('/api/access?do=vecher-kino', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        btn.disabled = false;
-        if (d.ok) { try { localStorage.setItem(KEY, d.email); } catch(e){} player(d); return; }
-        if (quiet) { try { localStorage.removeItem(KEY); } catch(e){} return; }
-        msg.innerHTML = d.error === 'email' ? 'Проверьте, правильно ли написана почта.'
-          : d.error === 'limit' ? 'Слишком много попыток. Попробуйте через час или напишите в <a href="' + CARE + '" target="_blank" rel="noopener">Службу заботы</a>.'
-          : 'Этой почты нет среди покупателей «Вечера». Проверьте почту, с которой оплачивали, или напишите в <a href="' + CARE + '" target="_blank" rel="noopener">Службу заботы</a>.';
-      })
-      .catch(function(){ btn.disabled = false; if (!quiet) msg.textContent = 'Нет связи. Попробуйте ещё раз.'; });
-  }
-  form.addEventListener('submit', function(e){ e.preventDefault(); var v = inp.value.trim(); if (v) check(v); else msg.textContent = 'Введите почту.'; });
-  var saved = null; try { saved = localStorage.getItem(KEY); } catch(e){}
-  if (saved) { inp.value = saved; check(saved, true); }
+  if (window.vecherAccess) render(window.vecherAccess);
+  document.addEventListener('vecher-access', function(e){ render(e.detail); });
+})();
+
+/* Точки на образах */
+(function(){
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  document.querySelectorAll('.lk').forEach(function(lk){
+    var box = lk.querySelector('.lk-img'), tip = null, cur = null;
+    function hide(){ if (tip) { tip.remove(); tip = null; } cur = null; }
+    box.querySelectorAll('.lk-p').forEach(function(dot){
+      var li = null; lk.querySelectorAll('.lk-list a').forEach(function(a){ if (a.getAttribute('href') === dot.getAttribute('href')) li = a; });
+      var name = li ? li.childNodes[0].textContent.trim() : '', brand = li && li.querySelector('span') ? li.querySelector('span').textContent : '', price = li && li.querySelector('b') ? li.querySelector('b').textContent : '';
+      dot.setAttribute('aria-label', name + (brand ? ', ' + brand : '') + (price ? ', ' + price : ''));
+      dot.addEventListener('click', function(e){
+        if (cur === dot) { hide(); return; }
+        e.preventDefault(); hide(); cur = dot;
+        tip = document.createElement('div'); tip.className = 'lk-tip' + (parseFloat(dot.style.left) > 55 ? ' left' : '');
+        tip.style.left = dot.style.left; tip.style.top = dot.style.top;
+        tip.innerHTML = '<b>' + esc(name) + (price ? '<i>' + esc(price) + '</i>' : '') + '</b><span>' + esc(brand) + '</span><em>Открыть ›</em>';
+        box.appendChild(tip);
+      });
+    });
+    document.addEventListener('click', function(e){ if (cur && !box.contains(e.target)) hide(); });
+  });
 })();
 </script>
 </body>
