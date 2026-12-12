@@ -416,6 +416,8 @@ body.on-pal .care{display:none}
 .lk-list span{color:var(--mist);font-size:13px;white-space:nowrap}
 .lk-list b{white-space:nowrap;margin-left:auto;font-weight:400;color:var(--sheen);font-size:14px}
 .lk-list a:hover{color:var(--sheen)}
+.lk-more{margin:22px 0 0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mist)}
+.lk-more+.lk-list{margin-top:6px}
 .lk+.slots{grid-template-columns:1fr 1fr}
 /* Переворот карточки: палитра / образ */
 .pal{perspective:1800px}
@@ -993,6 +995,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
             <a class="lk-p" href="https://shop.mango.com/us/en/p/women/jeans/straight/straight-jeans-with-rhinestone-detail/17069107/TS/00" target="_blank" rel="noopener" style="left:85%;top:55%"></a>
             <a class="lk-p" href="https://www.parfois.com/en/fr/bags/party-bags/velvet-flower-party-bag/254836_BLS.html" target="_blank" rel="noopener" style="left:13%;top:70%"></a>
             <a class="lk-p" href="https://www.zara.com/us/en/vinyl-heeled-sandals-p13822810.html" target="_blank" rel="noopener" style="left:30%;top:87%"></a>
+            <a class="lk-p" href="https://www.zara.com/us/en/sparkly-fabric-choker-necklace-p04548280.html" target="_blank" rel="noopener" style="left:82%;top:17%"></a>
           </div>
           <ul class="lk-list">
             <li><a href="https://www.net-a-porter.com/en-gb/shop/product/lie-studio/accessories/hairclips/the-frida-silver-plated-hair-pin/1647597353941907" target="_blank" rel="noopener">Заколка The Frida <span>LIÉ Studio</span><b>200 €</b></a></li>
@@ -1429,6 +1432,15 @@ document.body.setAttribute('data-menu-ready', '1');
 (function(){
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   document.querySelectorAll('.lk').forEach(function(lk){
+    var ul = lk.querySelector('.lk-list'), onImg = {};
+    lk.querySelectorAll('.lk-img .lk-p').forEach(function(d){ onImg[d.getAttribute('href')] = 1; });
+    var extra = [].slice.call(ul.children).filter(function(li){ var a = li.querySelector('a'); return a && !onImg[a.getAttribute('href')]; });
+    if (extra.length && extra.length < ul.children.length) {
+      var h = document.createElement('p'); h.className = 'lk-more'; h.textContent = 'Ещё к образу';
+      var ul2 = document.createElement('ul'); ul2.className = 'lk-list';
+      extra.forEach(function(li){ ul2.appendChild(li); });
+      ul.parentNode.insertBefore(h, ul.nextSibling); h.parentNode.insertBefore(ul2, h.nextSibling);
+    }
     var box = lk.querySelector('.lk-img'), tip = null, cur = null;
     function hide(){ if (tip) { tip.remove(); tip = null; } cur = null; }
     box.querySelectorAll('.lk-p').forEach(function(dot){
