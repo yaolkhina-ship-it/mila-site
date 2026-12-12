@@ -419,6 +419,11 @@ body.on-pal .care{display:none}
 .pal .face.rear{transform:rotateY(180deg);background:var(--night);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .pal .face.rear .pad{min-height:100%;padding-bottom:130px}
 .pal.flipped::after,.pal.flipped .pal-arr,.pal.flipped .pal-dots{display:none}
+.pal .face.front{visibility:visible;transition:visibility 0s linear .35s}
+.pal.flipped .face.front{visibility:hidden}
+.pal .face.rear{visibility:hidden;transition:visibility 0s linear .35s}
+.pal.flipped .face.rear{visibility:visible}
+.pal .face.front *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .screen.moved{display:none!important}
 .seg{display:flex;border:1px solid rgba(244,239,232,.55);background:rgba(16,12,9,.55);box-shadow:0 6px 24px rgba(0,0,0,.45)}
 .pal.flipped .seg{background:var(--night)}
@@ -632,11 +637,13 @@ body.on-pal .care{display:none}
         <p class="kick">Розовый · образы</p>
         <div class="lk">
           <div class="lk-img"><img src="looks/p01-w.jpg" alt="Женский образ: жаккардовое пальто, атласная сумка, золотые босоножки" loading="lazy">
+            <a class="lk-p" href="https://www.massimodutti.com/it/en/geometric-crystal-dangle-earrings-l04605858?pelement=63571578&amp;utm_source=tradedoubler&amp;utm_medium=affiliates_community&amp;utm_campaign=MD_PER_ALWAYSON_TRADEDOUBLER_US_AFFILIATES_MIX_MIX_MIX_3444791&amp;utm_term=3444791&amp;utm_content=AON_Community" target="_blank" rel="noopener" style="left:11%;top:21%">60 €</a>
             <a class="lk-p" href="https://shop.com/products/15456279658595/pinch-waist-coat-navy-jacquard?fromShop=true&amp;im_ref=UBwUmkSE3xyZRD3wi6zxEWIoUkrWQB0GbXe0Sk0&amp;sharedid=statement-outerwear-trend&amp;irpid=1305159&amp;utm_source=marketing--affiliate&amp;utm_campaign=49633&amp;utm_content=1305159--statement-outerwear-trend&amp;_forward_params=2&amp;_smtype=3&amp;irgwc=1&amp;afsrc=1" target="_blank" rel="noopener" style="left:86%;top:9%">$690</a>
             <a class="lk-p" href="https://www.zara.com/us/en/satin-mini-bag-p03921230.html?v1=596601631" target="_blank" rel="noopener" style="left:84%;top:66%">$35.90</a>
             <a class="lk-p" href="https://www.zara.com/us/en/patent-effect-heeled-sandals-p12372510.html?v1=554807541&amp;v2=2419986" target="_blank" rel="noopener" style="left:56%;top:92%">$49.90</a>
           </div>
           <ul class="lk-list">
+            <li><a href="https://www.massimodutti.com/it/en/geometric-crystal-dangle-earrings-l04605858?pelement=63571578&amp;utm_source=tradedoubler&amp;utm_medium=affiliates_community&amp;utm_campaign=MD_PER_ALWAYSON_TRADEDOUBLER_US_AFFILIATES_MIX_MIX_MIX_3444791&amp;utm_term=3444791&amp;utm_content=AON_Community" target="_blank" rel="noopener">Серьги с кристаллами <span>Massimo Dutti</span><b>60 €</b></a></li>
             <li><a href="https://shop.com/products/15456279658595/pinch-waist-coat-navy-jacquard?fromShop=true&amp;im_ref=UBwUmkSE3xyZRD3wi6zxEWIoUkrWQB0GbXe0Sk0&amp;sharedid=statement-outerwear-trend&amp;irpid=1305159&amp;utm_source=marketing--affiliate&amp;utm_campaign=49633&amp;utm_content=1305159--statement-outerwear-trend&amp;_forward_params=2&amp;_smtype=3&amp;irgwc=1&amp;afsrc=1" target="_blank" rel="noopener">Жаккардовое пальто <span>Chan Luu</span><b>$690</b></a></li>
             <li><a href="https://www.zara.com/us/en/satin-mini-bag-p03921230.html?v1=596601631" target="_blank" rel="noopener">Атласная сумка <span>Zara</span><b>$35.90</b></a></li>
             <li><a href="https://www.zara.com/us/en/patent-effect-heeled-sandals-p12372510.html?v1=554807541&amp;v2=2419986" target="_blank" rel="noopener">Золотые босоножки <span>Zara</span><b>$49.90</b></a></li>
