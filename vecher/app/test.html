@@ -337,6 +337,63 @@ body.on-pal .care{display:none}
 
 /* Главная: заставка с люстрой, под ней разделы (12.12) */
 .phone.routed #nav.on .pad{padding-top:40px}
+
+/* ===== Журнальные страницы: О Миле, Письмо, Как пользоваться, Разделы ===== */
+.oval{position:relative;display:inline-block;padding:14px 26px;margin:0 0 22px -6px}
+.oval svg{position:absolute;inset:-6px -10px;width:calc(100% + 20px);height:calc(100% + 12px);overflow:visible;pointer-events:none}
+.oval svg path{fill:none;stroke:var(--sheen);stroke-width:1;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.oval h2{margin:0;font-style:italic}
+
+.mag-about{background:var(--velvet)}
+.mag-about .ph{position:relative;margin:0 0 0;height:58vh;max-height:470px;min-height:320px;
+  background:#0B0603 url(/guide/about-photo.jpg) center 22%/cover no-repeat;filter:grayscale(1) contrast(1.05)}
+.mag-about .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,36,25,0) 55%,var(--velvet))}
+.mag-about .ttl{position:absolute;left:24px;bottom:-14px;z-index:1;font-size:58px;line-height:.9;font-style:italic;font-weight:400;color:var(--paper)}
+.mag-about .ttl span{display:block;padding-left:56px}
+.mag-about .pad{padding-top:44px!important}
+.mag-about .role{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sheen);margin-bottom:16px}
+.mag-about p{color:var(--mist);font-size:15px;line-height:1.6;margin-bottom:12px}
+.mag-about .creds{list-style:none;margin:6px 0 4px}
+.mag-about .creds li{padding:11px 0 11px 22px;border-top:1px solid var(--line);color:var(--paper);font-size:15px;line-height:1.45;position:relative}
+.mag-about .creds li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:1px;background:var(--sheen)}
+.mag-about .creds li:last-child{border-bottom:1px solid var(--line)}
+.mag-about .soc{margin-top:16px;font-size:13px;letter-spacing:.06em;color:var(--mist);line-height:1.8}
+.mag-about .soc b{font-weight:400;color:var(--paper)}
+
+.mag-letter{background:var(--paper);color:#2A1C14}
+.mag-letter .ph{position:relative;margin:76px 26px 0;height:300px;background:#0B0603 url(../evening/martini.jpg) center 40%/cover no-repeat}
+.mag-letter .big{position:absolute;right:-12px;bottom:-34px;font-size:118px;line-height:1;font-style:italic;color:var(--velvet)}
+.mag-letter .pad{padding-top:0!important}
+.mag-letter .hi{font-size:28px;font-style:italic;margin:0 0 18px;color:var(--velvet);line-height:1}
+.mag-letter .cap{display:inline-block;font-size:128px;line-height:.8;margin:-58px 2px 0 -4px;vertical-align:baseline;color:var(--velvet)}
+.mag-letter p{font-size:15px;line-height:1.62;margin-bottom:12px;color:#3A2A20}
+.mag-letter .sign{margin-top:10px;text-align:right;font-style:italic;font-size:19px;color:var(--velvet)}
+.mag-letter .ft{color:#7A6658}
+
+.mag-use{background:#0B0603 url(../evening/sequins.jpg) center/cover no-repeat}
+.mag-use::before{content:"";position:absolute;inset:0;background:rgba(16,12,9,.35);pointer-events:none}
+.mag-use .pad{position:relative;z-index:1}
+.mag-use .oval h2{color:var(--paper)}
+.mag-use .box{background:rgba(58,36,25,.93);padding:22px 20px 8px 14px;border:1px solid rgba(196,181,164,.25)}
+.num{list-style:none}
+.num li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;margin-bottom:20px;color:var(--mist);font-size:14.5px;line-height:1.5}
+.num li b{color:var(--paper);font-weight:400}
+.num .n{position:relative;width:46px;height:46px;display:grid;place-items:center;font-size:24px;font-style:italic;color:var(--paper)}
+.num .n svg{position:absolute;inset:-4px;width:54px;height:54px;overflow:visible}
+.num .n path{fill:none;stroke:var(--sheen);stroke-width:1;stroke-linecap:round}
+.num li:nth-child(even){transform:translateX(10px)}
+
+.mag-nav .pad{padding-bottom:0!important}
+.toc{list-style:none;counter-reset:t;margin-top:4px}
+.toc a{display:flex;align-items:baseline;gap:8px;padding:12px 0;font-size:17px;color:var(--paper)}
+.toc a:hover{color:var(--sheen)}
+.toc .no{font-size:12px;letter-spacing:.12em;color:var(--sheen);min-width:22px}
+.toc .dots{flex:1;border-bottom:1px dotted rgba(196,181,164,.55);transform:translateY(-4px);min-width:20px}
+.toc small{font-size:12px;letter-spacing:.06em;color:var(--mist);white-space:nowrap}
+.mag-nav .ill{margin:22px -42px 0 -26px;height:260px;background:#0B0603 url(cover-lustra.jpg) center 30%/cover no-repeat;position:relative}
+.mag-nav .ill::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--night),rgba(16,12,9,0) 45%)}
+.mag-nav .ft{position:absolute;left:26px;bottom:22px;padding:0;z-index:1}
+.phone.routed #nav.on .pad{padding-top:76px}
 </style>
 </head>
 <body>
@@ -354,6 +411,7 @@ body.on-pal .care{display:none}
     <a href="#kino">Лекция</a>
     <a href="#look">Образы</a>
     <a href="#cats">Категории</a>
+    <a href="#about">О Миле</a>
     <a href="#use">Как пользоваться</a>
     <a class="sheet-care" href="https://t.me/MilaUshakova_ClubBot?start=support" target="_blank" rel="noopener">Служба заботы</a>
   </nav>
@@ -368,29 +426,61 @@ body.on-pal .care{display:none}
       </div>
     </section>
 
-    <section class="screen" id="use">
+
+    <section class="screen mag-about" id="about">
+      <div class="ph"><p class="ttl">Мила<span>Ушакова</span></p></div>
       <div class="pad">
-        <h2>Как пользоваться</h2>
-        <ol class="steps">
-          <li><b>1.</b> Сохраните на экран телефона и открывайте иконкой. В Safari: «Поделиться», затем «На экран Домой». В Chrome: меню, затем «Добавить на главный экран».</li>
-          <li><b>2.</b> Разделы открываются кнопками. Вернуться можно кнопкой «Назад» вверху слева, на главную ведёт надпись «Вечер».</li>
-          <li><b>3.</b> На фото образа нажимайте на точку у изделия. Откроется страница, где его можно купить.</li>
-          <li><b>4.</b> «Цветовые сочетания» разбиты по оттенкам. Палитры одного оттенка листайте вбок, под каждой есть её образы.</li>
-        </ol>
+        <p class="role">Персональный стилист</p>
+        <p>Персональный стилист и аналитик моды. Более 7 лет работаю с клиентами по всему миру, помогая выстраивать стиль, который отражает личность, образ жизни и внутреннее состояние.</p>
+        <ul class="creds">
+          <li>Приглашённый редактор Vogue, L'Officiel и No Chaser.</li>
+          <li>Аккредитованный стилист недель моды: Paris, Milan, Copenhagen, Yerevan.</li>
+          <li>Автор методики «Психология. Стиль. География».</li>
+        </ul>
+        <p class="soc"><b>Telegram:</b> «Утренний смузи»<br><b>Instagram:</b> @milaushakovva</p>
         <p class="ft">Мила Ушакова</p>
       </div>
     </section>
 
-    <section class="screen" id="nav">
+    <section class="screen mag-letter" id="welcome">
+      <div class="ph"></div>
       <div class="pad">
-        <h2>Разделы</h2>
-        <ul class="rows">
-          <li><a href="#tones">Цветовые сочетания <small>по оттенкам</small></a></li>
-          <li><a href="#kino">Лекция <small>«Винтаж»</small></a></li>
-          <li><a href="#look">Образы <small>пока пусто</small></a></li>
-          <li><a href="#cats">Категории <small>обувь, сумки, верх</small></a></li>
-          <li><a href="#use">Как пользоваться <small>коротко</small></a></li>
+        <p class="hi"><span class="cap">Д</span>обро пожаловать!</p>
+        <p>Этот материал появился после глубокого изучения цвета и его влияния на восприятие внешности и выбор одежды. Перед вами цветовые палитры и примеры образов, которые помогут понять, какие оттенки поддерживают ваше настроение, задачи и образ жизни. Рекомендации как для женщин, так и для мужчин.</p>
+        <p>Для меня важно, чтобы гардероб был живым, отражал вашу энергию, характер и внутреннее состояние.</p>
+        <p>Надеюсь, этот материал вдохновит вас, а выбранные образы органично станут частью вашего гардероба.</p>
+        <p class="sign">Мила &amp; Команда</p>
+        <p class="ft">Мила Ушакова</p>
+      </div>
+    </section>
+
+    <section class="screen mag-use" id="use">
+      <div class="pad">
+        <div class="oval"><svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M150 6C108-2 30 6 10 26 -6 44 30 66 104 64 176 62 204 42 192 24 182 10 150 4 118 6"/></svg><h2>Как пользоваться</h2></div>
+        <div class="box"><ol class="num">
+          <li><span class="n"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M38 6C24 0 6 8 4 26 2 44 18 52 30 50 46 48 52 34 49 22 47 12 40 6 30 5"/></svg>1</span><span>Сохраните на экран телефона и открывайте иконкой. В Safari: «Поделиться», затем «На экран Домой». В Chrome: меню, затем «Добавить на главный экран».</span></li>
+          <li><span class="n"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M38 6C24 0 6 8 4 26 2 44 18 52 30 50 46 48 52 34 49 22 47 12 40 6 30 5"/></svg>2</span><span>Разделы открываются кнопками. Вернуться можно кнопкой «Назад» вверху слева, на главную ведёт надпись «Вечер».</span></li>
+          <li><span class="n"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M38 6C24 0 6 8 4 26 2 44 18 52 30 50 46 48 52 34 49 22 47 12 40 6 30 5"/></svg>3</span><span>На фото образа нажимайте на точку у изделия. Откроется страница, где его можно купить.</span></li>
+          <li><span class="n"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M38 6C24 0 6 8 4 26 2 44 18 52 30 50 46 48 52 34 49 22 47 12 40 6 30 5"/></svg>4</span><span>«Цветовые сочетания» разбиты по оттенкам. Палитры одного оттенка листайте вбок, под каждой есть её образы.</span></li>
+          <li><span class="n"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M38 6C24 0 6 8 4 26 2 44 18 52 30 50 46 48 52 34 49 22 47 12 40 6 30 5"/></svg>5</span><span>Если вы не планируете покупать именно эту вещь, используйте образы как источник вдохновения и подберите аналог в своём ценовом сегменте.</span></li>
+          <li><span class="n"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M38 6C24 0 6 8 4 26 2 44 18 52 30 50 46 48 52 34 49 22 47 12 40 6 30 5"/></svg>6</span><span>Этот материал предназначен для личного использования. Передача третьим лицам и перепродажа запрещены.</span></li>
+        </ol></div>
+        <p class="ft">Мила Ушакова</p>
+      </div>
+    </section>
+
+    <section class="screen mag-nav" id="nav">
+      <div class="pad">
+        <div class="oval"><svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M150 6C108-2 30 6 10 26 -6 44 30 66 104 64 176 62 204 42 192 24 182 10 150 4 118 6"/></svg><h2>Разделы</h2></div>
+        <ul class="toc">
+          <li><a href="#tones"><span class="no">01</span>Цветовые сочетания<i class="dots"></i><small>по оттенкам</small></a></li>
+          <li><a href="#kino"><span class="no">02</span>Лекция<i class="dots"></i><small>«Винтаж»</small></a></li>
+          <li><a href="#look"><span class="no">03</span>Образы<i class="dots"></i><small>пока пусто</small></a></li>
+          <li><a href="#cats"><span class="no">04</span>Категории<i class="dots"></i><small>обувь, сумки</small></a></li>
+          <li><a href="#about"><span class="no">05</span>О Миле<i class="dots"></i><small>и письмо</small></a></li>
+          <li><a href="#use"><span class="no">06</span>Как пользоваться<i class="dots"></i><small>коротко</small></a></li>
         </ul>
+        <div class="ill"></div>
         <p class="ft">Мила Ушакова</p>
       </div>
     </section>
@@ -832,7 +922,8 @@ document.body.setAttribute('data-menu-ready', '1');
   function show(){
     var id = (location.hash || '').slice(1);
     if (!byId[id] || id === 'type' || id === 'nav') id = 'cover';
-    screens.forEach(function(s){ s.classList.toggle('on', s.id === id || (id === 'cover' && s.id === 'nav')); });
+    var HOME = { cover: 1, about: 1, welcome: 1, use: 1, nav: 1 };
+    screens.forEach(function(s){ s.classList.toggle('on', s.id === id || (id === 'cover' && HOME[s.id]) || (id === 'about' && s.id === 'welcome')); });
     phone.scrollTop = 0;
     var par = parentOf(id);
     bar.classList.toggle('on', id !== 'cover');
