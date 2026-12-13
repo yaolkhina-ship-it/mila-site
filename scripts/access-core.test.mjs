@@ -100,7 +100,7 @@ test('кодов в час не больше лимита', async () => {
 test('сессия: подделка и истёкшая не проходят', () => {
   const t = A.makeSession('a@b.ru', 'sec', NOW);
   assert.equal(A.readSession(t, 'sec', NOW), 'a@b.ru'); assert.equal(A.readSession(t, 'other', NOW), null);
-  assert.equal(A.readSession(t + 'x', 'sec', NOW), null); assert.equal(A.readSession(t, 'sec', new Date('2027-01-01T00:00:00Z')), null);
+  assert.equal(A.readSession(t + 'x', 'sec', NOW), null); assert.equal(A.readSession(t, 'sec', new Date('2028-01-01T00:00:00Z')), null);
   const body = Buffer.from(JSON.stringify({ e: 'evil@b.ru', x: 9e15 })).toString('base64url');
   assert.equal(A.readSession(body + '.' + crypto.randomBytes(32).toString('base64url'), 'sec', NOW), null);
 });
@@ -190,10 +190,10 @@ test('renewSession: свежий токен не трогаем, старый п
   const t0 = new Date('2026-11-06T10:00:00Z');
   const v = await verifyCode(store, 'r@b.ru', code, SECRET, t0);
   assert.equal(await renewSession(store, v.session, SECRET, new Date(t0.getTime() + 3600e3)), null);
-  const later = new Date(t0.getTime() + 20 * 864e5);
+  const later = new Date(t0.getTime() + 200 * 864e5);
   const fresh = await renewSession(store, v.session, SECRET, later);
   assert.ok(fresh);
-  const far = new Date(t0.getTime() + 45 * 864e5); // старый токен уже истёк бы
+  const far = new Date(t0.getTime() + 400 * 864e5); // старый токен уже истёк бы
   assert.equal((await currentSession(store, v.session, SECRET, far)).email, null);
   assert.equal((await currentSession(store, fresh, SECRET, far)).email, 'r@b.ru');
   // три входа с других устройств вытесняют это
@@ -202,7 +202,7 @@ test('renewSession: свежий токен не трогаем, старый п
   assert.equal(await renewSession(store, 'мусор', SECRET, later), null);
 });
 
-test('вход без кода: только почта из списка и только с активным доступом', async () => {
+test('вход без кода: любая почта, но только с активным доступом', async () => {
   const { directLogin, readSession } = await import('../lib/access-core.mjs');
   const m = new Map();
   const store = { getJson: async (k) => (m.has(k) ? JSON.parse(m.get(k)) : null), setJson: async (k, v) => m.set(k, JSON.stringify(v)), del: async (k) => m.delete(k) };
@@ -214,7 +214,8 @@ test('вход без кода: только почта из списка и т�
   assert.equal(readSession(r.session, 's', now), 'lanakravtsovaprof@mail.ru');
   assert.ok(m.has('sid:lanakravtsovaprof@mail.ru'));
   m.set('acc:other@mail.ru', JSON.stringify({ tier: 'base', until: '2027-05-06T00:00:00Z' }));
-  assert.equal((await directLogin(store, 'other@mail.ru', 's', now)).ok, false); // остальные по коду
+  assert.equal((await directLogin(store, 'other@mail.ru', 's', now)).ok, true); // 13.12: все по почте
+  assert.equal((await directLogin(store, 'nobody@mail.ru', 's', now)).error, 'no-access');
 });
 
 test('личная ссылка входа: верный секрет и активный доступ', async () => {

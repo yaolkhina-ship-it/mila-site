@@ -58,7 +58,7 @@ footer{padding:18px 16px calc(24px + env(safe-area-inset-bottom));text-align:cen
 
   <section id="login">
     <p class="tip" id="appNote" hidden>Вы в приложении Системы. Войдите один раз, дальше она будет открываться сразу.</p>
-    <form id="f1"><p>Введите почту, которую указали при оплате. На неё придёт код.</p><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="Почта" required aria-label="Почта"><button>Получить код</button></form>
+    <form id="f1"><p>Введите почту, которую указали при оплате. Это нужно сделать один раз.</p><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="Почта" required aria-label="Почта"><button>Войти</button></form>
     <form id="f2" hidden><p id="sent"></p><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" required aria-label="Код из письма"><button>Войти</button><button type="button" class="link" id="back">Другая почта или новый код</button></form>
     <div id="msg" role="alert"></div>
     <p class="tip" id="showInst" hidden><a href="#" id="showInstA">Как поставить Систему на экран телефона</a></p>
@@ -84,7 +84,7 @@ fetch('/api/access?do=me',{credentials:'same-origin'}).then(function(r){return r
 function post(a,b){return fetch('/api/access?do='+a,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.text().then(function(t){var j;try{j=JSON.parse(t||'{}')}catch(e){throw new Error('bad-json')}j.status=r.status;return j})})}
 function say(t){$('msg').textContent=t||''}
 function fail(){say('Сейчас не получилось. Попробуйте ещё раз или напишите в поддержку.')}
-$('f1').onsubmit=function(e){e.preventDefault();say('');var b=this.querySelector('button');b.disabled=true;post('code',{email:$('email').value}).then(function(r){b.disabled=false;if(r.ok&&r.direct)return location.replace(NEXT);if(!r.ok)return say(r.error==='bad-email'?'Проверьте почту.':'Сейчас не получилось. Попробуйте ещё раз.');$('sent').textContent='Если на '+$('email').value.trim()+' есть оплата, мы отправили код. Проверьте и папку «Спам».';$('f1').hidden=true;$('f2').hidden=false;$('code').focus()}).catch(function(){b.disabled=false;fail()})};
+$('f1').onsubmit=function(e){e.preventDefault();say('');var b=this.querySelector('button');b.disabled=true;post('code',{email:$('email').value}).then(function(r){b.disabled=false;if(r.ok&&r.direct)return location.replace(NEXT);if(!r.ok)return say(r.error==='bad-email'?'Проверьте почту.':r.error==='no-access'?'На эту почту не нашли оплату. Проверьте, ту ли почту вы указали при оплате, или напишите в Telegram @YanaOlkhina.':'Сейчас не получилось. Попробуйте ещё раз.');$('sent').textContent='Если на '+$('email').value.trim()+' есть оплата, мы отправили код. Проверьте и папку «Спам».';$('f1').hidden=true;$('f2').hidden=false;$('code').focus()}).catch(function(){b.disabled=false;fail()})};
 $('f2').onsubmit=function(e){e.preventDefault();say('');var b=this.querySelector('button');b.disabled=true;post('verify',{email:$('email').value,code:$('code').value}).then(function(r){b.disabled=false;if(r.ok)return location.replace(NEXT);$('code').value='';say(r.error==='wrong'&&r.left>0?'Код не подошёл. Осталось попыток: '+r.left+'.':'Код больше не действует. Запросите новый.')}).catch(function(){b.disabled=false;fail()})};
 $('back').onclick=function(){say('');$('f2').hidden=true;$('f1').hidden=false};
 

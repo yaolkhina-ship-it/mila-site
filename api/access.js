@@ -1,4 +1,4 @@
-// Вход по почте и коду, проверка доступа.
+// Вход по почте (с 13.12 без кода), проверка доступа.
 // POST /api/access?do=gift-status|gift-open {token}: подарочная ссылка
 // POST /api/access?do=vecher-kino {email}: Кинозал «Вечера»
 // POST /api/access?do=vecher-lava {t, email}: покупатель Lava пришёл по ссылке из продукта «Вечер»
@@ -95,8 +95,7 @@ export default async function handler(req, res) {
     if (action === 'code') {
       const d = await directLogin(store, body.email, secret);
       if (d.ok) { setCookie(res, d.session, SESSION_DAYS * 86400); return res.status(200).json({ ok: true, direct: true }); }
-      const r = await requestCode(store, body.email, secret, sendCode);
-      return res.status(r.ok ? 200 : 400).json(r);
+      return res.status(400).json({ ok: false, error: d.error || 'no-access' });
     }
     if (action === 'verify') {
       const r = await verifyCode(store, body.email, body.code, secret);

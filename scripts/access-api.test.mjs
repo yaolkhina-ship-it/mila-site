@@ -52,19 +52,18 @@ test('форма multipart тоже читается', async () => {
   const r = mkRes(); await hook(hookReq(raw, { 'content-type': `multipart/form-data; boundary=${b}`, sign: signVariants(d, 'ps')[0] }), r);
   assert.equal(r.code, 200); assert.equal(JSON.parse(redis.get('acc:olga@mail.ru')).tier, 'base');
 });
-test('вход: код, проверка, cookie и тариф', async () => {
-  let r = mkRes(); await access({ method: 'POST', query: { do: 'code' }, body: { email: 'anna@mail.ru' }, headers: {} }, r); assert.equal(r.code, 200);
-  const code = mails.at(-1).subject.match(/\d{6}/)[0];
-  r = mkRes(); await access({ method: 'POST', query: { do: 'verify' }, body: { email: 'anna@mail.ru', code: '000000' === code ? '111111' : '000000' }, headers: {} }, r); assert.equal(r.code, 401);
-  r = mkRes(); await access({ method: 'POST', query: { do: 'verify' }, body: { email: 'anna@mail.ru', code }, headers: {} }, r); assert.equal(r.code, 200);
-  const ck = r.h['Set-Cookie']; assert.match(ck, /HttpOnly/); assert.match(ck, /Secure/);
+test('вход по одной почте: без кода, cookie на год и тариф', async () => {
+  const n = mails.length;
+  let r = mkRes(); await access({ method: 'POST', query: { do: 'code' }, body: { email: 'Anna@mail.ru ' }, headers: {} }, r);
+  assert.equal(r.code, 200); assert.equal(r.out.direct, true); assert.equal(mails.length, n);
+  const ck = r.h['Set-Cookie']; assert.match(ck, /HttpOnly/); assert.match(ck, /Secure/); assert.match(ck, /Max-Age=31536000/);
   r = mkRes(); await access({ method: 'GET', query: { do: 'me' }, headers: { cookie: ck.split(';')[0] } }, r);
   assert.equal(r.out.signedIn, true); assert.equal(r.out.tier, 'premium'); assert.equal(r.out.active, true);
 });
-test('без входа тариф не виден, чужая почта кода не получает', async () => {
+test('без входа тариф не виден, почта без оплаты не входит', async () => {
   let r = mkRes(); await access({ method: 'GET', query: { do: 'me' }, headers: {} }, r); assert.equal(r.out.signedIn, false);
   const n = mails.length; r = mkRes(); await access({ method: 'POST', query: { do: 'code' }, body: { email: 'stranger@mail.ru' }, headers: {} }, r);
-  assert.equal(r.code, 200); assert.equal(mails.length, n);
+  assert.equal(r.code, 400); assert.equal(r.out.error, 'no-access'); assert.equal(r.h['Set-Cookie'], undefined); assert.equal(mails.length, n);
 });
 test('видео: идентификаторы получает только премиум', async () => {
   redis.set('videos', JSON.stringify({ watch: 'W1', perfume: 'P1' }));
