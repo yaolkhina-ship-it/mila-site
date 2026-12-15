@@ -144,6 +144,10 @@
     {
       "src": "site-chrome.js",
       "use": "@vercel/static"
+    },
+    {
+      "src": "api/daily-report.js",
+      "use": "@vercel/node"
     }
   ],
   "headers": [
@@ -197,6 +201,10 @@
     {
       "src": "/api/predzapis",
       "dest": "/api/predzapis.js"
+    },
+    {
+      "src": "/api/daily-report",
+      "dest": "/api/daily-report.js"
     },
     {
       "src": "/api/prodamus-webhook",
@@ -459,6 +467,12 @@
     {
       "src": "/(.*)",
       "dest": "/$1.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/daily-report",
+      "schedule": "0 7 * * *"
     }
   ]
 }

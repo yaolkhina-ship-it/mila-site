@@ -79,6 +79,11 @@ export default async function handler(req, res) {
     console.warn('prodamus: signature mismatch');
     return res.status(401).send('signature incorrect');
   }
+  // 15.12: каждая успешная оплата в журнал продаж (Внутренняя система, отчёт в 10:00). Ошибка журнала не мешает выдаче доступа.
+  if (String(signed.payment_status || data.payment_status || '').toLowerCase() === 'success') {
+    try { const L = await import('../lib/sales-log.mjs'); await L.recordSale(url, token, L.saleFromProdamus(signed.products ? signed : data)); }
+    catch (e) { console.error('prodamus: sales log failed'); }
+  }
   // Подарочный сертификат: до «Вечера» и имиджа, иначе доступ получил бы плательщик, а не получатель.
   const C = await import('../lib/certificates.mjs');
   const certId = C.prodamusCertId(signed);
