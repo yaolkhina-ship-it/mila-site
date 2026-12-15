@@ -214,7 +214,7 @@
     h += ctaBlock().replace('class="a-cta"', 'class="a-cta h-club"');
     var inst = instBlock();
     if (inst) h += '<details class="h-inst"><summary>' + t('Установить на телефон', 'Put it on your phone') + '<i>›</i></summary>' + inst.slice(inst.indexOf('<div class="a-inst"')) + '</details>';
-    h += '<div class="a-empty" style="font-size:11px;line-height:1.8"><a href="' + H + '#/more" style="color:inherit">' + t('Все разделы', 'All sections') + '</a> · <a href="/oferta" style="color:inherit">' + t('Договор оферты', 'Offer') + '</a> · <a href="/privacy" style="color:inherit">' + t('Политика конфиденциальности', 'Privacy') + '</a> · <a href="https://t.me/MilaUshakova_ClubBot?start=support" target="_blank" rel="noopener" style="color:inherit">' + t('Поддержка', 'Support') + '</a><br>© 2026 · ИП Ольхина Я.Ф., ИНН 222411003828, ОГРНИП 326220200112474</div>';
+    h += '<div class="a-empty" style="font-size:11px;line-height:1.8"><a href="' + H + '#/more" style="color:inherit">' + t('Все разделы', 'All sections') + '</a> · <a href="/moi/" style="color:inherit">' + t('Все мои продукты', 'All my products') + '</a> · <a href="/oferta" style="color:inherit">' + t('Договор оферты', 'Offer') + '</a> · <a href="/privacy" style="color:inherit">' + t('Политика конфиденциальности', 'Privacy') + '</a> · <a href="https://t.me/MilaUshakova_ClubBot?start=support" target="_blank" rel="noopener" style="color:inherit">' + t('Поддержка', 'Support') + '</a><br>© 2026 · ИП Ольхина Я.Ф., ИНН 222411003828, ОГРНИП 326220200112474</div>';
     return h;
   };
   /* лента вдохновения: сначала палитра на весь экран, из неё переход к образу */
@@ -309,6 +309,7 @@
   V.more = function () {
     var row = function (href, t, n) { return '<a href="' + (href.charAt(0) === '#' ? H + href : href) + '"><span class="t">' + esc(t) + '</span><span class="n">' + (n || '') + ' ›</span></a>'; };
     return top('#/', t('Ещё', 'More')) + '<h1 class="a-h">' + t('Ещё', 'More') + '</h1>' +
+      '<div class="a-list">' + row('/moi/?go=vecher', t('Система «Вечер»', 'Vecher system')) + row('/moi/?go=image', t('Система имиджа', 'Image system')) + row('/moi/?go=club', t('Клуб «В моём стиле»', 'The club')) + row('/moi/', t('Все мои продукты', 'All my products')) + '</div>' +
       '<div class="a-list">' + PAGES.map(function (p) { return row('#/page/' + p[0], pn(p[1])); }).join('') + '</div>' +
       ctaBlock() + instBlock() +
       '<div class="a-sec"><b>' + t('Промо от брендов', 'Brand offers') + '</b></div><div class="a-list">' + promos.map(function (p) { return row('#/page/' + p.id, navText[p.id] || p.id); }).join('') + '</div>' +

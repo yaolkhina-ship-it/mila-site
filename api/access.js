@@ -2,6 +2,7 @@
 // POST /api/access?do=gift-status|gift-open {token}: подарочная ссылка
 // POST /api/access?do=vecher-kino {email}: Кинозал «Вечера»
 // POST /api/access?do=vecher-lava {t, email}: покупатель Lava пришёл по ссылке из продукта «Вечер»
+// POST /api/access?do=moi {email} · GET do=moi: «Все мои продукты» (/moi)
 // POST /api/access?do=code {email} · POST /api/access?do=verify {email, code} · POST /api/access?do=logout · GET /api/access?do=me
 
 async function sendCode(email, code) {
@@ -68,6 +69,18 @@ export default async function handler(req, res) {
       const a = email ? await getAccess(store, email) : { active: false };
       if (!a.active) return res.status(200).json({ signedIn: !!email, active: false });
       return res.status(200).json({ signedIn: true, active: true, id: MASTER_DRIVE_ID });
+    }
+    // 15.12: «Все мои продукты». GET: по входу в Имидж (cookie); POST {email}: почта без кода, как в «Вечере».
+    if (action === 'moi') {
+      const { moiStatus } = await import('../lib/moi.mjs');
+      let email = body.email;
+      if (req.method === 'GET') email = (await currentSession(store, cookieOf(req), secret)).email;
+      else {
+        const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+        if (ip && (await store.incrExpire('rl:moi:' + ip, 3600)) > 30) return res.status(429).json({ ok: false, error: 'limit' });
+      }
+      if (!email) return res.status(200).json({ ok: false, error: 'signed-out' });
+      return res.status(200).json(await moiStatus(store, email));
     }
     if (req.method !== 'POST') return res.status(405).json({ ok: false });
     // 12.12: Кинозал «Вечера» — почта покупателя без кода, отдаём номер видео Kinescope

@@ -222,6 +222,7 @@
       "src": "/vhod/?",
       "dest": "/vhod.html"
     },
+    { "src": "/moi/?", "dest": "/moi.html" },
     {
       "src": "/dostup/?",
       "dest": "/dostup.html"

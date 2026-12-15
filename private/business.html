@@ -219,6 +219,7 @@ body.en .goal b{font-size:18px}
 .sheet .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sheet .quick button{text-align:center !important;border:1px solid var(--ink);padding:12px 6px;font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase}
 .sheet .quick button.on{background:var(--ink);color:var(--paper)}
+.sheet .quick a.help.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .sheet .quick a.help{grid-column:1/-1;display:block;text-align:center;background:var(--ink);color:var(--paper);padding:13px 6px;font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
 /* 06.11 «На экран телефона»: шаги из guide/image-install.js */
 .ii-steps{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--ink)}
@@ -1839,6 +1840,10 @@ function openMenu(){
     (canSex('w') ? '<button data-sex="w"' + (st.sex !== 'm' ? ' class="on"' : '') + '>' + t('Для женщин','For women') + '</button>' : '') +
     (canSex('m') ? '<button data-sex="m"' + (st.sex === 'm' ? ' class="on"' : '') + '>' + t('Для мужчин','For men') + '</button>' : '') +
     (!canSex('m') && ACC_BUY_M ? '<button data-addm="1">' + t('Для мужчин · доплата','For men · add-on') + '</button>' : '') +
+    '<a class="help alt" href="/moi/?go=color">' + t('Система цветовых сочетаний','Colour system') + '</a>' +
+    '<a class="help alt" href="/moi/?go=vecher">' + t('Система «Вечер»','Vecher system') + '</a>' +
+    '<a class="help alt" href="/moi/?go=club">' + t('Клуб «В моём стиле»','The club') + '</a>' +
+    '<a class="help alt" href="/moi/">' + t('Все мои продукты','All my products') + '</a>' +
     '<a class="help" href="https://t.me/YanaOlkhina" target="_blank" rel="noopener">' + t('По всем вопросам · Telegram','Questions · Telegram') + '</a>' +
     (fromSys ? '<button data-sys="1" style="grid-column:1/-1">' + t('← В Систему цветовых сочетаний','← Colour system') + '</button>' : '') + '</div>' +
     ENV.map(function(e, i){ return '<h3><span>' + L(e.n) + '</span><i>' + e.r + '</i></h3>' + e.s.map(function(x){ n++;

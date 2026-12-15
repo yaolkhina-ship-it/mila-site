@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F2EE">
+<title>Мои продукты · Мила Ушакова</title>
+<!-- 15.12.2026: «Все мои продукты». Почта один раз → всё купленное в одном месте.
+     Продукты открываются по своим прежним адресам; почту передаём им сами (Вечер: localStorage vecherEmail, Имидж: вход do=code). -->
+<style>
+@font-face{font-family:'PT Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/vecher/app/fonts/pt-serif-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'PT Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/vecher/app/fonts/pt-serif-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+:root{--paper:#F4F2EE;--ink:#151311;--soft:#6B635B;--rule:#DCD6CE;--gold:#B08F57}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'PT Serif',Georgia,serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.w{max-width:520px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 22px 40px}
+.k{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft);text-align:center}
+h1{font-weight:400;font-size:clamp(34px,10vw,46px);line-height:1.05;text-align:center;margin:14px 0 8px}
+.sub{text-align:center;color:var(--soft);font-size:15px;line-height:1.5;margin:0}
+.r{width:48px;height:1px;background:var(--gold);margin:22px auto}
+form{margin:8px auto 0;max-width:360px;text-align:center}
+input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink);font:inherit;font-size:18px;padding:12px 0;text-align:center;border-radius:0;outline:none;color:var(--ink)}
+input::placeholder{color:#9A9189}
+button,.btn{display:block;width:100%;margin-top:20px;padding:15px 0;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-size:12px;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;text-align:center;text-decoration:none}
+button:disabled{opacity:.5}
+.m{min-height:3em;margin-top:14px;font-size:14px;line-height:1.5;color:var(--soft)}
+.m a{color:var(--gold)}
+.me{text-align:center;font-size:14px;color:var(--soft);margin:0 0 4px}
+.me button{display:inline;width:auto;margin:0 0 0 6px;padding:0;border:0;background:none;color:var(--gold);font-size:14px;letter-spacing:0;text-transform:none;text-decoration:underline}
+.sec{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft);margin:30px 0 12px;display:flex;align-items:center;gap:12px}
+.sec:after{content:"";flex:1;height:1px;background:var(--rule)}
+.t{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;color:var(--ink);font:inherit;letter-spacing:0;text-transform:none;margin:0}
+.t img{width:104px;height:130px;object-fit:cover;display:block;background:#E8E3DC}
+.t b{display:block;font-weight:400;font-size:20px;line-height:1.2}
+.t small{display:block;margin-top:6px;font-size:13px;line-height:1.45;color:var(--soft)}
+.t .go{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:2px}
+.t.off{opacity:.92}
+.t.off .go{border-color:var(--rule);color:var(--soft)}
+.docs{margin-top:36px;text-align:center;font-size:11px;line-height:1.9;color:var(--soft)}
+.docs a{color:inherit}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="k">Мила Ушакова</div>
+  <h1>Мои продукты</h1>
+  <p class="sub">Все ваши системы и материалы в одном месте</p>
+  <div class="r"></div>
+
+  <form id="f" novalidate hidden>
+    <p class="sub" style="margin-bottom:6px">Введите почту, с которой покупали</p>
+    <input type="email" id="e" placeholder="Ваша почта" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
+    <button type="submit" id="b">Войти</button>
+    <p class="m" id="msg" role="status"></p>
+  </form>
+
+  <div id="list" hidden>
+    <p class="me"><span id="who"></span><button type="button" id="out">сменить почту</button></p>
+    <div class="sec" id="secMine">Мои</div><div id="mine"></div>
+    <div class="sec" id="secMore">Ещё у Милы</div><div id="more"></div>
+  </div>
+
+  <div class="docs"><a href="/oferta">Договор оферты</a> · <a href="/privacy">Политика конфиденциальности</a> · <a href="https://t.me/MilaUshakova_ClubBot?start=support" target="_blank" rel="noopener">Служба заботы</a><br>© 2026 · ИП Ольхина Я.Ф.</div>
+</div>
+<script>
+(function(){
+  var KEY = 'msEmail', CARE = 'https://t.me/MilaUshakova_ClubBot?start=support';
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var dmy = function(iso){ var d = new Date(iso); return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear(); };
+  var email = null;
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function tile(o){
+    return '<a class="t' + (o.off ? ' off' : '') + '" href="' + o.href + '"' + (o.ext ? ' target="_blank" rel="noopener"' : '') + (o.act ? ' data-act="' + o.act + '"' : '') + '>' +
+      '<img src="' + o.img + '" alt="" loading="lazy"><span><b>' + o.name + '</b><small>' + o.note + '</small><span class="go">' + o.go + '</span></span></a>';
+  }
+
+  function render(r){
+    var p = r.products, mine = [], more = [];
+    var C = { name: 'Система цветовых сочетаний', img: '/guide/palitry/01.jpg' };
+    if (p.color.owned) mine.push(tile({ name: C.name, img: C.img, note: 'Палитры, образы, тренды', go: 'Открыть', href: '/guide' }));
+    else more.push(tile({ name: C.name, img: C.img, note: 'Палитры и готовые образы на каждый день', go: 'Подробнее', href: '/color-guide', off: 1 }));
+
+    var V = { name: 'Система «Вечер»', img: '/vecher/app/cover-lustra.jpg' };
+    if (p.vecher.owned) mine.push(tile({ name: V.name, img: V.img, note: 'Вечерние сочетания и Кинозал', go: 'Открыть', href: '/vecher/app/', act: 'vecher' }));
+    else more.push(tile({ name: V.name, img: V.img, note: 'Вечерние образы для женщин и мужчин', go: 'Подробнее', href: '/vecher/', off: 1 }));
+
+    var I = { name: 'Система имиджа', img: '/guide/home/image.webp' }, im = p.image;
+    if (im.active) mine.push(tile({ name: I.name, img: I.img, note: (im.tier === 'premium' ? 'Премиум' : 'База') + ' · доступ до ' + dmy(im.until), go: 'Открыть', href: '/guide/business', act: 'image' }));
+    else if (im.owned) mine.push(tile({ name: I.name, img: I.img, note: 'Доступ закончился ' + dmy(im.until), go: 'Продлить', href: '/image', off: 1 }));
+    else more.push(tile({ name: I.name, img: I.img, note: 'Образ под ситуацию и цель', go: 'Подробнее', href: '/image', off: 1 }));
+
+    var K = { name: 'Клуб «В моём стиле»', img: '/club-og.jpg' }, cl = p.club;
+    if (cl.owned && cl.active) mine.push(tile({ name: K.name, img: K.img, note: 'Материалы клуба в Telegram' + (cl.until ? ' · до ' + dmy(cl.until) : ''), go: 'Открыть', href: 'https://t.me/MilaUshakova_ClubBot?start=materials', ext: 1 }));
+    else more.push(tile({ name: K.name, img: K.img, note: cl.owned ? 'Ваше резидентство закончилось ' + dmy(cl.until) : 'Закрытое сообщество Милы', go: cl.owned ? 'Вернуться в клуб' : 'Подробнее', href: 'https://t.me/MilaUshakova_ClubBot?start=club', ext: 1, off: 1 }));
+
+    if (p.lectures && p.lectures.length) mine.push(tile({ name: p.lectures.length > 1 ? 'Лекции' : esc(p.lectures[0]), img: '/guide/home/mila.webp', note: p.lectures.length > 1 ? p.lectures.map(esc).join(', ') : 'Запись лекции', go: 'Смотреть', href: 'https://t.me/MilaUshakova_ClubBot?start=efir', ext: 1 }));
+
+    $('who').textContent = r.email;
+    $('mine').innerHTML = mine.join('') || '<p class="sub">Покупок на этой почте пока нет.</p>';
+    $('more').innerHTML = more.join(''); $('secMore').hidden = !more.length;
+    $('f').hidden = true; $('list').hidden = false;
+  }
+
+  function ask(e){
+    return fetch('/api/access?do=moi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: e }) }).then(function(r){ return r.json(); });
+  }
+  function showForm(){ $('list').hidden = true; $('f').hidden = false; }
+  // ?go=color|vecher|image|club: переход из меню любого приложения. Есть продукт → сам продукт, нет → страница продажи.
+  var GO = (new URLSearchParams(location.search).get('go') || '').toLowerCase();
+  var SALE = { color: '/color-guide', vecher: '/vecher/', image: '/image', club: 'https://t.me/MilaUshakova_ClubBot?start=club' };
+  function route(r){
+    var p = r.products, to = SALE[GO];
+    if (GO === 'color' && p.color.owned) to = '/guide';
+    if (GO === 'vecher' && p.vecher.owned) { ls('vecherEmail', r.email); to = '/vecher/app/'; }
+    if (GO === 'club' && p.club.owned && p.club.active) to = 'https://t.me/MilaUshakova_ClubBot?start=materials';
+    if (GO === 'image' && p.image.active) return imageIn(r.email, '/guide/business');
+    if (GO === 'image' && p.image.owned) to = '/image';
+    location.replace(to);
+  }
+  function imageIn(e, href){
+    return fetch('/api/access?do=me', { credentials: 'same-origin' }).then(function(r){ return r.json(); }).then(function(m){
+      if (m.signedIn && m.email === e) return;
+      return fetch('/api/access?do=code', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: e }) });
+    }).then(function(){ location.replace(href); }, function(){ location.replace(href); });
+  }
+  function ok(r){ email = r.email; ls(KEY, r.email); if (SALE[GO]) { route(r); return; } render(r); }
+
+  $('f').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var v = $('e').value.trim(), msg = $('msg'), b = $('b');
+    if (!v) { msg.textContent = 'Введите почту.'; return; }
+    b.disabled = true; msg.textContent = 'Проверяем…';
+    ask(v).then(function(r){
+      b.disabled = false;
+      if (r.ok) { msg.textContent = ''; ok(r); return; }
+      if (r.error === 'not-buyer' && SALE[GO]) { location.replace(SALE[GO]); return; }
+      msg.innerHTML = r.error === 'email' ? 'Проверьте, правильно ли написана почта.'
+        : r.error === 'limit' ? 'Слишком много попыток. Попробуйте через час или напишите в <a href="' + CARE + '" target="_blank" rel="noopener">Службу заботы</a>.'
+        : 'Покупок на этой почте не нашли. Проверьте почту, с которой оплачивали, или напишите в <a href="' + CARE + '" target="_blank" rel="noopener">Службу заботы</a>.';
+    }).catch(function(){ b.disabled = false; msg.textContent = 'Нет связи. Попробуйте ещё раз.'; });
+  });
+  $('out').addEventListener('click', function(){ ls(KEY, null); email = null; $('e').value = ''; showForm(); $('e').focus(); });
+
+  // Переход в продукт сразу с этой почтой, без повторного ввода
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest && ev.target.closest('a[data-act]'); if (!a || !email) return;
+    if (a.dataset.act === 'vecher') { ls('vecherEmail', email); return; }
+    if (a.dataset.act === 'image') {
+      ev.preventDefault(); imageIn(email, a.href);
+    }
+  });
+
+  var NAMES = { color: 'Систему цветовых сочетаний', vecher: 'Систему «Вечер»', image: 'Систему имиджа', club: 'Клуб' };
+  if (SALE[GO]) document.querySelector('#f .sub').textContent = 'Чтобы открыть ' + NAMES[GO] + ', введите почту, с которой покупали';
+  // Почту берём из прошлых входов: эта страница, «Вечер», Имидж (cookie)
+  var saved = ls(KEY) || ls('vecherEmail') || ls('vecherKinoEmail');
+  if (saved) { ask(saved).then(function(r){ if (r.ok) ok(r); else showForm(); }, showForm); return; }
+  fetch('/api/access?do=moi', { credentials: 'same-origin' }).then(function(r){ return r.json(); }).then(function(r){ if (r.ok) ok(r); else showForm(); }, showForm);
+})();
+</script>
+</body>
+</html>
