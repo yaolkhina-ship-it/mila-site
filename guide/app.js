@@ -206,6 +206,7 @@
     h += '<div class="h-me"><a class="m" href="' + H + '#/page/p1"><img src="home/mila.webp" alt=""><span><b>' + t('Мила Ушакова', 'Mila Ushakova') + '</b><small>' + t('Персональный стилист и аналитик моды', 'Personal stylist and fashion analyst') + '</small></span><i>›</i></a><nav>' +
       [['page/p2', t('О Системе', 'About the system')], ['page/p3', t('Как пользоваться', 'How to use it')], ['page/p6', t('Рекомендации на сезон', 'Notes for the season')], ['tools', t('Инструменты', 'Tools')], ['page/p_bonus', t('Бонус: промокоды партнёров', 'Bonus: partner codes')]].map(function (r) {
         return '<a href="' + H + '#/' + r[0] + '">' + r[1] + '<i>›</i></a>'; }).join('') + '</nav></div>';
+    h += '<a class="h-moi" href="/moi/">' + t('Все мои продукты', 'All my products') + '<i>›</i></a>';
     h += newsBar() + eveBlock();
     h += '<div class="a-sec"><b>' + t('Тренды', 'Trends') + (trends.some(function (tr) { return tr.isNew; }) ? '<em class="a-soon">' + t('новинка', 'new') + '</em>' : '') + '</b><a href="' + H + '#/trends">' + t('все', 'all') + ' ' + trends.length + '</a></div><div class="a-row">' + trends.map(function (tr) {
       return '<a class="a-tc" href="' + H + '#/trend/' + tr.slug + '"><img loading="lazy" src="home/' + esc(tr.slug) + '.webp" data-c="' + esc(tr.cover) + '" onerror="this.onerror=null;this.src=this.dataset.c" alt=""><span>' + esc(tr.name) + '</span></a>';

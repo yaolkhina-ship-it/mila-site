@@ -1834,7 +1834,7 @@ document.getElementById('dBack').addEventListener('click', function(){
 var sheet = document.getElementById('sheet');
 function openMenu(){
   var n = 0; sheet.dataset.k = 'menu';
-  sheet.innerHTML = '<div class="grab"></div><div class="quick"><button data-go="cover">' + t('Обложка','Cover') + '</button><button data-go="about">' + t('О проекте','About') + '</button><button data-go="intro">' + t('О Системе','The system') + '</button><button data-go="tariffs">' + t('Тарифы','For companies') + '</button><button data-go="videos">' + t('Видео','Video') + '</button><button data-go="books">' + t('Книжная полка','The shelf') + '</button>' +
+  sheet.innerHTML = '<div class="grab"></div><div class="quick"><a class="help" href="/moi/">' + t('Все мои продукты','All my products') + '</a><button data-go="cover">' + t('Обложка','Cover') + '</button><button data-go="about">' + t('О проекте','About') + '</button><button data-go="intro">' + t('О Системе','The system') + '</button><button data-go="tariffs">' + t('Тарифы','For companies') + '</button><button data-go="videos">' + t('Видео','Video') + '</button><button data-go="books">' + t('Книжная полка','The shelf') + '</button>' +
     (st.sex === 'm' ? '<button data-go="memo">' + t('Памятка','The guide') + '</button>' : '') +
     (window.ImgInstall && ImgInstall.mode === 'app' ? '' : '<button data-go="install" style="grid-column:1/-1">' + t('На экран телефона','On your phone') + '</button>') +
     (canSex('w') ? '<button data-sex="w"' + (st.sex !== 'm' ? ' class="on"' : '') + '>' + t('Для женщин','For women') + '</button>' : '') +
@@ -1843,7 +1843,6 @@ function openMenu(){
     '<a class="help alt" href="/moi/?go=color">' + t('Система цветовых сочетаний','Colour system') + '</a>' +
     '<a class="help alt" href="/moi/?go=vecher">' + t('Система «Вечер»','Vecher system') + '</a>' +
     '<a class="help alt" href="/moi/?go=club">' + t('Клуб «В моём стиле»','The club') + '</a>' +
-    '<a class="help alt" href="/moi/">' + t('Все мои продукты','All my products') + '</a>' +
     '<a class="help" href="https://t.me/YanaOlkhina" target="_blank" rel="noopener">' + t('По всем вопросам · Telegram','Questions · Telegram') + '</a>' +
     (fromSys ? '<button data-sys="1" style="grid-column:1/-1">' + t('← В Систему цветовых сочетаний','← Colour system') + '</button>' : '') + '</div>' +
     ENV.map(function(e, i){ return '<h3><span>' + L(e.n) + '</span><i>' + e.r + '</i></h3>' + e.s.map(function(x){ n++;

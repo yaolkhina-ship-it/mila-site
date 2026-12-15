@@ -313,3 +313,7 @@ html.feed .a-top-pal{flex:0 0 auto;}
 .h-inst summary{display:flex;justify-content:space-between;align-items:center;min-height:50px;margin:0 20px;border-bottom:.5px solid rgba(201,169,110,.35);font-size:15px;cursor:pointer;list-style:none;}
 .h-inst[open] summary i{transform:rotate(90deg);}
 .h-inst .a-inst{padding-top:12px;}
+
+/* 15.12: «Все мои продукты» на главной */
+.h-moi{display:flex;align-items:center;justify-content:space-between;margin:14px 20px 4px;padding:14px 16px;border:1px solid var(--gold2);color:var(--deep);text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.h-moi i{font-style:normal;color:var(--gold2);font-size:16px;letter-spacing:0}
