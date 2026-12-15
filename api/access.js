@@ -82,6 +82,15 @@ export default async function handler(req, res) {
       if (!email) return res.status(200).json({ ok: false, error: 'signed-out' });
       return res.status(200).json(await moiStatus(store, email));
     }
+    // 15.12: Система цвета по почте покупки (без кода): только покупатели «Система цветовых сочетаний» и штаб
+    if (action === 'color' && req.method === 'POST') {
+      const { moiStatus } = await import('../lib/moi.mjs');
+      const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+      if (ip && (await store.incrExpire('rl:color:' + ip, 3600)) > 30) return res.status(429).json({ ok: false, error: 'limit' });
+      const r = await moiStatus(store, body.email);
+      if (r.error === 'email') return res.status(200).json({ ok: false, error: 'email' });
+      return res.status(200).json(r.ok && r.products.color.owned ? { ok: true, email: r.email } : { ok: false, error: 'not-buyer' });
+    }
     if (req.method !== 'POST') return res.status(405).json({ ok: false });
     // 12.12: Кинозал «Вечера» — почта покупателя без кода, отдаём номер видео Kinescope
     if (action === 'vecher-lava') {

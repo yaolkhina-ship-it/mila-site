@@ -64,7 +64,10 @@
     },
     {
       "src": "api/access.js",
-      "use": "@vercel/node"
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": "team/data.json"
+      }
     },
     {
       "src": "api/image-gate.js",

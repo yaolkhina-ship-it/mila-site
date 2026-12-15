@@ -82,7 +82,7 @@ button:disabled{opacity:.5}
   function render(r){
     var p = r.products, mine = [], more = [];
     var C = { name: 'Система цветовых сочетаний', img: '/guide/palitry/01.jpg' };
-    if (p.color.owned) mine.push(tile({ name: C.name, img: C.img, note: 'Палитры, образы, тренды', go: 'Открыть', href: '/guide' }));
+    if (p.color.owned) mine.push(tile({ name: C.name, img: C.img, note: 'Палитры, образы, тренды', go: 'Открыть', href: '/guide', act: 'color' }));
     else more.push(tile({ name: C.name, img: C.img, note: 'Палитры и готовые образы на каждый день', go: 'Подробнее', href: '/color-guide', off: 1 }));
 
     var V = { name: 'Система «Вечер»', img: '/vecher/app/cover-lustra.jpg' };
@@ -115,7 +115,7 @@ button:disabled{opacity:.5}
   var SALE = { color: '/color-guide', vecher: '/vecher/', image: '/image', club: 'https://t.me/MilaUshakova_ClubBot?start=club' };
   function route(r){
     var p = r.products, to = SALE[GO];
-    if (GO === 'color' && p.color.owned) to = '/guide';
+    if (GO === 'color' && p.color.owned) { ls('colorEmail', r.email); to = '/guide'; }
     if (GO === 'vecher' && p.vecher.owned) { ls('vecherEmail', r.email); to = '/vecher/app/'; }
     if (GO === 'club' && p.club.owned && p.club.active) to = 'https://t.me/MilaUshakova_ClubBot?start=materials';
     if (GO === 'image' && p.image.active) return imageIn(r.email, '/guide/business');
@@ -150,6 +150,7 @@ button:disabled{opacity:.5}
   document.addEventListener('click', function(ev){
     var a = ev.target.closest && ev.target.closest('a[data-act]'); if (!a || !email) return;
     if (a.dataset.act === 'vecher') { ls('vecherEmail', email); return; }
+    if (a.dataset.act === 'color') { ls('colorEmail', email); return; }
     if (a.dataset.act === 'image') {
       ev.preventDefault(); imageIn(email, a.href);
     }
