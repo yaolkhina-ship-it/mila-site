@@ -4,7 +4,20 @@
 (function(){
   if (window.__lavaBuy) return; window.__lavaBuy = 1;
   var MAP = { '7999e143-b412-4ca9-a18f-6aef972cc5ea': ['color', 'Система цветовых сочетаний'], 'ab157579-523f-4f1e-b33c-91f8b9a86658': ['vecher', 'Система цвета «Вечер»'] };
-  var PRICE = { RUB: '1 990 ₽', EUR: '22,29 €', USD: '23,88 $' };
+  // Система имиджа: product id Lava → [ключ в lib/lava-pay.mjs, название, цены]
+  function P(r, e, u){ return { RUB: r + ' ₽', EUR: e + ' €', USD: u + ' $' }; }
+  var IMG = {
+    'ef73997a-5603-436d-8726-ae86a67b2583': ['image-w-base', 'Система имиджа · База', P('7 000', '78,40', '84')],
+    '76c4e26c-9a25-447a-8ae0-5645d9a7e497': ['image-w-premium', 'Система имиджа · Премиум', P('9 900', '110,88', '118,80')],
+    '09f05e42-0d4e-47d4-ae9a-d66bf8c23f89': ['image-m-base', 'Система имиджа для мужчин · База', P('7 000', '78,40', '84')],
+    'ba398140-3202-47d8-9066-dd8e24871bfd': ['image-m-premium', 'Система имиджа для мужчин · Премиум', P('9 900', '110,88', '118,80')],
+    '8be68173-83fc-41e2-b817-892f516a3796': ['image-wm-base', 'Система имиджа для двоих · База', P('11 900', '133,28', '142,80')],
+    '81ce4efa-3c48-4df5-b73d-62111c8bbd13': ['image-wm-premium', 'Система имиджа для двоих · Премиум', P('15 900', '178,08', '190,80')],
+    '845dafbd-579a-4344-9e23-b600a55d61c1': ['image-addon-base', 'Мужская версия · доплата к Базе', P('4 900', '54,88', '58,80')],
+    'f6cd752b-53fa-41a7-ad96-6a40b2159511': ['image-addon-premium', 'Мужская версия · доплата к Премиуму', P('6 000', '67,20', '72')]
+  };
+  for (var k in IMG) MAP[k] = IMG[k];
+  var PRICE0 = P('1 990', '22,29', '23,88');
   var CARE = 'https://t.me/MilaUshakova_ClubBot?start=support';
   function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var css = '#lvb{position:fixed;inset:0;z-index:2147483600;background:rgba(10,10,10,.72);display:flex;align-items:center;justify-content:center;padding:20px;font-family:"PT Serif",Georgia,serif;font-style:normal}' +
@@ -22,14 +35,15 @@
     '#lvb .go:disabled{opacity:.5}' +
     '#lvb .n{font-size:13px;line-height:1.5;color:#666;margin:14px 0 0;min-height:1.5em}' +
     '#lvb .n a{color:#8a6d3b}';
-  function open(prod, name, href){
+  function open(prod, name, href, prices){
+    var PRICE = prices || PRICE0;
     if (document.getElementById('lvb')) return;
     if (!document.getElementById('lvbcss')) { var st = document.createElement('style'); st.id = 'lvbcss'; st.textContent = css; document.head.appendChild(st); }
     var cur = 'RUB', el = document.createElement('div'); el.id = 'lvb';
     el.innerHTML = '<form class="bx" novalidate><button type="button" class="x" aria-label="Закрыть">×</button><div class="k">Мила Ушакова</div><h3></h3><p class="pr"></p>' +
       '<div class="cur"><button type="button" data-c="RUB" class="on">₽</button><button type="button" data-c="EUR">€</button><button type="button" data-c="USD">$</button></div>' +
       '<input type="email" placeholder="Ваша почта" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">' +
-      '<button type="submit" class="go">Перейти к оплате</button><p class="n">На эту почту откроется доступ.</p></form>';
+      '<button type="submit" class="go">Перейти к оплате</button><p class="n">' + (/^image-addon/.test(prod) ? 'Укажите почту, с которой покупали Систему.' : 'На эту почту откроется доступ.') + '</p></form>';
     document.body.appendChild(el);
     var f = el.querySelector('form'), inp = el.querySelector('input'), go = el.querySelector('.go'), n = el.querySelector('.n'), pr = el.querySelector('.pr');
     el.querySelector('h3').textContent = name; pr.textContent = PRICE[cur];
@@ -66,7 +80,7 @@
     if (!owned.color && !owned.vecher) return;
     document.querySelectorAll('a[href*="lava.top/products/"],a[href*="payform.ru/"]').forEach(function(a){
       var x = prodOf(a); if (!x || !owned[x.p[0]]) return;
-      if (/купить|приобрести|оплатить|хочу|оформить|получить доступ/i.test(a.textContent) && !a.children.length) a.textContent = 'Открыть';
+      if (/купить|приобрести|оплат|хочу|оформить|получить/i.test(a.textContent) && !a.children.length) a.textContent = 'Открыть Систему';
     });
   }
   if (mail) {
@@ -87,6 +101,6 @@
     var x = prodOf(a); if (!x) return;
     if (owned[x.p[0]]) { e.preventDefault(); e.stopPropagation(); ls(KEYS[x.p[0]], mail); location.href = OPEN[x.p[0]]; return; }
     if (!x.lava) return;
-    e.preventDefault(); e.stopPropagation(); open(x.p[0], x.p[1], a.href);
+    e.preventDefault(); e.stopPropagation(); open(x.p[0], x.p[1], a.href, x.p[2]);
   }, true);
 })();

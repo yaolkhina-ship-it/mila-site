@@ -187,6 +187,7 @@ button:disabled{opacity:.5}
             ls('lavaInvoice', null); ls(KEY, r.email);
             if (r.product === 'color') { ls('colorEmail', r.email); location.replace('/guide'); return; }
             if (r.product === 'vecher') { ls('vecherEmail', r.email); location.replace('/vecher/app/'); return; }
+            if (/^image/.test(r.product || '')) { imageIn(r.email, '/guide/business'); return; }
             location.replace('/moi/'); return;
           }
           if (r.ok && /^(failed|cancel)/.test(r.status || '')) { sub.textContent = 'Оплата не прошла. Попробуйте ещё раз или напишите в Службу заботы.'; return; }

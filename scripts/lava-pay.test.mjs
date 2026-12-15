@@ -80,3 +80,30 @@ test('вебхук: статус success без запроса в Lava, «Веч
   assert.equal(f.calls.slice(n).filter((c) => c.url.includes('/invoices/')).length, 0);
   assert.ok(await s.getJson('vecher:buyer:v@example.com'));
 });
+
+test('image: счёт Премиум для двоих → доступ w+m на 6 месяцев, письмо и уведомление', async () => {
+  const s = memStore(), f = fakeLava();
+  const c = await createLavaInvoice(s, 'k', { product: 'image-wm-premium', email: 'buyer@example.com', currency: 'USD' }, f);
+  assert.equal(c.ok, true); assert.equal(f.calls[0].body.offerId, '185ee087-17ec-4bc4-b728-ed5a4910b095');
+  assert.match(f.calls[0].body.failure_return_url, /\/image$/);
+  const r = await grantLavaInvoice(s, 'k', ID, { mail: 'rk', fetchFn: f });
+  assert.equal(r.paid, true); assert.equal(r.product, 'image-wm-premium'); assert.equal(r.error, undefined);
+  const { getAccess } = await import('../lib/access-core.mjs');
+  const a = await getAccess(s, 'buyer@example.com');
+  assert.equal(a.active, true); assert.equal(a.tier, 'premium'); assert.deepEqual([...a.versions].sort(), ['m', 'w']);
+  assert.equal(f.calls.filter((c) => c.url.includes('resend')).length, 2);
+});
+
+test('image: доплата добавляет мужскую версию к купленной женской', async () => {
+  const s = memStore(), f = fakeLava();
+  await createLavaInvoice(s, 'k', { product: 'image-w-base', email: 'buyer@example.com' }, f);
+  await grantLavaInvoice(s, 'k', ID, { fetchFn: f });
+  const ID2 = 'aaaaaaaa-9591-446e-a2c3-099e9473a402';
+  await s.setJson('lavapay:' + ID2, { product: 'image-addon-base', email: 'buyer@example.com' });
+  const f2 = async (url, o) => url.includes('/api/v1/invoices/') ? { status: 200, ok: true, text: async () => JSON.stringify({ id: ID2, status: 'COMPLETED', buyer: { email: 'buyer@example.com' } }) } : f(url, o);
+  const r = await grantLavaInvoice(s, 'k', ID2, { fetchFn: f2 });
+  assert.equal(r.paid, true);
+  const { getAccess } = await import('../lib/access-core.mjs');
+  const a = await getAccess(s, 'buyer@example.com');
+  assert.equal(a.tier, 'base'); assert.deepEqual([...a.versions].sort(), ['m', 'w']);
+});
