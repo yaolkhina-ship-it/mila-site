@@ -47,6 +47,22 @@ export default async function handler(req, res) {
   // боту такие события не пересылаем (иначе он ответит «пользователь не найден»).
   let json = null;
   try { json = JSON.parse(body); } catch (e) { /* не JSON — проксируем боту как раньше */ }
+  // 15.12: счёт создан сайтом через API (api/lava-pay.js) — открываем доступ здесь, боту не пересылаем
+  const cid = json && String(json.contractId || json.invoiceId || json.id || '');
+  if (cid && process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN) {
+    const { upstashStore } = await import('../lib/access-core.mjs');
+    const store = upstashStore(process.env.KV_REST_API_URL, process.env.KV_REST_API_TOKEN);
+    if (await store.getJson('lavapay:' + cid)) {
+      const ev = String(json.eventType || '');
+      if (ev !== 'payment.success') { console.log('lava: site invoice event=' + ev); return res.status(200).send('ok'); }
+      try {
+        const { grantLavaInvoice } = await import('../lib/lava-pay.mjs');
+        const r = await grantLavaInvoice(store, process.env.LAVA_API_KEY || '', cid, { status: 'success', mail: process.env.RESEND_API_KEY });
+        console.log('lava: site invoice ' + (r.paid ? (r.again ? 'again' : 'granted') : r.error || r.status));
+        return res.status(200).send('ok');
+      } catch (e) { console.error('lava: site invoice failed'); return res.status(502).send('error'); }
+    }
+  }
   const V = await import('../lib/vecher.mjs');
   if (json && V.isVecherLava(json, process.env.VECHER_LAVA_OFFER_ID || '')) {
     const url = process.env.KV_REST_API_URL, token = process.env.KV_REST_API_TOKEN;

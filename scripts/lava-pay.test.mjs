@@ -1,0 +1,82 @@
+// node --test scripts/lava-pay.test.mjs — оплата Lava через API сайта (lib/lava-pay.mjs), сеть подменена
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createLavaInvoice, grantLavaInvoice } from '../lib/lava-pay.mjs';
+
+function memStore() {
+  const m = new Map();
+  return {
+    m,
+    getJson: async (k) => (m.has(k) ? JSON.parse(m.get(k)) : null),
+    setJson: async (k, v) => { m.set(k, JSON.stringify(v)); },
+    setNx: async (k, v) => { if (m.has(k)) return false; m.set(k, JSON.stringify(v)); return true; },
+    incrExpire: async () => 1,
+  };
+}
+const ID = '3e758c9a-9591-446e-a2c3-099e9473a402';
+function fakeLava({ status = 'COMPLETED', created = 201 } = {}) {
+  const calls = [];
+  const f = async (url, opt = {}) => {
+    calls.push({ url, body: opt.body ? JSON.parse(opt.body) : null });
+    if (url.endsWith('/api/v3/invoice')) return { status: created, ok: created < 300, text: async () => JSON.stringify({ id: ID, paymentUrl: 'https://pay.lava.top/x' }) };
+    if (url.includes('/api/v1/invoices/')) return { status: 200, ok: true, text: async () => JSON.stringify({ id: ID, status, buyer: { email: 'Buyer@Example.com' }, receipt: { amount: 1990, currency: 'RUB' } }) };
+    if (url.includes('api.resend.com')) return { ok: true, status: 200, text: async () => '{}' };
+    throw new Error('unexpected ' + url);
+  };
+  f.calls = calls;
+  return f;
+}
+
+test('create: счёт с оффером Цвета, почтой, валютой и возвратом в кабинет', async () => {
+  const s = memStore(), f = fakeLava();
+  const r = await createLavaInvoice(s, 'k', { product: 'color', email: ' Buyer@Example.com ', currency: 'eur' }, f);
+  assert.equal(r.ok, true); assert.equal(r.paymentUrl, 'https://pay.lava.top/x');
+  const b = f.calls[0].body;
+  assert.equal(b.offerId, '3054d882-d6e1-4e48-a49a-05a78d98b54c'); assert.equal(b.email, 'buyer@example.com'); assert.equal(b.currency, 'EUR');
+  assert.match(b.successful_return_url, /^https:\/\/www\.milaushakova\.com\/moi\//);
+  assert.deepEqual((await s.getJson('lavapay:' + ID)).product, 'color');
+});
+
+test('create: неизвестный продукт, плохая почта, валюта', async () => {
+  const s = memStore(), f = fakeLava();
+  assert.equal((await createLavaInvoice(s, 'k', { product: 'x', email: 'a@b.ru' }, f)).error, 'product');
+  assert.equal((await createLavaInvoice(s, 'k', { product: 'color', email: 'nope' }, f)).error, 'email');
+  assert.equal((await createLavaInvoice(s, 'k', { product: 'color', email: 'a@b.ru', currency: 'GEL' }, f)).error, 'currency');
+  assert.equal(f.calls.length, 0);
+});
+
+test('check: оплачено → color:buyer, письма, повтор не задваивает', async () => {
+  const s = memStore(), f = fakeLava();
+  await createLavaInvoice(s, 'k', { product: 'color', email: 'buyer@example.com' }, f);
+  const r = await grantLavaInvoice(s, 'k', ID, { mail: 'rk', fetchFn: f });
+  assert.equal(r.paid, true); assert.equal(r.product, 'color');
+  assert.ok(await s.getJson('color:buyer:buyer@example.com'));
+  assert.equal(f.calls.filter((c) => c.url.includes('resend')).length, 2);
+  const again = await grantLavaInvoice(s, 'k', ID, { mail: 'rk', fetchFn: f });
+  assert.equal(again.again, true);
+  assert.equal(f.calls.filter((c) => c.url.includes('resend')).length, 2);
+});
+
+test('check: не оплачено → paid:false, доступа нет', async () => {
+  const s = memStore(), f = fakeLava({ status: 'FAILED' });
+  await createLavaInvoice(s, 'k', { product: 'color', email: 'buyer@example.com' }, f);
+  const r = await grantLavaInvoice(s, 'k', ID, { fetchFn: f });
+  assert.equal(r.paid, false); assert.equal(r.status, 'failed');
+  assert.equal(await s.getJson('color:buyer:buyer@example.com'), null);
+});
+
+test('check: чужой счёт (не создан сайтом) не открывает ничего', async () => {
+  const s = memStore(), f = fakeLava();
+  assert.equal((await grantLavaInvoice(s, 'k', ID, { fetchFn: f })).error, 'unknown');
+  assert.equal(f.calls.length, 0);
+});
+
+test('вебхук: статус success без запроса в Lava, «Вечер» записывается покупателем', async () => {
+  const s = memStore(), f = fakeLava();
+  await createLavaInvoice(s, 'k', { product: 'vecher', email: 'v@example.com' }, f);
+  const n = f.calls.length;
+  const r = await grantLavaInvoice(s, 'k', ID, { status: 'success', fetchFn: f });
+  assert.equal(r.paid, true); assert.equal(r.product, 'vecher');
+  assert.equal(f.calls.slice(n).filter((c) => c.url.includes('/invoices/')).length, 0);
+  assert.ok(await s.getJson('vecher:buyer:v@example.com'));
+});

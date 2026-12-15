@@ -158,6 +158,31 @@ button:disabled{opacity:.5}
 
   var NAMES = { color: 'Систему цветовых сочетаний', vecher: 'Систему «Вечер»', image: 'Систему имиджа', club: 'Клуб' };
   if (SALE[GO]) document.querySelector('#f .sub').textContent = 'Чтобы открыть ' + NAMES[GO] + ', введите почту, с которой покупали';
+  // 15.12: возврат из Lava после оплаты (/moi/?paid=1&invoiceId=…): ждём подтверждения и открываем купленное
+  var qs = new URLSearchParams(location.search), PAID = qs.get('paid'), INV = qs.get('invoiceId') || ls('lavaInvoice');
+  if (PAID && INV) {
+    var sub = document.querySelector('#f .sub'), tries = 0;
+    $('f').hidden = false; $('list').hidden = true;
+    document.querySelector('#f input') && (document.querySelector('#f input').hidden = true);
+    document.querySelector('#f button') && (document.querySelector('#f button').hidden = true);
+    sub.textContent = 'Спасибо! Проверяем оплату…';
+    (function check(){
+      fetch('/api/lava-pay?do=check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: INV }) })
+        .then(function(r){ return r.json(); })
+        .then(function(r){
+          if (r.ok && r.paid) {
+            ls('lavaInvoice', null); ls(KEY, r.email);
+            if (r.product === 'color') { ls('colorEmail', r.email); location.replace('/guide'); return; }
+            if (r.product === 'vecher') { ls('vecherEmail', r.email); location.replace('/vecher/app/'); return; }
+            location.replace('/moi/'); return;
+          }
+          if (r.ok && /^(failed|cancel)/.test(r.status || '')) { sub.textContent = 'Оплата не прошла. Попробуйте ещё раз или напишите в Службу заботы.'; return; }
+          if (++tries < 40) { setTimeout(check, 3000); return; }
+          sub.innerHTML = 'Оплата ещё обрабатывается. Как только она пройдёт, доступ откроется сам и придёт письмом. Вопросы: <a href="' + CARE + '" target="_blank" rel="noopener">Служба заботы</a>.';
+        }, function(){ if (++tries < 40) setTimeout(check, 3000); });
+    })();
+    return;
+  }
   // Почту берём из прошлых входов: эта страница, «Вечер», Имидж (cookie)
   var saved = ls(KEY) || ls('vecherEmail') || ls('vecherKinoEmail');
   if (saved) { ask(saved).then(function(r){ if (r.ok) ok(r); else showForm(); }, showForm); return; }
