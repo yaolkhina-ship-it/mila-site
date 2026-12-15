@@ -202,9 +202,10 @@ var IMG = {
   art:['art_vermeer','art_klimt','art_monet','art_venus','art_fragonard'],
   garderob:['art_agnew','art_madamex','mnogosloynost-cover'],
   weekend:['art_renoir','art_degas'],
-  events:['mila-portrait','mila-portrait-2']
+  // Разные фото Милы и сцены: без повторов одного кадра
+  events:['p/ev-scarf','p/events0','p/events6','p/ev-bw','p/events1','p/events3']
 };
-var MORE = {vybor:14, dna:17, nasmotr:18, art:24, weekend:19, events:8};
+var MORE = {vybor:14, dna:17, nasmotr:18, art:24, weekend:19};
 Object.keys(MORE).forEach(function(r){ for (var n = 0; n < MORE[r]; n++) IMG[r].push('p/' + r + n); });
 var ORDER = ['vybor','dna','nasmotr','art','weekend','events'];
 var ABOUT = {
