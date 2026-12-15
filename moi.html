@@ -167,7 +167,7 @@ button:disabled{opacity:.5}
     document.querySelector('#f button') && (document.querySelector('#f button').hidden = true);
     sub.textContent = 'Спасибо! Проверяем оплату…';
     (function check(){
-      fetch('/api/lava-pay?do=check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: INV }) })
+      fetch('/api/access?do=lava-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: INV }) })
         .then(function(r){ return r.json(); })
         .then(function(r){
           if (r.ok && r.paid) {

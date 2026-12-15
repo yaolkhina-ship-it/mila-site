@@ -97,6 +97,25 @@ export default async function handler(req, res) {
       if (r.error === 'email') return res.status(200).json({ ok: false, error: 'email' });
       return res.status(200).json(r.ok && r.products.color.owned ? { ok: true, email: r.email } : { ok: false, error: 'not-buyer' });
     }
+    // 15.12: оплата Lava через API сайта (lib/lava-pay.mjs). Отдельной функцией нельзя: на Hobby не больше 12 функций.
+    if ((action === 'lava-create' || action === 'lava-check') && req.method === 'POST') {
+      const L = await import('../lib/lava-pay.mjs');
+      const key = process.env.LAVA_API_KEY;
+      if (!key) return res.status(503).json({ ok: false, error: 'not-configured' });
+      const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+      try {
+        if (action === 'lava-create') {
+          if (ip && (await store.incrExpire('rl:lavapay:' + ip, 3600)) > 20) return res.status(429).json({ ok: false, error: 'limit' });
+          const r = await L.createLavaInvoice(store, key, body);
+          return res.status(r.ok ? 200 : 400).json(r);
+        }
+        if (ip && (await store.incrExpire('rl:lavacheck:' + ip, 3600)) > 200) return res.status(429).json({ ok: false, error: 'limit' });
+        return res.status(200).json(await L.grantLavaInvoice(store, key, String(body.id || ''), { mail: process.env.RESEND_API_KEY }));
+      } catch (e) {
+        console.error('lava-pay: ' + action + ' ' + e.message);
+        return res.status(502).json({ ok: false, error: 'lava' });
+      }
+    }
     if (req.method !== 'POST') return res.status(405).json({ ok: false });
     // 12.12: Кинозал «Вечера» — почта покупателя без кода, отдаём номер видео Kinescope
     if (action === 'vecher-lava') {

@@ -42,7 +42,7 @@
       e.preventDefault();
       var v = inp.value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { n.textContent = 'Проверьте, правильно ли написана почта.'; return; }
       go.disabled = true; n.textContent = 'Готовим оплату…';
-      fetch('/api/lava-pay?do=create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: prod, email: v, currency: cur }) })
+      fetch('/api/access?do=lava-create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: prod, email: v, currency: cur }) })
         .then(function(r){ return r.json(); })
         .then(function(r){
           if (r.ok && r.paymentUrl) { ls('lavaInvoice', r.id); ls('msEmail', v.toLowerCase()); location.href = r.paymentUrl; return; }

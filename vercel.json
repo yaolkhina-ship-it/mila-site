@@ -153,10 +153,6 @@
       "use": "@vercel/node"
     },
     {
-      "src": "api/lava-pay.js",
-      "use": "@vercel/node"
-    },
-    {
       "src": "lava-buy.js",
       "use": "@vercel/static"
     }
@@ -224,10 +220,6 @@
     {
       "src": "/api/team-tasks",
       "dest": "/api/team-tasks.js"
-    },
-    {
-      "src": "/api/lava-pay",
-      "dest": "/api/lava-pay.js"
     },
     {
       "src": "/api/access",
