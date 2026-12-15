@@ -5,7 +5,8 @@
 (function(){
   var KEY = 'vecherEmail', CARE = 'https://t.me/MilaUshakova_ClubBot?start=support';
   var d = document.documentElement, saved = null;
-  try { saved = localStorage.getItem(KEY) || localStorage.getItem('vecherKinoEmail'); } catch (e) {}
+  // 15.12: одна почта на все продукты: msEmail (кабинет), почта Цвета
+  try { saved = localStorage.getItem(KEY) || localStorage.getItem('vecherKinoEmail') || localStorage.getItem('msEmail') || localStorage.getItem('colorEmail'); } catch (e) {}
   var st = document.createElement('style');
   st.textContent =
     'html.vgate,html.vgate body{background:#100C09!important;overflow:hidden!important;height:100%}' +
@@ -62,7 +63,7 @@
         btn.disabled = true; msg.textContent = 'Проверяем…';
         ask(v).then(function(r){
           btn.disabled = false;
-          if (r.ok) { try { localStorage.setItem(KEY, r.email); } catch (e) {} el.remove(); d.classList.remove('vgate'); done(r); return; }
+          if (r.ok) { try { localStorage.setItem(KEY, r.email); localStorage.setItem('msEmail', r.email); } catch (e) {} el.remove(); d.classList.remove('vgate'); done(r); return; }
           msg.innerHTML = r.error === 'email' ? 'Проверьте, правильно ли написана почта.'
             : r.error === 'limit' ? 'Слишком много попыток. Попробуйте через час или напишите в <a href="' + CARE + '" target="_blank" rel="noopener">Службу заботы</a>.'
             : 'Этой почты нет среди покупателей «Вечера». Проверьте почту, с которой оплачивали, или напишите в <a href="' + CARE + '" target="_blank" rel="noopener">Службу заботы</a>.';

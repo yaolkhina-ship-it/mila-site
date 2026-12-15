@@ -128,7 +128,19 @@ button:disabled{opacity:.5}
       return fetch('/api/access?do=code', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: e }) });
     }).then(function(){ location.replace(href); }, function(){ location.replace(href); });
   }
-  function ok(r){ email = r.email; ls(KEY, r.email); if (SALE[GO]) { route(r); return; } render(r); }
+  // 15.12: возврат из Продамуса (/moi/?go=vecher&paid=prodamus): уведомление об оплате может прийти на пару секунд позже, ждём до минуты
+  var PAIDP = new URLSearchParams(location.search).get('paid') === 'prodamus', waits = 0;
+  function owns(r){ var p = r.products || {}; return GO === 'image' ? !!(p.image && p.image.active) : GO === 'club' ? !!(p.club && p.club.active) : !!(p[GO] && p[GO].owned); }
+  function ok(r){
+    email = r.email; ls(KEY, r.email);
+    if (SALE[GO] && PAIDP && !owns(r) && waits < 20) { waitPaid(r.email); return; }
+    if (SALE[GO]) { route(r); return; } render(r);
+  }
+  function waitPaid(e){
+    waits++; $('f').hidden = false; $('list').hidden = true;
+    document.querySelector('#f .sub').textContent = 'Спасибо! Проверяем оплату…';
+    setTimeout(function(){ ask(e).then(function(r){ if (r.ok) ok(r); else if (waits < 20) waitPaid(e); else showForm(); }, function(){ waitPaid(e); }); }, 3000);
+  }
 
   $('f').addEventListener('submit', function(ev){
     ev.preventDefault();
@@ -138,6 +150,7 @@ button:disabled{opacity:.5}
     ask(v).then(function(r){
       b.disabled = false;
       if (r.ok) { msg.textContent = ''; ok(r); return; }
+      if (r.error === 'not-buyer' && PAIDP && waits < 20) { b.disabled = true; waitPaid(v); return; }
       if (r.error === 'not-buyer' && SALE[GO]) { location.replace(SALE[GO]); return; }
       msg.innerHTML = r.error === 'email' ? 'Проверьте, правильно ли написана почта.'
         : r.error === 'limit' ? 'Слишком много попыток. Попробуйте через час или напишите в <a href="' + CARE + '" target="_blank" rel="noopener">Службу заботы</a>.'
@@ -184,8 +197,8 @@ button:disabled{opacity:.5}
     return;
   }
   // Почту берём из прошлых входов: эта страница, «Вечер», Имидж (cookie)
-  var saved = ls(KEY) || ls('vecherEmail') || ls('vecherKinoEmail');
-  if (saved) { ask(saved).then(function(r){ if (r.ok) ok(r); else showForm(); }, showForm); return; }
+  var saved = ls(KEY) || ls('vecherEmail') || ls('vecherKinoEmail') || ls('colorEmail');
+  if (saved) { ask(saved).then(function(r){ if (r.ok) ok(r); else if (PAIDP && r.error === 'not-buyer') waitPaid(saved); else showForm(); }, showForm); return; }
   fetch('/api/access?do=moi', { credentials: 'same-origin' }).then(function(r){ return r.json(); }).then(function(r){ if (r.ok) ok(r); else showForm(); }, showForm);
 })();
 </script>

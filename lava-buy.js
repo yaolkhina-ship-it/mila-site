@@ -54,9 +54,39 @@
     });
     setTimeout(function(){ if (!inp.value) inp.focus(); }, 50);
   }
+  // 15.12: купленное открывается сразу. Почта с этого устройства (одна на все продукты) → /api/access?do=moi
+  var PF = { '5qdfibt': 'vecher' }, OPEN = { color: '/guide', vecher: '/vecher/app/' }, KEYS = { color: 'colorEmail', vecher: 'vecherEmail' };
+  var owned = {}, mail = ls('msEmail') || ls('colorEmail') || ls('vecherEmail');
+  function prodOf(a){
+    var m = a.href.match(/lava\.top\/products\/([0-9a-f-]{36})/i); if (m && MAP[m[1].toLowerCase()]) return { p: MAP[m[1].toLowerCase()], lava: true };
+    m = a.href.match(/payform\.ru\/([A-Za-z0-9]+)/); if (m && PF[m[1]]) return { p: [PF[m[1]]], lava: false };
+    return null;
+  }
+  function mark(){
+    if (!owned.color && !owned.vecher) return;
+    document.querySelectorAll('a[href*="lava.top/products/"],a[href*="payform.ru/"]').forEach(function(a){
+      var x = prodOf(a); if (!x || !owned[x.p[0]]) return;
+      if (/купить|приобрести|оплатить|хочу|оформить|получить доступ/i.test(a.textContent) && !a.children.length) a.textContent = 'Открыть';
+    });
+  }
+  if (mail) {
+    var c = null; try { c = JSON.parse(sessionStorage.getItem('msOwned') || 'null'); } catch (e) {}
+    if (c && c.e === mail) { owned = c.o; mark(); }
+    else fetch('/api/access?do=moi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: mail }) })
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        if (!r.ok) return;
+        owned = { color: r.products.color.owned, vecher: r.products.vecher.owned };
+        try { sessionStorage.setItem('msOwned', JSON.stringify({ e: mail, o: owned })); } catch (e) {}
+        mark();
+      }).catch(function(){});
+    document.addEventListener('DOMContentLoaded', mark); setTimeout(mark, 1500); setTimeout(mark, 4000);
+  }
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href*="lava.top/products/"]'); if (!a) return;
-    var m = a.href.match(/lava\.top\/products\/([0-9a-f-]{36})/i), p = m && MAP[m[1].toLowerCase()]; if (!p) return;
-    e.preventDefault(); e.stopPropagation(); open(p[0], p[1], a.href);
+    var a = e.target.closest && e.target.closest('a[href*="lava.top/products/"],a[href*="payform.ru/"]'); if (!a) return;
+    var x = prodOf(a); if (!x) return;
+    if (owned[x.p[0]]) { e.preventDefault(); e.stopPropagation(); ls(KEYS[x.p[0]], mail); location.href = OPEN[x.p[0]]; return; }
+    if (!x.lava) return;
+    e.preventDefault(); e.stopPropagation(); open(x.p[0], x.p[1], a.href);
   }, true);
 })();

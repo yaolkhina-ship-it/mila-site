@@ -6,9 +6,11 @@
     {href: '/vecher/', label: 'Система цвета «Вечер»'},
     {href: '/image', label: 'Система имиджа'},
     {href: '/sertifikat/', label: 'Сертификаты'},
-    {href: '/contacts', label: 'Контакты'}
+    {href: '/contacts', label: 'Контакты'},
+    {href: '/moi/', label: 'Мои продукты'}
   ];
   const PANEL_LINKS = [
+    {href: '/moi/', label: 'Мои продукты'},
     {href: '/about', label: 'Обо мне'},
     {href: '/projects', label: 'Проекты'},
     {href: '/lekcii', label: 'Лекции'},

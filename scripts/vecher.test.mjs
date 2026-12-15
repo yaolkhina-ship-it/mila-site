@@ -105,7 +105,7 @@ test('письмо после оплаты: доступ открыт, ссыл�
   const m = V.presaleMail();
   assert.match(m.subject, /ВЕЧЕР/);
   assert.match(m.html, /доступ к системе/);
-  assert.match(m.html, /vecher\/app\//);
+  assert.match(m.html, /moi\/\?go=vecher/); // 15.12: письма ведут в «Мои продукты»
 });
 test('уведомление о покупке: почта и сумма экранируются', () => {
   const m = V.noticeMail({ email: 'a@b.ru', paymentId: 'o1', amount: '1500', source: 'lava' });

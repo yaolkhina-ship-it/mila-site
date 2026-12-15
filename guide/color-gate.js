@@ -5,7 +5,8 @@
 (function(){
   var KEY = 'colorEmail', CARE = 'https://t.me/MilaUshakova_ClubBot?start=support', SALE = '/color-guide';
   var d = document.documentElement, saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  // 15.12: одна почта на все продукты: msEmail (кабинет), почта «Вечера»
+  try { saved = localStorage.getItem(KEY) || localStorage.getItem('msEmail') || localStorage.getItem('vecherEmail'); } catch (e) {}
   var st = document.createElement('style');
   st.textContent =
     'html.cgate,html.cgate body{background:#0D1A1E!important;overflow:hidden!important;height:100%}' +
@@ -60,7 +61,7 @@
         btn.disabled = true; msg.textContent = 'Проверяем…';
         ask(v).then(function(r){
           btn.disabled = false;
-          if (r.ok) { try { localStorage.setItem(KEY, r.email); } catch (e) {} el.remove(); d.classList.remove('cgate'); return; }
+          if (r.ok) { try { localStorage.setItem(KEY, r.email); localStorage.setItem('msEmail', r.email); } catch (e) {} el.remove(); d.classList.remove('cgate'); return; }
           msg.innerHTML = r.error === 'email' ? 'Проверьте, правильно ли написана почта.'
             : r.error === 'limit' ? 'Слишком много попыток. Попробуйте через час или напишите в <a href="' + CARE + '" target="_blank" rel="noopener">Службу заботы</a>.'
             : 'Этой почты нет среди покупателей Системы. Проверьте почту, с которой оплачивали, или напишите в <a href="' + CARE + '" target="_blank" rel="noopener">Службу заботы</a>.<a class="b2" href="' + SALE + '">Узнать о Системе</a>';
@@ -74,7 +75,8 @@
   if (!saved) { lock(); return; }
   // Уже входили: Система открыта сразу, почта перепроверяется тихо. Нет связи — не запираем.
   ask(saved).then(function(r){
-    if (r.ok || r.error === 'limit') return;
+    if (r.ok) { try { localStorage.setItem(KEY, r.email); localStorage.setItem('msEmail', r.email); } catch (e) {} return; }
+    if (r.error === 'limit') return;
     try { localStorage.removeItem(KEY); } catch (e) {}
     saved = null; lock();
   }).catch(function(){});
