@@ -87,6 +87,12 @@ export default async function handler(req, res) {
       const { moiStatus } = await import('../lib/moi.mjs');
       const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
       if (ip && (await store.incrExpire('rl:color:' + ip, 3600)) > 30) return res.status(429).json({ ok: false, error: 'limit' });
+      if (body.t) {
+        const { claimColorLava } = await import('../lib/moi.mjs');
+        const c = await claimColorLava(store, body.t, body.email);
+        console.log('access: color-lava ' + (c.ok ? (c.again ? 'again' : 'granted') : c.error));
+        if (c.ok || c.error === 'email') return res.status(200).json(c.ok ? { ok: true, email: c.email } : c);
+      }
       const r = await moiStatus(store, body.email);
       if (r.error === 'email') return res.status(200).json({ ok: false, error: 'email' });
       return res.status(200).json(r.ok && r.products.color.owned ? { ok: true, email: r.email } : { ok: false, error: 'not-buyer' });

@@ -29,9 +29,18 @@
     '#cgate .m a{color:#c9a96e}';
   (document.head || d).appendChild(st);
 
+  // Покупатель Lava приходит по ссылке из продукта: /guide/?lv=<токен>. Токен держим в sessionStorage и убираем из адреса.
+  var LV = null;
+  try {
+    var q = new URLSearchParams(location.search), t = q.get('lv');
+    if (t) { sessionStorage.setItem('colorLv', t); q.delete('lv'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
+    LV = sessionStorage.getItem('colorLv');
+  } catch (e) {}
   function ask(email){
-    return fetch('/api/access?do=color', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
-      .then(function(r){ return r.json(); });
+    var b = { email: email }; if (LV && email !== saved) b.t = LV;
+    return fetch('/api/access?do=color', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) })
+      .then(function(r){ return r.json(); })
+      .then(function(r){ if (b.t && r.ok) { try { sessionStorage.removeItem('colorLv'); } catch (e) {} LV = null; } return r; });
   }
   function lock(){
     d.classList.add('cgate');
