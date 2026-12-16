@@ -75,7 +75,7 @@ test('вебхук: статус success без запроса в Lava, «Веч
   const s = memStore(), f = fakeLava();
   await createLavaInvoice(s, 'k', { product: 'vecher', email: 'v@example.com' }, f);
   const n = f.calls.length;
-  const r = await grantLavaInvoice(s, 'k', ID, { status: 'success', fetchFn: f });
+  const r = await grantLavaInvoice(s, 'k', ID, { status: 'success', fetchFn: f, receipt: { amount: 1990, currency: 'RUB' } });
   assert.equal(r.paid, true); assert.equal(r.product, 'vecher');
   assert.equal(f.calls.slice(n).filter((c) => c.url.includes('/invoices/')).length, 0);
   assert.ok(await s.getJson('vecher:buyer:v@example.com'));
@@ -106,4 +106,19 @@ test('image: доплата добавляет мужскую версию к к
   const { getAccess } = await import('../lib/access-core.mjs');
   const a = await getAccess(s, 'buyer@example.com');
   assert.equal(a.tier, 'base'); assert.deepEqual([...a.versions].sort(), ['m', 'w']);
+});
+
+test('журнал продаж: оплата Lava через сайт записывается в sales:<день> с суммой и валютой', async () => {
+  const s = memStore(), f = fakeLava(), cmds = [];
+  const ff = async (url, o) => { if (url.startsWith('https://kv.test')) { cmds.push(JSON.parse(o.body)); return { ok: true, status: 200, json: async () => ({ result: 'OK' }), text: async () => '{"result":"OK"}' }; } return f(url, o); };
+  const old = globalThis.fetch; globalThis.fetch = ff;
+  process.env.KV_REST_API_URL = 'https://kv.test'; process.env.KV_REST_API_TOKEN = 't';
+  try {
+    await createLavaInvoice(s, 'k', { product: 'color', email: 'buyer@example.com', currency: 'EUR' }, ff);
+    await grantLavaInvoice(s, 'k', ID, { fetchFn: ff });
+  } finally { globalThis.fetch = old; delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN; }
+  const push = cmds.find((c) => c[0] === 'RPUSH');
+  assert.ok(push, 'RPUSH в журнал'); assert.match(push[1], /^sales:\d{4}-\d\d-\d\d$/);
+  const sale = JSON.parse(push[2]);
+  assert.equal(sale.src, 'lava'); assert.equal(sale.sum, 1990); assert.equal(sale.cur, 'RUB'); assert.equal(sale.email, 'buyer@example.com');
 });

@@ -25,7 +25,7 @@ export default async function handler(req, res) {
   const days = new Set();
   for (let t = from.getTime(); t <= now.getTime() + 864e5; t += 864e5) days.add(L.mskDay(new Date(t)));
   const auto = [];
-  for (const d of days) for (const s of await L.salesOfDay(url, token, d)) auto.push({ ...s, t: new Date(s.at), label: L.productLabel(s), src: 'Продамус' });
+  for (const d of days) for (const s of await L.salesOfDay(url, token, d)) auto.push({ ...s, t: new Date(s.at), label: L.productLabel(s), src: s.src === 'lava' ? 'Lava' : 'Продамус', cur: s.src === 'prodamus' ? 'RUB' : (s.cur || 'RUB') });
   // 2) Внутренняя система (Lava и ручные записи); суммы там «к выплате», в отчёт идёт оплаченная сумма
   let manual = [], built = '';
   try {

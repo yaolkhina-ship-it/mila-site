@@ -57,7 +57,7 @@ export default async function handler(req, res) {
       if (ev !== 'payment.success') { console.log('lava: site invoice event=' + ev); return res.status(200).send('ok'); }
       try {
         const { grantLavaInvoice } = await import('../lib/lava-pay.mjs');
-        const r = await grantLavaInvoice(store, process.env.LAVA_API_KEY || '', cid, { status: 'success', mail: process.env.RESEND_API_KEY });
+        const r = await grantLavaInvoice(store, process.env.LAVA_API_KEY || '', cid, { status: 'success', mail: process.env.RESEND_API_KEY, receipt: json.amount != null ? { amount: json.amount, currency: json.currency } : null });
         console.log('lava: site invoice ' + (r.paid ? (r.again ? 'again' : 'granted') : r.error || r.status));
         return res.status(200).send('ok');
       } catch (e) { console.error('lava: site invoice failed'); return res.status(502).send('error'); }
