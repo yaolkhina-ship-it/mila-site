@@ -29,7 +29,8 @@ export default async function handler(req, res) {
   // 2) Внутренняя система (Lava и ручные записи); суммы там «к выплате», в отчёт идёт оплаченная сумма
   let manual = [], built = '';
   try {
-    const j = await (await fetch('https://www.milaushakova.com/team/data.json', { cache: 'no-store' })).json();
+    const fs = await import('node:fs'), path = await import('node:path');
+    const j = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'team', 'data.json'), 'utf8')); // 16.12: файл больше не публичный
     built = j.built || '';
     manual = (j.sales || []).filter((x) => !x.refund).map((x) => ({ t: new Date(x.d.replace(' ', 'T') + ':00+03:00'), label: L.productLabel({ product: x.p + ' ' + x.tariff }), email: String(x.email || '').toLowerCase(), sum: Math.round(((x.sum || 0) + (x.fee || 0)) * 100) / 100, cur: x.cur || 'RUB', src: x.manual || (x.fp ? 'Lava' : 'Продамус') }));
   } catch (e) { console.log('data.json', e.message); }

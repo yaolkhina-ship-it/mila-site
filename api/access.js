@@ -40,6 +40,35 @@ export default async function handler(req, res) {
   if (!secret || !url || !token || !process.env.RESEND_API_KEY) return res.status(503).json({ ok: false, error: 'not-configured' });
   const store = upstashStore(url, token), action = req.query.do, body = req.body || {};
   try {
+    // 16.12: Внутренняя система (/team): только Яна и Мила, ссылкой из письма; устройство помнится год
+    if (action === 'team-link' || action === 'team-in' || action === 'team-data') {
+      const T = await import('../lib/team-auth.mjs');
+      const host = /^[a-z0-9-]+\.vercel\.app$/i.test(String(req.headers.host || '')) ? req.headers.host : 'project-u63bo.vercel.app';
+      if (action === 'team-link' && req.method === 'POST') {
+        const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+        if (ip && (await store.incrExpire('rl:team:' + ip, 3600)) > 10) return res.status(429).json({ ok: false, error: 'limit' });
+        const e = String(body.email || '').trim().toLowerCase();
+        if (T.TEAM.includes(e)) {
+          const m = T.teamMail('https://' + host + '/api/access?do=team-in&t=' + T.teamSign('link', e, T.LINK_MIN * 60, secret));
+          await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: 'Внутренняя система <mila@milaushakova.com>', to: e, subject: m.subject, html: m.html }) });
+        }
+        return res.status(200).json({ ok: true }); // одинаковый ответ для любой почты
+      }
+      if (action === 'team-in' && req.method === 'GET') {
+        const e = T.teamVerify('link', req.query.t, secret);
+        if (!e) return res.status(403).send('Ссылка устарела. Запросите новую на странице Внутренней системы.');
+        res.setHeader('Set-Cookie', `ms_team=${T.teamSign('dev', e, T.COOKIE_DAYS * 86400, secret)}; Path=/; Max-Age=${T.COOKIE_DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`);
+        res.statusCode = 302; res.setHeader('Location', '/team/'); return res.end();
+      }
+      if (action === 'team-data' && req.method === 'GET') {
+        const c = (String(req.headers.cookie || '').match(/(?:^|;\s*)ms_team=([^;]+)/) || [])[1];
+        if (!T.teamVerify('dev', c, secret)) return res.status(401).json({ ok: false, error: 'login' });
+        const fs = await import('node:fs'), path = await import('node:path');
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        return res.status(200).send(fs.readFileSync(path.join(process.cwd(), 'team', 'data.json'), 'utf8'));
+      }
+      return res.status(405).json({ ok: false });
+    }
     if (action === 'link' && req.method === 'GET') {
       const r = await linkLogin(store, req.query.t, secret);
       if (!r.ok) { res.setHeader('Location', '/vhod'); return res.status(302).end(); }
