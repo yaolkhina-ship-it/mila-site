@@ -118,7 +118,8 @@ button:disabled{opacity:.5}
     if (GO === 'color' && p.color.owned) { ls('colorEmail', r.email); to = '/guide'; }
     if (GO === 'vecher' && p.vecher.owned) { ls('vecherEmail', r.email); to = '/vecher/app/'; }
     if (GO === 'club' && p.club.owned && p.club.active) to = 'https://t.me/MilaUshakova_ClubBot?start=materials';
-    if (GO === 'image' && p.image.active) return imageIn(r.email, '/guide/business');
+    // 17.12: ?go=image&to=vecher из приложения «Вечер»: владельцы Имиджа сразу в среду «Вечер»
+    if (GO === 'image' && p.image.active) return imageIn(r.email, '/guide/business' + (new URLSearchParams(location.search).get('to') === 'vecher' ? '#vecher' : ''));
     if (GO === 'image' && p.image.owned) to = '/image';
     location.replace(to);
   }

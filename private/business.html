@@ -1919,7 +1919,10 @@ window.addEventListener('scroll', function(){ var y = window.scrollY; var end = 
 
 document.getElementById('lng').addEventListener('click', onTap);
 applyChrome();
-go(/tariff/.test(location.hash) ? 'tariffs' : 'cover', {}, true);
+// 17.12: переход из «Вечера» (/guide/business#vecher) открывает среду «Вечер»
+var VEC = /^#vecher/.test(location.hash);
+if (VEC) { st.env = 3; try { history.replaceState(null, '', location.pathname + location.search); } catch(e){} }
+go(/tariff/.test(location.hash) ? 'tariffs' : (VEC ? (st.sex ? 's1' : 's0') : 'cover'), {}, true);
 })();
 </script>
 <script src="/lava-buy.js?v=5" defer></script>
