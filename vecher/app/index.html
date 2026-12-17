@@ -539,7 +539,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
     <p class="ch"><span>II</span>Система</p>
     <a href="#tones">Цветовые сочетания</a>
     <p class="ch"><span>III</span>Образы</p>
-    <a class="is-soon" aria-disabled="true">Мужские образы <small>скоро</small></a>
+    <a href="#m01">Мужские образы</a>
     <p class="ch"><span>IV</span>Кинозал</p>
     <a href="#kino">Лекция «Винтаж»</a>
     <p class="ch"><span>V</span>Мила Ушакова</p>
@@ -611,10 +611,39 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
         <ul class="toc">
           <li><a href="#tones"><span class="no">01</span>Цветовые сочетания<i class="dots"></i><small>по оттенкам</small></a></li>
           <li><a href="#kino"><span class="no">02</span>Лекция<i class="dots"></i><small>«Винтаж»</small></a></li>
-          <li><a class="is-soon" aria-disabled="true"><span class="no">03</span>Мужские образы<i class="dots"></i><small>скоро</small></a></li>
+          <li><a href="#m01"><span class="no">03</span>Мужские образы<i class="dots"></i><small>образ 1</small></a></li>
           <li><a href="#about"><span class="no">04</span>О Миле<i class="dots"></i><small>автор</small></a></li>
           <li><a href="#use"><span class="no">05</span>Как пользоваться<i class="dots"></i><small>коротко</small></a></li>
         </ul>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
+      </div>
+    </section>
+
+    <section class="screen pal" id="m01" data-front="Настроение" data-parent="cover">
+      <img class="pal-img" src="looks/m01-mood.jpg" alt="" loading="lazy">
+      <p class="pal-top">Мужской образ <span>1</span></p>
+      <div class="pal-sw"><i style="background:#141526"></i><i style="background:#E6E5EB"></i><i style="background:#714224"></i><i style="background:#6B6B6E"></i><i style="background:#0B0B0C"></i></div>
+    </section>
+    <section class="screen" id="m01-looks">
+      <div class="pad">
+        <a class="back" href="#cover">Главная</a>
+        <p class="kick">Мужские образы</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/m01.jpg" alt="Мужской образ: тёмно-синий шерстяной пиджак, белая рубашка, вельветовые брюки цвета карамели, серебряные запонки, чёрные дерби с синими шнурками" loading="lazy">
+            <a class="lk-p" href="https://outlet.tsum.ru/product/7092845-sherstyanoi-pidzhak-msgm-temno-sinii/" target="_blank" rel="noopener" style="left:28%;top:36%"></a>
+            <a class="lk-p" href="https://limestore.com/ru_ru/product/39268-5134_910_110_belyi" target="_blank" rel="noopener" style="left:63%;top:22%"></a>
+            <a class="lk-p" href="https://leform.ru/catalog/product/bruki-attachment-9004252059/" target="_blank" rel="noopener" style="left:78%;top:62%"></a>
+            <a class="lk-p" href="https://www.tsum.ru/product/apt0125736-zaponki-s-t-dupont-serebryanyi/" target="_blank" rel="noopener" style="left:40%;top:63%"></a>
+            <a class="lk-p" href="https://idol.ru/product/derbi-iz-naturalnoj-kozhi-id6392405805-50/" target="_blank" rel="noopener" style="left:44%;top:82%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://outlet.tsum.ru/product/7092845-sherstyanoi-pidzhak-msgm-temno-sinii/" target="_blank" rel="noopener">Шерстяной пиджак <span>MSGM</span><b>≈ 606 €</b></a></li>
+            <li><a href="https://limestore.com/ru_ru/product/39268-5134_910_110_belyi" target="_blank" rel="noopener">Хлопковая рубашка с манишкой <span>Limé</span><b>≈ 89 €</b></a></li>
+            <li><a href="https://leform.ru/catalog/product/bruki-attachment-9004252059/" target="_blank" rel="noopener">Брюки <span>Attachment</span><b>≈ 271 €</b></a></li>
+            <li><a href="https://www.tsum.ru/product/apt0125736-zaponki-s-t-dupont-serebryanyi/" target="_blank" rel="noopener">Серебряные запонки <span>S.T. Dupont</span><b>≈ 343 €</b></a></li>
+            <li><a href="https://idol.ru/product/derbi-iz-naturalnoj-kozhi-id6392405805-50/" target="_blank" rel="noopener">Дерби из натуральной кожи <span>IDOL</span><b>≈ 334 €</b></a></li>
+          </ul>
+        </div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
       </div>
     </section>
@@ -1355,7 +1384,7 @@ document.body.setAttribute('data-menu-ready', '1');
         var pd = lkS.querySelector('.pad'); if (pd) bk.appendChild(pd);
         card.appendChild(fr); card.appendChild(bk); s.appendChild(card);
         lkS.classList.add('moved');
-        bar.innerHTML = '<div class="seg" role="tablist"><button type="button" class="on" data-f="0">Палитра</button><button type="button" data-f="1">Образ</button></div>';
+        bar.innerHTML = '<div class="seg" role="tablist"><button type="button" class="on" data-f="0">' + (s.getAttribute('data-front') || 'Палитра') + '</button><button type="button" data-f="1">Образ</button></div>';
         bar.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ flip(s, b.getAttribute('data-f') === '1'); }); });
       }
       s.appendChild(bar);
@@ -1368,7 +1397,7 @@ document.body.setAttribute('data-menu-ready', '1');
         if (i > 0) s.insertAdjacentHTML('beforeend', '<a class="pal-arr prev" href="#' + g.ids[i-1] + '" aria-label="Предыдущая палитра">‹</a>');
         if (i < g.ids.length - 1) s.insertAdjacentHTML('beforeend', '<a class="pal-arr next" href="#' + g.ids[i+1] + '" aria-label="Следующая палитра">›</a>');
       }
-      var lk = byId[id + '-looks']; if (lk) { var b = lk.querySelector('.back'); if (b) { b.href = '#' + id; b.textContent = '‹ Палитра'; } }
+      var lk = byId[id + '-looks']; if (lk) { var b = lk.querySelector('.back'); if (b) { b.href = '#' + id; b.textContent = '‹ ' + (byId[id].getAttribute('data-front') || 'Палитра'); } }
     });
   });
   function flip(s, on){
@@ -1385,6 +1414,7 @@ document.body.setAttribute('data-menu-ready', '1');
   var bar = document.getElementById('topbar'), back = document.getElementById('tbBack');
   function parentOf(id){
     var s = byId[id];
+    if (s && s.getAttribute('data-parent')) return s.getAttribute('data-parent');
     if (s && s._g) return 'tones';
     if (/-looks$/.test(id)) return id.replace(/-looks$/, '');
     if (id === 'cover') return null;
