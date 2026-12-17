@@ -611,7 +611,7 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
         <ul class="toc">
           <li><a href="#tones"><span class="no">01</span>Цветовые сочетания<i class="dots"></i><small>по оттенкам</small></a></li>
           <li><a href="#kino"><span class="no">02</span>Лекция<i class="dots"></i><small>«Винтаж»</small></a></li>
-          <li><a href="#m01"><span class="no">03</span>Мужские образы<i class="dots"></i><small>образ 1</small></a></li>
+          <li><a href="#m01"><span class="no">03</span>Мужские образы<i class="dots"></i><small>2 образа</small></a></li>
           <li><a href="#about"><span class="no">04</span>О Миле<i class="dots"></i><small>автор</small></a></li>
           <li><a href="#use"><span class="no">05</span>Как пользоваться<i class="dots"></i><small>коротко</small></a></li>
         </ul>
@@ -642,6 +642,35 @@ h2,.mag-letter .hi{font-family:var(--display);font-size:32px;line-height:1.05;le
             <li><a href="https://leform.ru/catalog/product/bruki-attachment-9004252059/" target="_blank" rel="noopener">Брюки <span>Attachment</span><b>≈ 271 €</b></a></li>
             <li><a href="https://www.tsum.ru/product/apt0125736-zaponki-s-t-dupont-serebryanyi/" target="_blank" rel="noopener">Серебряные запонки <span>S.T. Dupont</span><b>≈ 343 €</b></a></li>
             <li><a href="https://idol.ru/product/derbi-iz-naturalnoj-kozhi-id6392405805-50/" target="_blank" rel="noopener">Дерби из натуральной кожи <span>IDOL</span><b>≈ 334 €</b></a></li>
+          </ul>
+        </div>
+        <p class="ft mu" aria-label="Мила Ушакова">MU</p>
+      </div>
+    </section>
+
+    <section class="screen pal" id="m03" data-front="Настроение" data-parent="cover">
+      <img class="pal-img" src="looks/m03-mood.jpg" alt="" loading="lazy">
+      <p class="pal-top">Мужской образ <span>3</span></p>
+      <div class="pal-sw"><i style="background:#17221A"></i><i style="background:#0B322D"></i><i style="background:#6E2A1E"></i><i style="background:#E35728"></i><i style="background:#0B0B0C"></i></div>
+    </section>
+    <section class="screen" id="m03-looks">
+      <div class="pad">
+        <a class="back" href="#cover">Главная</a>
+        <p class="kick">Мужские образы</p>
+        <div class="lk">
+          <div class="lk-img"><img src="looks/m03.jpg" alt="Мужской образ: тёмно-зелёный бархатный костюм, зелёная водолазка, чёрные дерби, оранжевые шнурки" loading="lazy">
+            <a class="lk-p" href="https://unitedsuits.com/products/green-slim-fit-velvet-tuxedo-suit?variant=52393679913092" target="_blank" rel="noopener" style="left:26%;top:36%"></a>
+            <a class="lk-p" href="https://www.tsum.ru/product/6755805-sherstyanaya-vodolazka-hugo-temno-zelenyi/" target="_blank" rel="noopener" style="left:74%;top:22%"></a>
+            <a class="lk-p" href="https://unitedsuits.com/products/green-slim-fit-velvet-tuxedo-suit?variant=52393679913092" target="_blank" rel="noopener" style="left:80%;top:66%"></a>
+            <a class="lk-p" href="https://idol.ru/product/derbi-iz-naturalnoj-kozhi-id6392405805-50/" target="_blank" rel="noopener" style="left:22%;top:80%"></a>
+            <a class="lk-p" href="https://crazylace.fr/en/products/pumpkin-orange-thin-flat-waxed-laces?variant=58521652887900" target="_blank" rel="noopener" style="left:52%;top:72%"></a>
+          </div>
+          <ul class="lk-list">
+            <li><a href="https://unitedsuits.com/products/green-slim-fit-velvet-tuxedo-suit?variant=52393679913092" target="_blank" rel="noopener">Бархатный костюм-смокинг <span>United Suits</span><b>≈ 144 €</b></a></li>
+            <li><a href="https://www.tsum.ru/product/6755805-sherstyanaya-vodolazka-hugo-temno-zelenyi/" target="_blank" rel="noopener">Шерстяная водолазка <span>Hugo</span><b>≈ 210 €</b></a></li>
+            <li><a href="https://idol.ru/product/derbi-iz-naturalnoj-kozhi-id6392405805-50/" target="_blank" rel="noopener">Дерби из натуральной кожи <span>IDOL</span><b>≈ 334 €</b></a></li>
+            <li><a href="https://crazylace.fr/en/products/pumpkin-orange-thin-flat-waxed-laces?variant=58521652887900" target="_blank" rel="noopener">Оранжевые вощёные шнурки <span>Crazylace</span><b>4,50 €</b></a></li>
+            <li><a href="https://calzedonia.ru/product/golfy-iz-merserizovannogo-khlopka-v-rubchik-UL0080-019" target="_blank" rel="noopener">Гольфы в рубчик <span>Calzedonia</span><b>≈ 11 €</b></a></li>
           </ul>
         </div>
         <p class="ft mu" aria-label="Мила Ушакова">MU</p>
@@ -1391,7 +1420,7 @@ document.body.setAttribute('data-menu-ready', '1');
       if (g.ids.length > 1) {
         var pill = document.createElement('div'); pill.className = 'pal-pill';
         pill.innerHTML = (i > 0 ? '<a href="#' + g.ids[i-1] + '" aria-label="Предыдущая палитра">‹</a>' : '<span class="off">‹</span>')
-          + '<b>Палитра ' + (i + 1) + ' из ' + g.ids.length + '</b>'
+          + '<b>' + (s.getAttribute('data-front') ? 'Образ ' : 'Палитра ') + (i + 1) + ' из ' + g.ids.length + '</b>'
           + (i < g.ids.length - 1 ? '<a href="#' + g.ids[i+1] + '" aria-label="Следующая палитра">›</a>' : '<span class="off">›</span>');
         s.appendChild(pill);
         if (i > 0) s.insertAdjacentHTML('beforeend', '<a class="pal-arr prev" href="#' + g.ids[i-1] + '" aria-label="Предыдущая палитра">‹</a>');
