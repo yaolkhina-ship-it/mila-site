@@ -1452,6 +1452,7 @@ document.body.setAttribute('data-menu-ready', '1');
   function show(){
     var id = (location.hash || '').slice(1);
     var wantFlip = false;
+    if (id === 'men') { id = 'm01'; history.replaceState(null, '', '#m01'); }
     if (/-looks$/.test(id) && byId[id.replace(/-looks$/, '')] && byId[id.replace(/-looks$/, '')].querySelector('.card')) { id = id.replace(/-looks$/, ''); wantFlip = true; }
     if (!byId[id] || id === 'type' || id === 'nav') id = 'cover';
     if (byId[id] && byId[id].querySelector('.card')) flip(byId[id], wantFlip);
