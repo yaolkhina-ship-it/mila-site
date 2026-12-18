@@ -176,9 +176,9 @@ test('приветственное письмо: тариф, срок, почт�
 test('приветственное письмо: инструкция (телефон, встреча, Telegram, мужской раздел по версиям)', () => {
   const w = A.welcomeMail('w@c.ru', { tier: 'base', until: '2027-05-05T07:00:00Z', versions: ['w'] });
   assert.match(w.html, /Поставьте Систему на экран телефона/); assert.match(w.html, /Первая встреча/);
-  assert.match(w.html, /start=master2611/); assert.match(w.html, /payform\.ru\/8rd7KcX/); assert.ok(!/__[A-Z]+__/.test(w.html));
+  assert.match(w.html, /start=master2611/); assert.match(w.html, /products\/845dafbd/); assert.ok(!/payform/.test(w.html)); assert.ok(!/__[A-Z]+__/.test(w.html));
   const two = A.welcomeMail('m@c.ru', { tier: 'premium', until: '2027-05-05T07:00:00Z', versions: ['w', 'm'] });
-  assert.match(two.html, /Мужская версия уже открыта/); assert.ok(!/payform\.ru\/8rd7KcX/.test(two.html));
+  assert.match(two.html, /Мужская версия уже открыта/); assert.ok(!/products\/845dafbd/.test(two.html));
   assert.ok(!/\s[—–]\s/.test(A.welcomeInstructions({ versions: [] }).replace(/<[^>]+>/g, ' ')), 'без тире в тексте');
 });
 

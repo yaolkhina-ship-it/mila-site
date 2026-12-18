@@ -22,6 +22,7 @@
   function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var css = '#lvb{position:fixed;inset:0;z-index:2147483600;background:rgba(10,10,10,.72);display:flex;align-items:center;justify-content:center;padding:20px;font-family:"PT Serif",Georgia,serif;font-style:normal}' +
     '#lvb *{box-sizing:border-box;font-style:normal}' +
+    '#lvb button{text-align:center;justify-content:center}' +
     '#lvb .bx{position:relative;width:100%;max-width:420px;background:#F4F2EE;color:#111;padding:38px 30px 30px;text-align:center}' +
     '#lvb .x{position:absolute;top:10px;right:14px;border:0;background:none;font-size:26px;line-height:1;color:#777;cursor:pointer}' +
     '#lvb .k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8a7a5c}' +

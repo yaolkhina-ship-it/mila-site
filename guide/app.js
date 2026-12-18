@@ -149,8 +149,7 @@
     return '<section class="h-eve"><a class="im" href="/vecher/" target="_blank" rel="noopener"><img src="home/vecher.webp" alt=""><span class="a-lbl">' + t('Новая система', 'New system') + '</span>' +
       '<b>' + t('Система цвета «Вечер»', 'Colour system “Vecher”') + '</b><span class="s">' + (pre ? t('Вечерние образы для женщин и мужчин.<br>Доступ с 12 декабря', 'Evening looks for women and men.<br>Access from 12 December') : t('Вечерние образы для женщин и мужчин.<br>Доступ на 6 месяцев', 'Evening looks for women and men.<br>Access for 6 months')) + '</span></a>' +
       '<details><summary><span class="p">' + (pre ? '1 500 ₽ <s>1 990 ₽</s>' : '1 990 ₽') + '</span><span class="a-buy">' + t('Купить', 'Buy') + '</span></summary><div class="pay">' +
-      '<a class="a-btn gold" href="https://payform.ru/5qdfibt/" target="_blank" rel="noopener">' + t('Карты России и СНГ', 'Cards of Russia and CIS') + '</a>' +
-      '<a class="a-btn line" href="https://app.lava.top/products/ab157579-523f-4f1e-b33c-91f8b9a86658" target="_blank" rel="noopener">' + t('Карты всех стран', 'Cards of all countries') + '</a></div></details></section>';
+      '<a class="a-btn gold" href="https://app.lava.top/products/ab157579-523f-4f1e-b33c-91f8b9a86658" target="_blank" rel="noopener">' + t('Перейти к оплате', 'Go to payment') + '</a></div></details></section>';
   }
   /* Библиотека: лекции Милы на продажу. Новая лекция = новая строка В НАЧАЛЕ списка (первой стоит на полке). */
   var LECTURES = [
