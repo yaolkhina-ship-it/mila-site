@@ -3,7 +3,7 @@
    создаём счёт и отправляем на страницу оплаты Lava. После оплаты Lava вернёт в «Мои продукты» (/moi/?paid=1). */
 (function(){
   if (window.__lavaBuy) return; window.__lavaBuy = 1;
-  var MAP = { '7999e143-b412-4ca9-a18f-6aef972cc5ea': ['color', 'Система цветовых сочетаний'], 'ab157579-523f-4f1e-b33c-91f8b9a86658': ['vecher', 'Система цвета «Вечер»'] };
+  var MAP = { '7999e143-b412-4ca9-a18f-6aef972cc5ea': ['color', 'Система цветовых сочетаний'], 'ab157579-523f-4f1e-b33c-91f8b9a86658': ['vecher', 'Система цвета «Вечер»', { RUB: '1 990 ₽', EUR: '22,49 €', USD: '24,08 $' }] };
   // Система имиджа: product id Lava → [ключ в lib/lava-pay.mjs, название, цены]
   function P(r, e, u){ return { RUB: r + ' ₽', EUR: e + ' €', USD: u + ' $' }; }
   var IMG = {
@@ -29,7 +29,7 @@
     '#lvb h3{font-weight:400;font-size:26px;line-height:1.2;margin:12px 0 4px}' +
     '#lvb .pr{font-size:17px;color:#555;margin:0 0 20px}' +
     '#lvb .cur{display:flex;gap:8px;justify-content:center;margin:0 0 18px}' +
-    '#lvb .cur button{flex:1;padding:10px 0;border:1px solid #c9bfae;background:transparent;font:inherit;font-size:15px;color:#111;cursor:pointer}' +
+    '#lvb .cur button{flex:1;padding:10px 0;white-space:nowrap;border:1px solid #c9bfae;background:transparent;font:inherit;font-size:15px;color:#111;cursor:pointer}' +
     '#lvb .cur button.on{border-color:#111;background:#111;color:#F4F2EE}' +
     '#lvb input{width:100%;border:0;border-bottom:1px solid #111;background:transparent;font:inherit;font-size:18px;padding:10px 0;text-align:center;border-radius:0;outline:none;color:#111}' +
     '#lvb .go{display:block;width:100%;margin-top:20px;padding:15px 0;border:1px solid #111;background:#111;color:#F4F2EE;font:inherit;font-size:12px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer}' +
@@ -42,7 +42,7 @@
     if (!document.getElementById('lvbcss')) { var st = document.createElement('style'); st.id = 'lvbcss'; st.textContent = css; document.head.appendChild(st); }
     var cur = 'RUB', el = document.createElement('div'); el.id = 'lvb';
     el.innerHTML = '<form class="bx" novalidate><button type="button" class="x" aria-label="Закрыть">×</button><div class="k">Мила Ушакова</div><h3></h3><p class="pr"></p>' +
-      '<div class="cur"><button type="button" data-c="RUB" class="on">₽</button><button type="button" data-c="EUR">€</button><button type="button" data-c="USD">$</button></div>' +
+      '<div class="cur"><button type="button" data-c="RUB" class="on">' + PRICE.RUB + '</button><button type="button" data-c="USD">' + PRICE.USD + '</button><button type="button" data-c="EUR">' + PRICE.EUR + '</button></div>' +
       '<input type="email" placeholder="Ваша почта" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">' +
       '<button type="submit" class="go">Перейти к оплате</button><p class="n">' + (/^image-addon/.test(prod) ? 'Укажите почту, с которой покупали Систему.' : 'На эту почту откроется доступ.') + '</p></form>';
     document.body.appendChild(el);

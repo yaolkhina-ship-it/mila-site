@@ -8,7 +8,7 @@
     '<div class="vf-video"><video controls playsinline preload="none" poster="./evening/vintage-fragment.jpg">' +
     '<source src="./evening/vintage-fragment.mp4" type="video/mp4"></video></div>' +
     '<p class="vf-text">Отрывок из моей лекции о винтаже. Целиком она находится внутри «Вечера»: как ориентироваться в эпохах, как понять ценность украшений, часов и аксессуаров, как выбирать их онлайн и вплетать в собственный стиль.</p>' +
-    '<a class="btn vf-btn" href="#buy">Приобрести «Вечер» · 1 990 ₽</a>' +
+    '<a class="btn vf-btn btn-cur" href="#buy">Приобрести «Вечер»<small>1&nbsp;990&nbsp;₽ · 24,08&nbsp;$ · 22,49&nbsp;€</small></a>' +
     '</div>';
   function place() {
     if (document.getElementById('vintage')) return true;
