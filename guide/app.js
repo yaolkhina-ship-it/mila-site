@@ -146,8 +146,9 @@
      Предпродажа 1 500 ₽ до 12.12.2026 00:00 мск, дальше 1 990 ₽: подпись меняется сама (цену в Продамусе и Lava менять отдельно). */
   function eveBlock() {
     var pre = Date.now() < Date.parse('2026-12-12T00:00:00+03:00');
+    if (Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) return ''; // 19.12: продажи закрываются 31.12
     return '<section class="h-eve"><a class="im" href="/vecher/" target="_blank" rel="noopener"><img src="home/vecher.webp" alt=""><span class="a-lbl">' + t('Новая система', 'New system') + '</span>' +
-      '<b>' + t('Система цвета «Вечер»', 'Colour system “Vecher”') + '</b><span class="s">' + (pre ? t('Вечерние образы для женщин и мужчин.<br>Доступ с 12 декабря', 'Evening looks for women and men.<br>Access from 12 December') : t('Вечерние образы для женщин и мужчин.<br>Доступ на 6 месяцев', 'Evening looks for women and men.<br>Access for 6 months')) + '</span></a>' +
+      '<b>' + t('Система цвета «Вечер»', 'Colour system “Vecher”') + '</b><span class="s">' + (pre ? t('Вечерние образы для женщин и мужчин.<br>Доступ с 12 декабря', 'Evening looks for women and men.<br>Access from 12 December') : t('Вечерние образы для женщин и мужчин.<br>Продажи закрываются 31 декабря', 'Evening looks for women and men.<br>Sales close on 31 December')) + '</span></a>' +
       '<details><summary><span class="p">' + (pre ? '1 500 ₽ <s>1 990 ₽</s>' : '1 990 ₽') + '</span><span class="a-buy">' + t('Купить', 'Buy') + '</span></summary><div class="pay">' +
       '<a class="a-btn gold" href="https://app.lava.top/products/ab157579-523f-4f1e-b33c-91f8b9a86658" target="_blank" rel="noopener">' + t('Перейти к оплате', 'Go to payment') + '</a></div></details></section>';
   }

@@ -148,7 +148,7 @@ test('«Вечер» на Новый год: рассылка 12.12 сюрпри
   const now = new Date('2026-12-08T10:00:00Z');
   const { order } = prepareOrder({ ...base, product: 'evening', sendDay: '2026-12-31' }, now);
   assert.equal(order.price, 1500);
-  assert.equal(order.detail, 'Доступ на 6 месяцев');
+  assert.equal(order.detail, 'Вечерние образы для женщин и мужчин');
   const s = memStore();
   await s.setJson('cert:n', order);
   const r = await fulfillCertificate(s, 'n', '1500', { now });

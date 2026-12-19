@@ -1711,9 +1711,10 @@ var PZ_SITS = {'Zoom': 1};
 // 07.12: продажа Системы цвета «Вечер» там, где человек выбирает вечерний образ: раздел «Вечер» и «Решение» вечерних событий. Цена на подписи меняется 12.12.2026 00:00 мск.
 function eveCard(){
   var pre = Date.now() < Date.parse('2026-12-12T00:00:00+03:00');
+  if (Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) return ''; // 19.12: продажи закрываются 31.12
   return '<section class="eve"><a class="im" href="/vecher/" target="_blank" rel="noopener"><img src="/vecher/cover-lustra.jpg" alt=""><b>' + t('Система цвета «Вечер»','Colour system “Vecher”') + '</b></a><div class="bd2">' +
     '<p>' + t('Готовые вечерние образы для женщин и мужчин. Цветовые сочетания за пределами привычного чёрного и белого.','Evening looks for women and men. Colour combinations beyond the usual black and white.') + '</p>' +
-    '<div class="pr">' + (pre ? '<b>1 500 ₽</b><s>1 990 ₽</s><span>' + t('Доступ с 12 декабря','Access from 12 December') + '</span>' : '<b>1 990 ₽</b><span>' + t('Доступ на 6 месяцев','Access for 6 months') + '</span>') + '</div>' +
+    '<div class="pr">' + (pre ? '<b>1 500 ₽</b><s>1 990 ₽</s><span>' + t('Доступ с 12 декабря','Access from 12 December') + '</span>' : '<b>1 990 ₽</b><span>' + t('Продажи закрываются 31 декабря','Sales close on 31 December') + '</span>') + '</div>' +
     '<a class="py g" href="https://app.lava.top/products/ab157579-523f-4f1e-b33c-91f8b9a86658" target="_blank" rel="noopener">' + t('Купить','Buy') + '</a></div></section>';
 }
 function pzCta(){ return '<button class="pz-cta" data-go="portrait"><span><b>' + t('Сила вашей портретной зоны','The power of your portrait zone') + '</b><small>' + t('Применить к себе','Apply it to yourself') + '</small></span><em>→</em></button>'; }

@@ -107,7 +107,7 @@ label.f{display:block;font-size:11px;font-weight:400;letter-spacing:.14em;text-t
       <fieldset>
         <legend>Какой подарок</legend>
         <label class="opt sel"><input type="radio" name="product" value="image" checked><img style="object-position:50% 88%" src="/sertifikat/img/image-app.jpg" alt=""><span><b>Система имиджа</b><em>Шесть месяцев персональной системы стиля</em></span><small>от 7 000 ₽</small></label>
-        <label class="opt"><input type="radio" name="product" value="evening"><img src="/sertifikat/img/evening.jpg" alt=""><span><b>Система цвета «Вечер»</b><em id="eNote">Доступ на 6 месяцев</em></span><small id="ePrice">1 990 ₽</small></label>
+        <label class="opt"><input type="radio" name="product" value="evening"><img src="/sertifikat/img/evening.jpg" alt=""><span><b>Система цвета «Вечер»</b><em id="eNote">Вечерние образы для женщин и мужчин</em></span><small id="ePrice">1 990 ₽</small></label>
         <label class="opt"><input type="radio" name="product" value="club"><img src="/sertifikat/img/club.jpg" alt=""><span><b>Вход в клуб «В моём стиле»</b><em>Закрытое сообщество в Telegram</em></span><small>от 7 100 ₽</small></label>
       </fieldset>
       <div class="sub" id="imageOpt">
@@ -175,12 +175,12 @@ label.f{display:block;font-size:11px;font-weight:400;letter-spacing:.14em;text-t
 var f = document.getElementById('f');
 var presale = Date.now() < Date.parse('2026-12-12T00:00:00+03:00');
 if (!presale) {
-  document.getElementById('eNote').textContent = 'Доступ на 6 месяцев';
+  document.getElementById('eNote').textContent = 'Вечерние образы для женщин и мужчин';
   document.getElementById('ePrice').textContent = '1 990 ₽';
 }
 var products = {
   image: ['Система имиджа', ''],
-  evening: ['Система цветовых сочетаний «Вечер»', presale ? 'Доступ откроется 12 декабря 2026 года, на 6 месяцев' : 'Доступ на 6 месяцев'],
+  evening: ['Система цветовых сочетаний «Вечер»', presale ? 'Доступ откроется 12 декабря 2026 года' : 'Вечерние образы для женщин и мужчин'],
   club: ['Вход в клуб «В\u00a0моём стиле»', '']
 };
 var photos = {

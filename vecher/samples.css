@@ -19,4 +19,5 @@
 @media (min-width:900px){.vs-in{padding:112px 0}.vs-row{gap:28px;justify-content:center}.vs-card{flex:1 1 0}}
 .btn-cur{flex-direction:column;gap:5px;padding-left:20px;padding-right:20px}
 .btn-cur small{font-size:12px;letter-spacing:.04em;text-transform:none;white-space:nowrap}
+.btn-cur:disabled{opacity:.7;cursor:default}
 .btn-cur .btn__old:empty{display:none}
