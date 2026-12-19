@@ -8,7 +8,7 @@
     '<div class="vf-video"><video controls playsinline preload="none" poster="./evening/vintage-fragment.jpg">' +
     '<source src="./evening/vintage-fragment.mp4" type="video/mp4"></video></div>' +
     '<p class="vf-text">Отрывок из моей лекции о винтаже. Целиком она находится внутри «Вечера»: как ориентироваться в эпохах, как понять ценность украшений, часов и аксессуаров, как выбирать их онлайн и вплетать в собственный стиль.</p>' +
-    '<a class="btn vf-btn btn-cur" href="#buy">' + (Date.now() >= Date.parse('2027-01-01T00:00:00+03:00') ? 'Продажи закрыты' : 'Приобрести за 1&nbsp;990&nbsp;₽<small>Оплата любой картой мира</small>') + '</a>' +
+    '<a class="btn vf-btn btn-cur" href="#buy">' + 'Приобрести за 1&nbsp;990&nbsp;₽<small>Оплата любой картой мира</small>' + '</a>' +
     '</div>';
   function place() {
     if (document.getElementById('vintage')) return true;

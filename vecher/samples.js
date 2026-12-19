@@ -28,7 +28,7 @@
     '<p class="vf-lead">Сначала палитра, затем готовый образ в этих оттенках.</p>' +
     '<ul class="vs-row" tabindex="0" aria-label="Примеры палитр и образов">' + S.map(card).join('') + '</ul>' +
     '<p class="vs-note">Внутри «Вечера» 28 образов: 21 женский и 7 мужских. У вещей стоят точки со ссылками на магазины.</p>' +
-    '<a class="btn vf-btn btn-cur" href="#buy">' + (Date.now() >= Date.parse('2027-01-01T00:00:00+03:00') ? 'Продажи закрыты' : 'Приобрести за 1&nbsp;990&nbsp;₽<small>Оплата любой картой мира</small>') + '</a></div>';
+    '<a class="btn vf-btn btn-cur" href="#buy">' + 'Приобрести за 1&nbsp;990&nbsp;₽<small>Оплата любой картой мира</small>' + '</a></div>';
   function place() {
     if (document.getElementById('samples')) return true;
     var first = document.getElementById('evening');

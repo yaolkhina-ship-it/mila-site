@@ -39,7 +39,6 @@
   function open(prod, name, href, prices){
     var PRICE = prices || PRICE0;
     if (document.getElementById('lvb')) return;
-    if (prod === 'vecher' && Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) { location.href = '/vecher/'; return; } // 19.12: продажи «Вечера» закрываются 31.12
     if (!document.getElementById('lvbcss')) { var st = document.createElement('style'); st.id = 'lvbcss'; st.textContent = css; document.head.appendChild(st); }
     var cur = 'RUB', el = document.createElement('div'); el.id = 'lvb';
     el.innerHTML = '<form class="bx" novalidate><button type="button" class="x" aria-label="Закрыть">×</button><div class="k">Мила Ушакова</div><h3></h3><p class="pr"></p>' +
