@@ -6,10 +6,10 @@
     var box = document.querySelector('#preview .dark-scope > div');
     if (!box) return false;
     var v = document.createElement('video');
-    v.id = 'vphone'; v.src = './samples/phone.mp4'; v.poster = './samples/phone.jpg';
+    v.id = 'vphone'; v.src = './samples/phone.mp4?v=2'; v.poster = './samples/phone.jpg';
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    v.setAttribute('aria-label', 'Как работает «Вечер»: палитра переворачивается в готовый образ со списком вещей');
+    v.setAttribute('aria-label', 'Как работает «Вечер»: палитра переворачивается в готовый образ, касание вещи открывает её в магазине');
     v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;cursor:pointer;background:#100C09';
     box.appendChild(v);
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, stopped = still;
