@@ -4,7 +4,7 @@
    Ответ сервера кладётся в window.vecherAccess и событие «vecher-access» (его ждёт Кинозал). */
 (function(){
   var KEY = 'vecherEmail', CARE = 'https://t.me/MilaUshakova_ClubBot?start=support';
-  var d = document.documentElement, saved = null;
+  var d = document.documentElement, saved = null, last = null;
   // 15.12: одна почта на все продукты: msEmail (кабинет), почта Цвета
   try { saved = localStorage.getItem(KEY) || localStorage.getItem('vecherKinoEmail') || localStorage.getItem('msEmail') || localStorage.getItem('colorEmail'); } catch (e) {}
   var st = document.createElement('style');
@@ -57,6 +57,7 @@
         '<button type="submit" id="vgBtn">Войти</button><p class="m" id="vgMsg" role="status"></p></form></div>';
       document.body.appendChild(el);
       var f = document.getElementById('vgForm'), inp = document.getElementById('vgEmail'), btn = document.getElementById('vgBtn'), msg = document.getElementById('vgMsg');
+      if (last) inp.value = last;
       f.addEventListener('submit', function(e){
         e.preventDefault();
         var v = inp.value.trim(); if (!v) { msg.textContent = 'Введите почту.'; return; }
@@ -80,6 +81,8 @@
     if (r.ok) { done(r); return; }
     if (r.error === 'limit') return;
     try { localStorage.removeItem(KEY); } catch (e) {}
-    lock();
+    // 20.12: сохранённая почта (например, от «Цвета») ещё не покупатель «Вечера». Сбрасываем saved, иначе ask() не отправит
+    // ссылку Lava (?lv=) для этой же почты и оплативший увидит «почты нет среди покупателей».
+    last = saved; saved = null; lock();
   }).catch(function(){});
 })();
