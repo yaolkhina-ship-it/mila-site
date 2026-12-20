@@ -4,7 +4,8 @@
 // Ключ для бота берётся из переменной окружения LAVA_WEBHOOK_KEY (в репозитории его нет).
 
 const BOT_WEBHOOK = 'https://mila-bot-production-14c0.up.railway.app/lava/webhook';
-const LAVA_IPS = ['158.160.60.174'];
+// 20.12.2026: в документации Lava (developers.lava.top, «Ошибки») адрес 45.89.26.129; прежний 158.160.60.174 оставлен на случай возврата.
+const LAVA_IPS = ['45.89.26.129', '158.160.60.174'];
 
 async function readRaw(req) {
   const chunks = [];
