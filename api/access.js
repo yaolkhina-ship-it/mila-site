@@ -65,7 +65,12 @@ export default async function handler(req, res) {
         if (!T.teamVerify('dev', c, secret)) return res.status(401).json({ ok: false, error: 'login' });
         const fs = await import('node:fs'), path = await import('node:path');
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
-        return res.status(200).send(fs.readFileSync(path.join(process.cwd(), 'team', 'data.json'), 'utf8'));
+        res.setHeader('Cache-Control', 'no-store');
+        const raw = fs.readFileSync(path.join(process.cwd(), 'team', 'data.json'), 'utf8');
+        try { // 21.12: свежие оплаты из журнала; журнал недоступен — отдаём файл с его собственной датой
+          const L = await import('../lib/team-live.mjs');
+          return res.status(200).send(JSON.stringify(L.mergeLive(JSON.parse(raw), await L.readJournal(url, token))));
+        } catch (e) { console.error('team-data: live ' + e.message); return res.status(200).send(raw); }
       }
       return res.status(405).json({ ok: false });
     }

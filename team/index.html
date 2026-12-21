@@ -108,7 +108,7 @@ async function boot(){
     document.getElementById('main').innerHTML = '<p class="muted">Не удалось загрузить данные.</p>';
     return;
   }
-  document.getElementById('built').textContent = 'обновлено ' + D.built;
+  document.getElementById('built').textContent = 'обновлено ' + D.built + (D.lava_to ? ' · отчёт Lava по ' + D.lava_to : '');
   render();
 }
 // 16.12: вход только для Яны и Милы, ссылкой из письма; потом устройство помнится год
