@@ -569,6 +569,10 @@ header.hd.is-solid{
   max-width:52ch;
 }
 .pub-item a:hover .pub-t{color:var(--gold)}
+/* 21.12: свежая статья крупно, обложка тоже ведёт на статью */
+.pub-item.pub-new{display:block;padding:1.5rem 0}
+.pub-new a{display:grid;grid-template-columns:clamp(130px,42%,280px) minmax(0,1fr);gap:1.1rem clamp(1rem,2.5vw,2rem);align-items:center}
+.pub-new .pub-t{font-size:clamp(12px,1.25vw,16px)}
 
 /* 5) Social + contacts */
 .socials{
@@ -859,6 +863,13 @@ a.cinfo-val:hover{color:var(--gold)}
         <p class="sec-lead" data-i="pubsLead">Материалы и комментарии в изданиях.</p>
       </header>
       <ul class="pub-list reveal">
+        <li class="pub-item pub-new">
+          <a href="https://moskvichka.ru/article/trends/roskosh-byt-sredi-svoih-pochemu-my-snova-hotim-sostoyat-v-klubah" target="_blank" rel="noopener">
+            <span class="pub-cover"><picture><source srcset="/digital/pub-moskvichka.webp" type="image/webp"><img src="/digital/pub-moskvichka.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></picture></span>
+            <span><span class="pub-t">Москвичка — «Роскошь быть среди своих. Почему мы снова хотим состоять в клубах»</span>
+            <span class="pub-n">Статья Милы Ушаковой, 21 декабря 2026.</span></span>
+          </a>
+        </li>
         <li class="pub-item">
           <div class="pub-cover" aria-hidden="true"><picture><source srcset="/digital/pub-no-chaser.webp" type="image/webp"><img src="/digital/pub-no-chaser.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture></div>
           <a href="https://www.nochasermagazine.com/2024/07/02/master-perfumer-sileno/" target="_blank" rel="noopener">

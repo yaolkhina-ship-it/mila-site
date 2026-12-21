@@ -92,6 +92,8 @@ h1{
   text-transform:none;color:var(--mute);
 }
 .list a:hover .t{color:var(--gold)}
+.list a.new{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:1rem 1.5rem;align-items:center}
+.list a.new img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
 
 /* Outings: full-width strip */
 .outings{
@@ -184,6 +186,11 @@ h1{
       <section class="block" aria-labelledby="proj-press">
         <h2 class="h2" id="proj-press">Публикации</h2>
         <div class="list">
+          <a class="new" href="https://moskvichka.ru/article/trends/roskosh-byt-sredi-svoih-pochemu-my-snova-hotim-sostoyat-v-klubah" target="_blank" rel="noopener">
+            <picture><source srcset="/digital/pub-moskvichka.webp" type="image/webp"><img src="/digital/pub-moskvichka.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></picture>
+            <span><span class="t">Москвичка — «Роскошь быть среди своих. Почему мы снова хотим состоять в клубах»</span>
+            <span class="n">Статья Милы Ушаковой, 21 декабря 2026.</span></span>
+          </a>
           <a href="https://www.nochasermagazine.com/2024/07/02/master-perfumer-sileno/" target="_blank" rel="noopener">
             <span class="t">No Chaser Magazine — Master Perfumer Sileno</span>
           </a>
