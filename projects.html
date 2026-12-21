@@ -92,8 +92,19 @@ h1{
   text-transform:none;color:var(--mute);
 }
 .list a:hover .t{color:var(--gold)}
-.list a.new{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:1rem 1.5rem;align-items:center}
-.list a.new img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+/* 21.12: обложки публикаций, вырастают при наведении */
+.press a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 1.1rem;align-items:center;position:relative;padding:.8rem 0}
+.press .cv{display:block;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--rule);background:var(--soft)}
+.press .cv img{display:block;width:100%;height:100%;object-fit:cover}
+@media (hover:hover) and (min-width:761px){
+  .press .cv{transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+  .press .tx{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+  .press a:hover,.press a:focus-visible{z-index:3}
+  .press a:hover .cv,.press a:focus-visible .cv{transform:scale(3.2);box-shadow:0 6px 16px rgba(17,17,17,.14)}
+  .press a:hover .tx,.press a:focus-visible .tx{transform:translateX(150px);max-width:calc(100% - 150px)}
+  .press:hover a:not(:hover)>*{opacity:.22}
+}
+@media (prefers-reduced-motion:reduce){.press .cv,.press .tx{transition:none!important}}
 
 /* Outings: full-width strip */
 .outings{
@@ -185,42 +196,50 @@ h1{
     <div class="cols">
       <section class="block" aria-labelledby="proj-press">
         <h2 class="h2" id="proj-press">Публикации</h2>
-        <div class="list">
-          <a class="new" href="https://moskvichka.ru/article/trends/roskosh-byt-sredi-svoih-pochemu-my-snova-hotim-sostoyat-v-klubah" target="_blank" rel="noopener">
-            <picture><source srcset="/digital/pub-moskvichka.webp" type="image/webp"><img src="/digital/pub-moskvichka.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></picture>
-            <span><span class="t">Москвичка — «Роскошь быть среди своих. Почему мы снова хотим состоять в клубах»</span>
-            <span class="n">Статья Милы Ушаковой, 21 декабря 2026.</span></span>
+        <div class="list press">
+          <a href="https://moskvichka.ru/article/trends/roskosh-byt-sredi-svoih-pochemu-my-snova-hotim-sostoyat-v-klubah" target="_blank" rel="noopener">
+            <span class="cv" aria-hidden="true"><picture><source srcset="/digital/pub-moskvichka.webp" type="image/webp"><img src="/digital/pub-moskvichka.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture></span>
+            <span class="tx"><span class="t">Москвичка — «Роскошь быть среди своих. Почему мы снова хотим состоять в клубах»</span><span class="n">Статья Милы Ушаковой, 21 декабря 2026.</span></span>
           </a>
           <a href="https://www.nochasermagazine.com/2024/07/02/master-perfumer-sileno/" target="_blank" rel="noopener">
-            <span class="t">No Chaser Magazine — Master Perfumer Sileno</span>
+            <span class="cv" aria-hidden="true"><picture><source srcset="/digital/pub-no-chaser.webp" type="image/webp"><img src="/digital/pub-no-chaser.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture></span>
+            <span class="tx"><span class="t">No Chaser Magazine — Master Perfumer Sileno</span></span>
           </a>
           <a href="https://www.ok-magazine.ru/stars/interview/242701-irina-gorbachyova-eto-zavedomo-lozhnaya-istoriya-sravnivat-sebya-s-drugimi" target="_blank" rel="noopener">
-            <span class="t">Журнал OK — интервью с Ириной Горбачёвой</span>
+            <span class="cv" aria-hidden="true"><picture><source srcset="/digital/pub-ok-gorbacheva.webp" type="image/webp"><img src="/digital/pub-ok-gorbacheva.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture></span>
+            <span class="tx"><span class="t">Журнал OK — интервью с Ириной Горбачёвой</span></span>
           </a>
           <a href="https://www.ok-magazine.ru/node-amp/548671" target="_blank" rel="noopener">
-            <span class="t">Журнал OK — интервью с Даниилом Воробьёвым</span>
+            <span class="cv" aria-hidden="true"><picture><source srcset="/digital/pub-ok-vorobyov.webp" type="image/webp"><img src="/digital/pub-ok-vorobyov.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture></span>
+            <span class="tx"><span class="t">Журнал OK — интервью с Даниилом Воробьёвым</span></span>
           </a>
           <a href="https://www.behance.net/gallery/109881235/The-flavor-of-Baroque" target="_blank" rel="noopener">
-            <span class="t">Журнал L’Officiel — Behance: The flavor of Baroque</span>
+            <span class="cv" aria-hidden="true"><picture><source srcset="/digital/pub-lofficiel.webp" type="image/webp"><img src="/digital/pub-lofficiel.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture></span>
+            <span class="tx"><span class="t">Журнал L’Officiel — Behance: The flavor of Baroque</span></span>
           </a>
           <a href="https://7days.ru/style/star-style/bolshe-chem-sumka.htm" target="_blank" rel="noopener">
-            <span class="t">Журнал «7 дней» — комментарий Милы Ушаковой</span>
-            <span class="n">Выпуск № 29 за июль 2025 года. Материал о модных сумках, трендах и аксессуарах.</span>
+            <span class="cv" aria-hidden="true"><picture><source srcset="/digital/pub-7days.webp" type="image/webp"><img src="/digital/pub-7days.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture></span>
+            <span class="tx"><span class="t">Журнал «7 дней» — комментарий Милы Ушаковой</span><span class="n">Выпуск № 29 за июль 2025 года. Материал о модных сумках, трендах и аксессуарах.</span></span>
           </a>
           <a href="https://lady.mail.ru/article/591680-nazvany-letnie-veshi-kotorye-ustareli/" target="_blank" rel="noopener">
-            <span class="t">Lady Mail.ru — «Названы летние вещи, которые устарели»</span>
+            <span class="cv" aria-hidden="true"><picture><source srcset="/digital/pub-lady-mail.webp" type="image/webp"><img src="/digital/pub-lady-mail.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture></span>
+            <span class="tx"><span class="t">Lady Mail.ru — «Названы летние вещи, которые устарели»</span></span>
           </a>
           <a href="https://supertourism.ru/novosti/kak-sobirat-chemodan-v-otpusk-po-sisteme-5-3-2-2-3-ot-mily-ushakovoj/" target="_blank" rel="noopener">
-            <span class="t">SuperTourism — система 5-3-2-2-3 от Милы Ушаковой</span>
+            <span class="cv" aria-hidden="true"><picture><source srcset="/digital/pub-supertourism.webp" type="image/webp"><img src="/digital/pub-supertourism.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture></span>
+            <span class="tx"><span class="t">SuperTourism — система 5-3-2-2-3 от Милы Ушаковой</span></span>
           </a>
           <a href="https://www.instagram.com/p/DFLLNOyIow4/?img_index=3" target="_blank" rel="noopener">
-            <span class="t">Street style Elle — Instagram</span>
+            <span class="cv" aria-hidden="true"><picture><source srcset="/digital/pub-elle.webp" type="image/webp"><img src="/digital/pub-elle.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture></span>
+            <span class="tx"><span class="t">Street style Elle — Instagram</span></span>
           </a>
           <a href="https://www.vogue.com/article/picturing-men-and-love-by-pete-muller" target="_blank" rel="noopener">
-            <span class="t">Vogue US работа</span>
+            <span class="cv" aria-hidden="true"><picture><source srcset="/digital/pub-vogue-us.webp" type="image/webp"><img src="/digital/pub-vogue-us.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture></span>
+            <span class="tx"><span class="t">Vogue US работа</span></span>
           </a>
           <a href="https://style.rbc.ru/impressions/6abd29c1edfbadf081301a6c" target="_blank" rel="noopener">
-            <span class="t">Статья — RBC Style</span>
+            <span class="cv" aria-hidden="true"><picture><source srcset="/digital/pub-rbc-style.webp" type="image/webp"><img src="/digital/pub-rbc-style.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture></span>
+            <span class="tx"><span class="t">Статья — RBC Style</span></span>
           </a>
         </div>
       </section>

@@ -569,10 +569,21 @@ header.hd.is-solid{
   max-width:52ch;
 }
 .pub-item a:hover .pub-t{color:var(--gold)}
-/* 21.12: свежая статья крупно, обложка тоже ведёт на статью */
-.pub-item.pub-new{display:block;padding:1.5rem 0}
-.pub-new a{display:grid;grid-template-columns:clamp(130px,42%,280px) minmax(0,1fr);gap:1.1rem clamp(1rem,2.5vw,2rem);align-items:center}
-.pub-new .pub-t{font-size:clamp(12px,1.25vw,16px)}
+/* 21.12: обложка вырастает при наведении, соседние строки приглушаются; вёрстка не сдвигается */
+.pub-item{position:relative}
+.pub-item a::after{content:"";position:absolute;inset:0}
+@media (hover:hover) and (min-width:761px){
+  .pubs{position:relative;z-index:1}
+  .pub-cover{transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+  .pub-item a{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .pub-item>*{transition-property:transform,opacity,box-shadow}
+  .pub-item:hover,.pub-item:focus-within{z-index:3}
+  .pub-item:hover .pub-cover,.pub-item:focus-within .pub-cover{transform:scale(2.8);box-shadow:0 8px 22px rgba(17,17,17,.16)}
+  .pub-item:hover a,.pub-item:focus-within a{transform:translateX(190px)}
+  .pub-item:hover a::after,.pub-item:focus-within a::after{inset:-150px auto -150px -320px;width:300px}
+  .pub-list:hover .pub-item:not(:hover)>*{opacity:.22}
+}
+@media (prefers-reduced-motion:reduce){.pub-cover,.pub-item a{transition:none!important}}
 
 /* 5) Social + contacts */
 .socials{
@@ -863,11 +874,11 @@ a.cinfo-val:hover{color:var(--gold)}
         <p class="sec-lead" data-i="pubsLead">Материалы и комментарии в изданиях.</p>
       </header>
       <ul class="pub-list reveal">
-        <li class="pub-item pub-new">
+        <li class="pub-item">
+          <div class="pub-cover" aria-hidden="true"><picture><source srcset="/digital/pub-moskvichka.webp" type="image/webp"><img src="/digital/pub-moskvichka.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></picture></div>
           <a href="https://moskvichka.ru/article/trends/roskosh-byt-sredi-svoih-pochemu-my-snova-hotim-sostoyat-v-klubah" target="_blank" rel="noopener">
-            <span class="pub-cover"><picture><source srcset="/digital/pub-moskvichka.webp" type="image/webp"><img src="/digital/pub-moskvichka.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></picture></span>
-            <span><span class="pub-t">Москвичка — «Роскошь быть среди своих. Почему мы снова хотим состоять в клубах»</span>
-            <span class="pub-n">Статья Милы Ушаковой, 21 декабря 2026.</span></span>
+            <span class="pub-t">Москвичка — «Роскошь быть среди своих. Почему мы снова хотим состоять в клубах»</span>
+            <span class="pub-n">Статья Милы Ушаковой, 21 декабря 2026.</span>
           </a>
         </li>
         <li class="pub-item">
@@ -902,13 +913,13 @@ a.cinfo-val:hover{color:var(--gold)}
           </a>
         </li>
         <li class="pub-item">
-          <div class="pub-cover" aria-hidden="true"></div>
+          <div class="pub-cover" aria-hidden="true"><picture><source srcset="/digital/pub-lady-mail.webp" type="image/webp"><img src="/digital/pub-lady-mail.jpg" alt="" width="600" height="800" loading="lazy" decoding="async"></picture></div>
           <a href="https://lady.mail.ru/article/591680-nazvany-letnie-veshi-kotorye-ustareli/" target="_blank" rel="noopener">
             <span class="pub-t">Lady Mail.ru — «Названы летние вещи, которые устарели»</span>
           </a>
         </li>
         <li class="pub-item">
-          <div class="pub-cover" aria-hidden="true"></div>
+          <div class="pub-cover" aria-hidden="true"><picture><source srcset="/digital/pub-supertourism.webp" type="image/webp"><img src="/digital/pub-supertourism.jpg" alt="" width="600" height="800" loading="lazy" decoding="async"></picture></div>
           <a href="https://supertourism.ru/novosti/kak-sobirat-chemodan-v-otpusk-po-sisteme-5-3-2-2-3-ot-mily-ushakovoj/" target="_blank" rel="noopener">
             <span class="pub-t">SuperTourism — система 5-3-2-2-3 от Милы Ушаковой</span>
           </a>
