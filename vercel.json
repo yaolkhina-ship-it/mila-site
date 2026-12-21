@@ -237,6 +237,10 @@
       "dest": "/moi.html"
     },
     {
+      "src": "/vse/?",
+      "dest": "/vse.html"
+    },
+    {
       "src": "/dostup/?",
       "dest": "/dostup.html"
     },

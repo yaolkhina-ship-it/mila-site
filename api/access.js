@@ -135,6 +135,11 @@ export default async function handler(req, res) {
       try {
         if (action === 'lava-create') {
           if (ip && (await store.incrExpire('rl:lavapay:' + ip, 3600)) > 20) return res.status(429).json({ ok: false, error: 'limit' });
+          if (body.product === 'all') {
+            const { moiStatus } = await import('../lib/moi.mjs');
+            const m = await moiStatus(store, body.email);
+            if (m.ok && (m.products.color.owned || m.products.vecher.owned || m.products.image.owned)) return res.status(400).json({ ok: false, error: 'has-products' });
+          }
           const r = await L.createLavaInvoice(store, key, body);
           return res.status(r.ok ? 200 : 400).json(r);
         }

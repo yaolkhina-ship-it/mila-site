@@ -17,6 +17,8 @@
     'f6cd752b-53fa-41a7-ad96-6a40b2159511': ['image-addon-premium', 'Мужская версия · доплата к Премиуму', P('6 000', '67,20', '72')]
   };
   for (var k in IMG) MAP[k] = IMG[k];
+  // 21.12: «Все системы Милы» (id продукта Lava появится, когда его заведут)
+  var ALL = ''; if (ALL) MAP[ALL] = ['all', 'Все системы Милы', P('13 880', '155,86', '166,96')];
   var PRICE0 = P('1 990', '22,29', '23,88');
   var CARE = 'https://t.me/MilaUshakova_ClubBot?start=support';
   function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -64,7 +66,8 @@
           // Оплата через сайт не настроена или Lava не ответила: старая прямая ссылка Lava
           if (r.error === 'not-configured' || r.error === 'lava') { location.href = href; return; }
           go.disabled = false;
-          n.innerHTML = r.error === 'email' ? 'Проверьте, правильно ли написана почта.' : r.error === 'limit' ? 'Слишком много попыток. Попробуйте через час.' : 'Не получилось открыть оплату. Попробуйте ещё раз или напишите в <a href="' + CARE + '" target="_blank" rel="noopener">Службу заботы</a>.';
+          n.innerHTML = r.error === 'has-products' ? 'На этой почте уже есть системы Милы, поэтому набор недоступен. Ваши продукты и остальные системы по отдельности: <a href="/moi/">Мои продукты</a>.'
+            : r.error === 'email' ? 'Проверьте, правильно ли написана почта.' : r.error === 'limit' ? 'Слишком много попыток. Попробуйте через час.' : 'Не получилось открыть оплату. Попробуйте ещё раз или напишите в <a href="' + CARE + '" target="_blank" rel="noopener">Службу заботы</a>.';
         }, function(){ location.href = href; });
     });
     setTimeout(function(){ if (!inp.value) inp.focus(); }, 50);

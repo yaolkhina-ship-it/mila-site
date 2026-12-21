@@ -122,3 +122,27 @@ test('журнал продаж: оплата Lava через сайт запи�
   const sale = JSON.parse(push[2]);
   assert.equal(sale.src, 'lava'); assert.equal(sale.sum, 1990); assert.equal(sale.cur, 'RUB'); assert.equal(sale.email, 'buyer@example.com');
 });
+
+test('набор «Все системы Милы»: без offerId счёт не создаётся', async () => {
+  const s = memStore(), f = fakeLava();
+  assert.equal((await createLavaInvoice(s, 'k', { product: 'all', email: 'a@b.ru' }, f)).error, 'product');
+  assert.equal(f.calls.length, 0);
+});
+
+test('набор оплачен → Цвет, «Вечер» и Имидж Премиум, одно письмо покупателю', async () => {
+  const s = memStore(), f = fakeLava();
+  s.incrExpire = async () => 1;
+  await s.setJson('lavapay:' + ID, { product: 'all', email: 'buyer@example.com' });
+  const r = await grantLavaInvoice(s, 'k', ID, { mail: 'rk', fetchFn: f });
+  assert.equal(r.paid, true); assert.equal(r.product, 'all');
+  assert.ok(await s.getJson('color:buyer:buyer@example.com'));
+  assert.ok(await s.getJson('vecher:buyer:buyer@example.com'));
+  const acc = await s.getJson('acc:buyer@example.com');
+  assert.equal(acc && acc.tier, 'premium');
+  const mails = f.calls.filter((c) => c.url.includes('resend'));
+  assert.equal(mails.length, 2);
+  assert.match(mails[0].body.subject, /всем системам/);
+  assert.equal(mails[1].body.to, 'yaolkhina@gmail.com');
+  const again = await grantLavaInvoice(s, 'k', ID, { mail: 'rk', fetchFn: f });
+  assert.equal(again.again, true);
+});
