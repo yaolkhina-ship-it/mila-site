@@ -137,6 +137,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "team/instagram.html",
+      "use": "@vercel/static"
+    },
+    {
       "src": "digital/**",
       "use": "@vercel/static"
     },
