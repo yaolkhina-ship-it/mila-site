@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Instagram Милы · аналитика · 23.12.2026</title>
+<style>
+:root{--bg:#F5F0EA;--card:#fff;--deep:#0D1A1E;--ink:#1d2427;--mute:#6b7275;--gold:#A47C2C;--blue:#1F6FB2;--line:rgba(13,26,30,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--deep);color:#fff;padding:44px 24px 36px}
+header .in,main{max-width:1040px;margin:0 auto}
+header small{color:#c9a85a;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+header h1{font:400 40px/1.1 Georgia,serif;margin:10px 0 12px}
+header p{color:rgba(255,255,255,.72);max-width:680px}
+.back{color:#c9a85a;text-decoration:none;font-size:13px;display:inline-block;margin-bottom:22px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.kpi div{border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px}
+.kpi b{display:block;font:400 28px Georgia,serif}.kpi span{font-size:12px;color:rgba(255,255,255,.6)}
+main{padding:8px 24px 80px}
+section{margin-top:44px}
+h2{font:400 28px/1.2 Georgia,serif;margin-bottom:6px}
+.sub{color:var(--mute);margin-bottom:18px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.key{counter-reset:k;display:grid;gap:10px}
+.key li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 58px;position:relative}
+.key li:before{counter-increment:k;content:counter(k);position:absolute;left:18px;top:13px;font:400 26px Georgia,serif;color:var(--gold)}
+.key b{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:500;color:var(--mute);font-size:12px;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+a{color:var(--blue)}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:rgba(164,124,44,.12);color:#7a5c1f;white-space:nowrap}
+.tag.b{background:rgba(31,111,178,.1);color:#1a5a91}
+.x{font:400 20px Georgia,serif;color:var(--gold)}
+/* charts */
+.chart{position:relative}
+.bars{display:flex;align-items:flex-end;gap:10px;height:220px;border-bottom:1px solid var(--line);padding:0 4px}
+.grp{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%;position:relative}
+.bar{width:min(26px,40%);border-radius:4px 4px 0 0;cursor:default;transition:opacity .15s}
+.bar:hover{opacity:.8}
+.bar.g{background:var(--gold)}.bar.bl{background:var(--blue)}
+.xl{display:flex;gap:10px;padding:6px 4px 0}.xl span{flex:1;text-align:center;font-size:12px;color:var(--mute)}
+.lv{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;color:var(--ink);white-space:nowrap;margin-bottom:3px}
+.legend{display:flex;gap:16px;font-size:13px;margin-bottom:12px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hb{display:grid;grid-template-columns:300px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.hb .t{height:14px;background:rgba(13,26,30,.06);border-radius:4px;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--gold);border-radius:0 4px 4px 0}
+.hb .t i.bl{background:var(--blue)}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums}
+#tip{position:fixed;pointer-events:none;background:var(--deep);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:9}
+.rub{display:flex;flex-direction:column;gap:6px}
+.rub .p{font:400 34px Georgia,serif;color:var(--gold);line-height:1}
+.rub h3{font:400 19px Georgia,serif}
+.rub .f{font-size:12px;color:var(--mute)}
+.rub .ex{font-size:13px;border-top:1px solid var(--line);padding-top:8px;margin-top:auto;color:var(--mute)}
+.need li{list-style:none;padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative}
+.need li:last-child{border-bottom:0}
+.need li:before{content:"";position:absolute;left:4px;top:17px;width:16px;height:16px;border:1.5px solid var(--gold);border-radius:4px}
+.need b{display:block}
+.need ul{margin:6px 0 0 18px}.need ul li{list-style:disc;padding:2px 0;border:0}.need ul li:before{display:none}
+.note{font-size:13px;color:var(--mute)}
+.formula{background:var(--deep);color:#fff;border-radius:14px;padding:22px}
+.formula b{color:#c9a85a;font-weight:500}
+@media(max-width:760px){.kpi,.grid2,.grid3{grid-template-columns:1fr 1fr}.hb{grid-template-columns:120px 1fr 54px}header h1{font-size:30px}.tbl{overflow-x:auto}}
+@media(max-width:520px){.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<header><div class="in">
+<a class="back" href="/team/">← Внутренняя система</a><br>
+<small>Аналитика блога · 23.12.2026</small>
+<h1>Instagram Милы: что работает и на каких рубриках строить</h1>
+<p>Весь профиль @milaushakovva с 2017 года, отдельно последний год, разбор рилс от 19.12 и скрины из аккаунта Милы: просмотры и пересылки по 40 публикациям. Сохранения, доля неподписчиков и аудитория добавятся, когда придут скрины из списка внизу.</p>
+<div class="kpi">
+<div><b>188 тыс.</b><span>подписчиков</span></div>
+<div><b>712</b><span>публикаций разобрано (из 727)</span></div>
+<div><b>97</b><span>публикаций за год, до 03.12.2026</span></div>
+<div><b>40</b><span>публикаций со статистикой из аккаунта</span></div>
+</div>
+</div></header>
+
+<main>
+
+<section>
+<h2>Главное</h2>
+<p class="sub">Пять выводов, на которых держится стратегия.</p>
+<ol class="key">
+<li><b>Больше всего пересылают то, что можно забрать себе.</b>Адрес, бесплатное обучение, аналог дорогой вещи, тренд с названием модели: 11–34 пересылки на 1000 просмотров. «Тайный сад в Риме» переслали почти 4 тыс. раз, «Если вы в Риме и любите винтаж» 2,3 тыс., JW Anderson × Uniqlo 2,3 тыс. Вечеринки, отели, Pitti и красивые кадры дают 0,2–0,9.</li>
+<li><b>Людей приводит характер, а не Италия как место.</b>Все рилс-миллионники про женщину, её привычку и её смелость: итальянки, сумка Hermès, чёрный цвет. Италия и характеры дают 80% просмотров топ-50 рилс, а «Билет в Италию» без героини набрал 19 тыс.</li>
+<li><b>Карусель взлетает как тезис или разбор, а не как фотосессия.</b>«Одинаковые лица выходят из моды» — 405 тыс. просмотров, «Последствия ИИ» — 230 тыс., «Аккаунты, которые расширяют представление о стиле» — 130 тыс., JW Anderson × Uniqlo — 132 тыс. Обычная карусель набирает 15–35 тыс.</li>
+<li><b>Мила, которая говорит в камеру, сильнее Милы на фото.</b>Рилс, где Мила говорит в кадре, стабильно дают 5–15 пересылок на 1000: маленькие часы, «autumn», книга о цвете, «If I were starting as a stylist», «Если вы в Риме». Её фото на событиях дают меньше одной.</li>
+<li><b>Продукт продаётся через историю, а не объявление.</b>Японская книга о цвете, после которой идёт Система цветовых сочетаний, — 7,1 пересылки на 1000. Инструкция «Как пользоваться» — 1,4. Закреп «Система имиджа» — 18,9 тыс. просмотров, «Сертификат» — 10,1 тыс., «В одном месте» — 5,3 тыс., а «Who I am» — 436 тыс.</li>
+</ol>
+</section>
+
+<section>
+<h2>Как менялся отклик</h2>
+<p class="sub">Медиана лайков на публикацию по годам. Карусели держатся ровно, рилс прыгают вместе с алгоритмом.</p>
+<div class="card">
+<div class="legend"><span><i style="background:var(--gold)"></i>Рилс</span><span><i style="background:var(--blue)"></i>Карусели</span></div>
+<div class="chart" id="years"></div>
+<p class="note" style="margin-top:12px">Рилс в 2021 году было 3, в 2022 — 8, поэтому медианы тех лет неустойчивы.</p>
+</div>
+<div class="tbl" style="margin-top:14px"><table class="card">
+<thead><tr><th>Год</th><th class="n">Рилс, шт.</th><th class="n">Рилс, лайки</th><th class="n">Рилс, комм.</th><th class="n">Карусели, шт.</th><th class="n">Карусели, лайки</th><th class="n">Карусели, комм.</th></tr></thead>
+<tbody id="yearsT"></tbody></table></div>
+</section>
+
+<section>
+<h2>Хиты всего профиля</h2>
+<p class="sub">Хит считается не по голым лайкам, а по тому, во сколько раз пост обогнал 40 публикаций вокруг себя. Иначе 2023 год, когда охваты были выше у всех, задавил бы остальные.</p>
+<div class="tbl"><table class="card">
+<thead><tr><th class="n">Выше соседей</th><th>Публикация</th><th>Формат</th><th>Тема</th><th class="n">Лайки</th><th class="n">Комм.</th></tr></thead>
+<tbody id="hits"></tbody></table></div>
+</section>
+
+<section>
+<h2>О чём залетевшие рилс</h2>
+<p class="sub">Доля просмотров топ-50 рилс по темам (разбор кадров от 19.12).</p>
+<div class="card" id="themes"></div>
+</section>
+
+<section>
+<h2>Последний год</h2>
+<p class="sub">23.12.2025 – 03.12.2026, 97 публикаций. Двенадцать самых новых ещё не посчитаны.</p>
+<div class="grid2">
+<div class="card">
+<h3 style="font:400 18px Georgia,serif;margin-bottom:12px">Публикаций в месяц</h3>
+<div class="chart" id="months"></div>
+<p class="note" style="margin-top:10px">Ровно 8–10 в месяц, провал в августе. Декабрь 2026 посчитан до 03.12.</p>
+</div>
+<div class="card">
+<h3 style="font:400 18px Georgia,serif;margin-bottom:12px">Форматы за год</h3>
+<table>
+<thead><tr><th>Формат</th><th class="n">Шт.</th><th class="n">Лайки</th><th class="n">Комм.</th><th class="n">Просмотры</th></tr></thead>
+<tbody>
+<tr><td><span class="tag">Рилс</span></td><td class="n">31</td><td class="n">1 597</td><td class="n">42</td><td class="n">35 тыс.</td></tr>
+<tr><td><span class="tag b">Карусели</span></td><td class="n">63</td><td class="n">763</td><td class="n">18</td><td class="n">—</td></tr>
+<tr><td>Фото и видео</td><td class="n">3</td><td class="n">474</td><td class="n">21</td><td class="n">—</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:10px">Медианы на публикацию. Каруселей вдвое больше, чем рилс, а отклик у них вдвое ниже.</p>
+<p class="note" style="margin-top:8px">Лучшее за год: малина и Chanel (515 тыс. просмотров), парные образы с московских улиц (228 тыс.), тайный сад в Риме (119 тыс.). Анонс «Тренды и антитренды 2027» с 12,8 тыс. лайков и без комментариев, скорее всего, продвигали рекламой, в выводы этот пост не входит.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Скрины из аккаунта: что пересылают</h2>
+<p class="sub">40 публикаций 2026 года. Пересылки видит только владелец аккаунта, и именно они показывают, что люди отправляют друзьям и что приносит новых людей.</p>
+<div class="card">
+<h3 style="font:400 18px Georgia,serif;margin-bottom:4px">Пересылки на 1000 просмотров</h3>
+<p class="note" style="margin-bottom:10px">Золотым — посты, где есть что забрать себе, синим — атмосфера, события и объявления.</p>
+<div id="shares"></div>
+</div>
+<div class="tbl" style="margin-top:14px"><table class="card">
+<thead><tr><th>Публикация</th><th class="n">Просмотры</th><th class="n">Лайки</th><th class="n">Комм.</th><th class="n">Пересылки</th></tr></thead>
+<tbody id="sharesT"></tbody></table></div>
+<div class="formula" style="margin-top:14px">Формула самых пересылаемых постов: <b>одна конкретная находка</b> (адрес, аналог, модель, бесплатная программа) + <b>обещание на обложке</b> («save this address», «If you’re in Rome», «аналог джинсов Dior за 49 €») + <b>Мила в кадре или её голос</b>. Атмосфера без находки собирает лайки, но не уходит дальше подписчиков.</div>
+<div class="card" style="margin-top:14px">
+<h3 style="font:400 18px Georgia,serif;margin-bottom:4px">Самый большой охват на скринах</h3>
+<p class="note" style="margin-bottom:10px">Просмотры, тыс. Обычная публикация 2026 года набирает 15–35 тыс.</p>
+<div id="reach"></div>
+</div>
+</section>
+
+<section>
+<h2>Предлагаемые рубрики</h2>
+<p class="sub">Строятся на решении от 21.12: блог про женщину и имидж. Доли — моё предложение, ещё не утверждены. Пересчитаны по пересылкам: адреса подняты, «Мила в работе» опущена.</p>
+<div class="grid3" id="rubs"></div>
+<p class="note" style="margin-top:12px">Общее правило для всех рубрик: в каждом посте одна вещь, которую можно забрать себе. Название, адрес, приём, правило.</p>
+</section>
+
+<section>
+<h2>Что ещё нужно от Милы</h2>
+<p class="sub">Этого хватит на полный разбор, больше ничего не понадобится.</p>
+<div class="card"><ul class="need">
+<li><b>1. «Смотреть статистику» под шестью публикациями</b>Синяя ссылка под фото, первый экран: охват, сохранения, доля неподписчиков, переходы в профиль, подписки с поста.
+<ul><li>«Одинаковые лица выходят из моды» (405 тыс.)</li><li>«Who I am» (436 тыс., закреп)</li><li>«Тайный сад в Риме»</li><li>JW Anderson × Uniqlo</li><li>Малина и Chanel</li><li>Pitti Uomo, St. Regis (для сравнения, как обычный пост)</li></ul></li>
+<li><b>2. Аудитория</b>Профессиональная панель → «Статистика» → «Аудитория»: страны, города, возраст, пол. Это важно, потому что подписи с января на английском, а книга, Система и клуб на русском: нужно понять, для кого Мила пишет.</li>
+<li><b>3. Обзор за 90 дней</b>Там же: охват, доля неподписчиков, прирост и отписки.</li>
+<li><b>4. Итальянка и сумка Hermès</b>Такой же скрин, как остальные: просмотры и пересылки самого большого хита профиля.</li>
+</ul></div>
+</section>
+
+<section>
+<h2>Границы разбора</h2>
+<div class="card note">
+<p>Пересылки есть по 40 публикациям 2026 года, по остальным только лайки, комментарии и просмотры рилс. Сохранения и приход новых подписчиков покажут только скрины статистики, и доли рубрик по ним могут сдвинуться. У части хитов подпись не описывает, что в ролике, поэтому темы рилс взяты из разбора кадров от 19.12. Звук в рилс не прослушан. Пятнадцать публикаций из 727 не попали в выгрузку (в основном архив).</p>
+</div>
+</section>
+
+</main>
+
+<script>
+var tip=document.getElementById('tip');
+document.addEventListener('mousemove',function(e){var t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}tip.textContent=t.dataset.tip;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY-34)+'px'});
+function f(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+
+// годы: [год, рилс шт, рилс лайки, рилс комм, кар шт, кар лайки, кар комм]
+var Y=[[2021,3,300,7,23,158,6],[2022,8,722,7,5,182,5],[2023,67,4048,43,5,1170,24],[2024,61,811,12,24,837,9],[2025,60,1191,16,64,680,15],[2026,31,1597,42,61,751,18]];
+(function(){var mx=4048,h='<div class="bars">';Y.forEach(function(y){h+='<div class="grp">'+
+'<div class="bar g" style="height:'+(y[2]/mx*100)+'%" data-tip="Рилс '+y[0]+': '+f(y[2])+' лайков, '+y[1]+' шт."></div>'+
+'<div class="bar bl" style="height:'+(y[5]/mx*100)+'%" data-tip="Карусели '+y[0]+': '+f(y[5])+' лайков, '+y[4]+' шт."></div></div>'});
+h+='</div><div class="xl">'+Y.map(function(y){return '<span>'+y[0]+'</span>'}).join('')+'</div>';document.getElementById('years').innerHTML=h;
+document.getElementById('yearsT').innerHTML=Y.map(function(y){return '<tr><td>'+y[0]+'</td><td class="n">'+y[1]+'</td><td class="n">'+f(y[2])+'</td><td class="n">'+y[3]+'</td><td class="n">'+y[4]+'</td><td class="n">'+f(y[5])+'</td><td class="n">'+y[6]+'</td></tr>'}).join('')})();
+
+// хиты: [x, название, код, формат, тема, лайки, комм]
+var H=[[141,'Итальянка и старая сумка Hermès','reel/DIJB8PeCmRV','Рилс · 2025','характер',184158,641],
+[100,'«Италия, страна идеально стареющих дам»','reel/CqutR3cu17O','Рилс · 2023','характер',215035,1008],
+[57,'Loro Piana запретил продавать свои лоферы','reel/C76TakBCeVT','Рилс · 2024','бренд, новость',38057,0],
+[35,'JW Anderson × Uniqlo','p/DO0M9wHCITF','Карусель · 2025','бренд, разбор',22787,222],
+[26,'Чёрный цвет итальянок','reel/Crk968Ss_Ex','Рилс · 2023','характер',114418,947],
+[16,'Prada Monochrome','p/DOoGlteCNBv','Карусель · 2025','бренд, разбор',10572,0],
+[15,'Малина и Chanel','reel/DdGHxW3o_gC','Рилс · 2026','характер, секрет, вещь',24640,265],
+[14,'«Развивайте насмотренность»','reel/C4XUv8lCpl_','Рилс · 2024','принцип стиля',9168,182],
+[14,'Белая рубашка Gap, «No trends»','reel/DGAwGfei_vW','Рилс · 2025','принцип стиля, героиня',11271,49],
+[13,'Съёмка Милы, пальто Ralph Lauren','p/DacNimIjf_V','Карусель · 2026','Мила в работе',11369,169],
+[12,'Лучшие перчатки делают в Неаполе, адрес','reel/DJ_QmU2iClt','Рилс · 2025','адрес с историей',11328,116],
+[11,'Тайный сад в Риме','reel/DWDwJmTjdCr','Рилс · 2026','адрес с историей',7742,103],
+[9,'Via Vittorio Emanuele, Рим, адреса','reel/DExNp82CE68','Рилс · 2025','адрес с историей',7258,81],
+[8,'Рубрика «Стильно сказано», первая героиня','reel/DEmruUNiBWt','Рилс · 2025','характер, икона',6976,89],
+[7,'Парные образы с московских улиц','reel/DevtyfSt12q','Рилс · 2026','Мила в работе',8290,217],
+[5,'Бесплатное образование в fashion: LVMH, Prada','reel/DJ1GeNYiyfY','Рилс · 2025','польза',4772,61],
+[5,'Часовой этикет','p/DSkWf7ViPBF','Карусель · 2025','принцип стиля',3634,98],
+[5,'Роми Шнайдер, «3 дня с Роми»','reel/DHbHw1Likrz','Рилс · 2025','икона, кино',6032,81]];
+document.getElementById('hits').innerHTML=H.map(function(h){return '<tr><td class="n"><span class="x">×'+h[0]+'</span></td><td><a href="https://www.instagram.com/'+h[2]+'/" target="_blank" rel="noopener">'+h[1]+'</a></td><td><span class="tag'+(h[3].indexOf('Карусель')===0?' b':'')+'">'+h[3]+'</span></td><td>'+h[4]+'</td><td class="n">'+f(h[5])+'</td><td class="n">'+f(h[6])+'</td></tr>'}).join('');
+
+// темы топ-50
+var T=[['Италия и характеры',80],['Вещь или бренд с историей',7.4],['Приём стилиста',4.1],['Адреса',2.9],['Иконы и кино',2.8],['Мила о себе',1.4],['Списки',1.4]];
+document.getElementById('themes').innerHTML=T.map(function(t){return '<div class="hb" data-tip="'+t[0]+': '+String(t[1]).replace('.',',')+'% просмотров топ-50"><span>'+t[0]+'</span><div class="t"><i style="width:'+(t[1]/80*100)+'%"></i></div><span class="v">'+String(t[1]).replace('.',',')+'%</span></div>'}).join('');
+
+// месяцы
+var M=[['12.25',2],['01',9],['02',10],['03',8],['04',10],['05',10],['06',8],['07',7],['08',4],['09',11],['10',7],['11',10],['12',1]];
+(function(){var h='<div class="bars" style="height:160px;gap:6px">';M.forEach(function(m){h+='<div class="grp"><div class="bar g" style="width:70%;height:'+(m[1]/11*100)+'%" data-tip="'+m[0]+': '+m[1]+' публикаций"><span class="lv">'+m[1]+'</span></div></div>'});
+h+='</div><div class="xl" style="gap:6px">'+M.map(function(m){return '<span>'+m[0]+'</span>'}).join('')+'</div>';document.getElementById('months').innerHTML=h})();
+
+// скрины: [название, просмотры тыс, лайки, комм, пересылки, польза?]
+var S=[['«Тайный сад в Риме», save this address',119,7742,103,3986,1],['Работа и обучение от LVMH в Неаполе',41.2,2099,38,938,1],['JW Anderson: аналог джинсов Dior в Uniqlo за 49 €',132,3928,54,2300,1],['«Если вы в Риме и любите винтаж»',149,5462,42,2258,1],['Тренд на маленькие часы',70.6,3274,22,949,1],['«Последствия ИИ» → эфир «Тренды 2027»',230,7224,147,3079,1],['Details of fashion weeks',64.1,4916,47,728,1],['«autumn», Мила в камеру',69.9,3481,45,574,1],['«Аккаунты, которые расширяют представление о стиле»',130,4161,44,1030,1],['«If I were starting as a stylist today»',20.6,1123,25,148,1],['Японская книга о цвете → Система цветовых сочетаний',36.9,1848,45,262,1],['Книга «От Милана до Рима»',34.1,1442,33,222,1],['«Have you noticed a crisis in fashion?»',32.1,1240,76,194,1],['«Цвет одежды в кино»',29.7,1342,44,166,1],['Малина и Chanel, «Chanel house curator»',515,24600,265,2373,1],['Помада Prada, «its name»',56.2,1903,47,209,1],['Trends 2027: Clean colors',47.5,1936,19,177,1],['«Самый стильный аксессуар лета», Париж и Милан',36.3,1022,29,114,1],['«Короткая стрижка требует стиля и харизмы»',89.1,3151,69,214,1],['Съёмка Дани Воробьёва для OK!',37.8,1240,70,87,0],['Бельё Calvin Klein',41.2,943,18,94,1],['Интервью с Kamau Hosten',31.1,1082,28,70,0],['«Что я подсмотрела в Париже. Забирайте себе»',99,3616,52,194,1],['Флоренция, пальто и красные перчатки',36.9,1574,15,68,0],['Система цветовых сочетаний: как пользоваться',43.6,901,17,61,0],['Показ System в Париже',16.9,528,6,23,0],['Бренды начинают диалог до показа',15.1,534,6,19,0],['«Если бы начинала, выбрала бы мужской стиль»',36.7,952,34,41,1],['«Как выбирать винтаж. Забирайте себе»',31.8,793,15,34,1],['«No perfect people», вечеринка',27.9,577,16,25,0],['«Paris is a man with stubble»',25.1,981,34,20,0],['Pitti Uomo 109, «A month later»',36.1,928,27,24,0],['The Sartorialist снял Милу',20.5,612,22,8,0],['Миланские дамы на велосипеде',23.6,474,22,8,0],['Открытие в ENZO Hotel Moscow',29,577,27,10,0],['Выставка Dior в музее Родена',12.2,378,6,4,0],['Pitti Uomo, St. Regis',26.2,772,27,6,0],['«Catch stylish Paris with me»',23.4,800,22,5,0]];
+S.sort(function(a,b){return b[4]/b[1]-a[4]/a[1]});
+(function(){var mx=34;document.getElementById('shares').innerHTML=S.map(function(s){var r=s[4]/s[1];return '<div class="hb" data-tip="'+s[0]+': '+s[4]+' пересылок на '+String(s[1]).replace('.',',')+' тыс. просмотров"><span style="font-size:13px">'+s[0]+'</span><div class="t"><i class="'+(s[5]?'':'bl')+'" style="width:'+(r/mx*100)+'%"></i></div><span class="v">'+r.toFixed(1).replace('.',',')+'</span></div>'}).join('');
+document.getElementById('sharesT').innerHTML=S.map(function(s){return '<tr><td>'+s[0]+'</td><td class="n">'+String(s[1]).replace('.',',')+' тыс.</td><td class="n">'+f(s[2])+'</td><td class="n">'+s[3]+'</td><td class="n">'+s[4]+'</td></tr>'}).join('')+'<tr><td>Тюильри, чёрно-белое (соавтор — фотограф)</td><td class="n">15,7 тыс.</td><td class="n">скрыты</td><td class="n">20</td><td class="n">—</td></tr>'})();
+
+// охват
+var RE=[['Малина и Chanel (рилс)',515],['«Who I am» (закреп)',436],['«Одинаковые лица выходят из моды» (карусель, декабрь)',405],['«Последствия ИИ» (карусель)',230],['«Если вы в Риме и любите винтаж» (рилс)',149],['JW Anderson × Uniqlo (карусель)',132],['«Аккаунты, которые расширяют представление о стиле»',130],['«Тайный сад в Риме» (рилс)',119],['«Что я подсмотрела в Париже»',99],['«Короткая стрижка требует стиля и харизмы»',89.1],['Закреп «Вечер»',52.9],['Закреп «Система имиджа»',18.9],['«Сертификат»',10.1],['«В одном месте»',5.3]];
+document.getElementById('reach').innerHTML=RE.map(function(r){return '<div class="hb" data-tip="'+r[0]+': '+String(r[1]).replace('.',',')+' тыс. просмотров"><span style="font-size:13px">'+r[0]+'</span><div class="t"><i style="width:'+(r[1]/515*100)+'%"></i></div><span class="v">'+String(r[1]).replace('.',',')+'</span></div>'}).join('');
+
+// рубрики
+var R=[[25,'Атлас характеров','Рилс, Мила в кадре','Героиня, её привычка и одна вещь. Ответ к 9-й секунде, деталь возвращается в финале. Приводит новых людей.','Итальянка и Hermès ×141, стареющие дамы ×100, малина и Chanel 515 тыс.'],
+[25,'Fashion-аналитик','Карусель или рилс','Тезис о моде, аналог дорогой вещи, тренд с названием модели, новость индустрии. Сильная обложка-утверждение.','«Одинаковые лица» 405 тыс., «Последствия ИИ» 230 тыс., JW Anderson × Uniqlo 132 тыс., маленькие часы 13 пересылок на 1000'],
+[20,'Адрес и находка','Рилс','«Сохрани адрес»: сад, винтаж, мастерская, бесплатное обучение. Чемпион по пересылкам.','Тайный сад 34 на 1000, LVMH в Неаполе 23, винтаж в Риме 15'],
+[15,'Один принцип','Рилс, Мила говорит в камеру','Одно правило стиля, которое хочется сохранить и переслать: цвет в кино, осень, насмотренность, этикет.','«autumn» 8 на 1000, «If I were starting» 7, «Развивайте насмотренность» ×14'],
+[10,'Продукт через историю','Рилс','Система, Вечер, Система имиджа через предмет или находку: книга, вещь, случай. Без объявлений.','Японская книга о цвете 7 на 1000 против инструкции «Как пользоваться» 1,4'],
+[5,'Мила в работе','Карусель','Съёмки, события, недели моды. Только с одной находкой внутри, иначе пост не уходит дальше подписчиков.','Details of fashion weeks 11 на 1000 против Pitti и отелей 0,2–0,9']];
+document.getElementById('rubs').innerHTML=R.map(function(r){return '<div class="card rub"><span class="p">'+r[0]+'%</span><h3>'+r[1]+'</h3><span class="f">'+r[2]+'</span><p>'+r[3]+'</p><p class="ex">'+r[4]+'</p></div>'}).join('');
+</script>
+</body>
+</html>

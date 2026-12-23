@@ -135,7 +135,7 @@ var MON = ['янв','фев','мар','апр','май','июн','июл','ав�
 var mon = function(m){ var p = m.split('-'); return MON[+p[1] - 1] + ' ' + p[0].slice(2); };
 var ok = function(s){ return !s.refund; };
 
-var TABS = [['home','Главная'],['tasks','Задачи'],['bot','Бот · заявки'],['fin','Финансы'],['exp','Расходы'],['sales','Продажи'],['clients','Контакты'],['matrix','Матрица'],['products','Продукты'],['mail','Рассылки'],['works','Все работы']];
+var TABS = [['home','Главная'],['tasks','Задачи'],['bot','Бот · заявки'],['fin','Финансы'],['exp','Расходы'],['sales','Продажи'],['clients','Контакты'],['matrix','Матрица'],['products','Продукты'],['mail','Рассылки'],['works','Все работы'],['insta','Instagram']];
 function nav(){ document.getElementById('nav').innerHTML = TABS.map(function(t){ return '<button data-t="'+t[0]+'"'+(t[0]===TAB?' class="on"':'')+'>'+t[1]+'</button>'; }).join(''); }
 document.getElementById('nav').onclick = function(e){ var b = e.target.closest('[data-t]'); if (b){ TAB = b.dataset.t; render(); scrollTo(0,0); } };
 
@@ -484,6 +484,8 @@ async function tApi(body){
 function tAvg(l){ return l.length ? Math.round(l.reduce(function(a, t){ return a + t.pct; }, 0) / l.length) : 0; }
 function tBar(p){ return '<div class="tk-bar"><i style="width:'+p+'%"></i></div>'; }
 async function tLoad(){ try { TASKS = (await tApi()).tasks; TERR = ''; } catch (x) { TERR = 'Не удалось загрузить задачи. Обновите страницу.'; } tDraw(); }
+// —— Instagram: отдельная страница с аналитикой блога Милы (team/instagram.html) ——
+function insta(){ return '<h2>Instagram</h2><a class="tk-home" href="/team/instagram.html" style="text-decoration:none;color:inherit"><span>Аналитика блога @milaushakovva: хиты, пересылки, рубрики и что ещё нужно от Милы<br><small style="color:var(--mute)">Обновлено 23.12.2026</small></span><b>→</b></a>'; }
 function tasks(){ return '<h2>Задачи</h2><div id="tk"></div>'; }
 function tDraw(){
   var h = document.getElementById('tkHome'), el = document.getElementById('tk');
@@ -524,7 +526,7 @@ function tDraw(){
 }
 function render(){
   nav(); var M = document.getElementById('main');
-  M.innerHTML = {tasks:tasks, matrix:matrix, fin:fin, exp:expenses, bot:bot, home:home, sales:sales, clients:clients, products:products, mail:mail, works:works}[TAB]();
+  M.innerHTML = {insta:insta, tasks:tasks, matrix:matrix, fin:fin, exp:expenses, bot:bot, home:home, sales:sales, clients:clients, products:products, mail:mail, works:works}[TAB]();
   if (TAB === 'bot') botFill();
   if (TAB === 'tasks' || TAB === 'home'){ tDraw(); tLoad(); }
   if (TAB === 'home') document.getElementById('tree').onclick = function(e){ var b = e.target.closest('.mx'); if (!b) return; var open = b.textContent[0] === '▸'; b.textContent = (open ? '▾ ' : '▸ ') + b.textContent.slice(2); this.querySelectorAll('tr[data-p="' + b.dataset.m + '"]').forEach(function(r){ r.hidden = !open; }); };
